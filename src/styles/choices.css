@@ -6,7 +6,7 @@
   align-items: center;
   flex: none;
   background-color: var(--rl-surface);
-  box-shadow: var(--rl-inset);
+  box-shadow: var(--rl-hollow);
   border: 0;
   border-radius: 99rem;
   height: 1.55rem;

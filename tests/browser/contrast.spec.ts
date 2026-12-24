@@ -89,6 +89,18 @@ test.describe('the active field', () => {
   });
 });
 
+test('in the dark theme, the lower edge of a choice catches light, without an outline all around', async ({ page }) => {
+  await mount(page, `<input type="checkbox" class="rl-check"><input type="radio" class="rl-radio"><input type="checkbox" class="rl-switch">`, { body: 'data-theme="dark"' });
+  for (const name of ['check', 'radio', 'switch']) {
+    const box = await isolate(page.locator(`.rl-${name}`));
+    const surface = await background(page);
+    const column = await pixels(page, { x: box.x + Math.round(box.width / 2), y: box.y, width: 1, height: box.height });
+    const strongest = (part: Pixel[]) => Math.max(...part.filter(({ r }) => r > surface.r).map(pixel => contrast(pixel, surface)), 1);
+    expect(strongest(column.slice(-3)), `${name}, lower edge`).toBeGreaterThan(1.35);
+    expect(strongest(column.slice(0, 3)), `${name}, upper edge`).toBeLessThan(1.05);
+  }
+});
+
 test.describe('when the device asks for more contrast', () => {
   test.use({ contextOptions: { contrast: 'more', reducedMotion: 'reduce' } });
 

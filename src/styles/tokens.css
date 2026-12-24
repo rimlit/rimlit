@@ -31,6 +31,10 @@
   --rl-inset:
     inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) var(--rl-dim),
     inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) var(--rl-light);
+  /* For small controls. In the dark theme their shadows alone are hard to see, so the lower edge catches light. */
+  --rl-hollow:
+    var(--rl-inset),
+    inset -1px -1px 1px light-dark(transparent, rgb(226 231 250 / 28%));
 
   /*
    * Raised surfaces: a dark shadow below, a light one above, and a fine bevel inside the edge.

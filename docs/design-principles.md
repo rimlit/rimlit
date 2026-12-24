@@ -20,6 +20,8 @@ Pressing a button makes it sink. Do not use a shadow only as decoration.
 
 A fine highlight on the edge separates a surface from its background and keeps soft shadows from looking blurry. It stays one pixel wide at every depth.
 
+Small sunk controls (checkbox, radio button, switch) have it too in the dark theme, on the lower edge where the light would fall. It never runs all around: that would be an outline, not light.
+
 ## 4. One surface, one accent
 
 Page, cards and controls share the same surface colour. Light separates them, not colour. The accent colour is for the main action, for things that are switched on, and for the field you are in. If everything is accented, nothing is.
