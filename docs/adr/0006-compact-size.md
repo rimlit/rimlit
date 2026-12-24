@@ -1,7 +1,7 @@
 # 6. Compact size
 
 Date: 2026-12-24
-Status: proposed
+Status: accepted 2026-12-24
 
 ## Context
 
@@ -88,4 +88,4 @@ Fixed heights in the component styles become internal properties. The shadows ha
 
 In a compact `rl-entry`, long values have less room, and values below each other start at different points. For long values, an `rl-field` with a label above is the better choice.
 
-Every new component needs both sizes from now on. This becomes a step in the [conventions](../conventions.md#adding-a-component).
+Every new component needs both sizes from now on. This becomes a step in the [conventions](../conventions.md#adding-a-component) and a question in [Checking a design](../design-principles.md#checking-a-design). The compact screenshots use the same list of states as the normal ones, so a new component appears in both.
