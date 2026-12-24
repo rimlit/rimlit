@@ -8,6 +8,8 @@ const MODULE = '<script type="module" src="/dist/rimlit.js"></script>';
 interface Options {
   /** Attributes of the body, which is the region. Pass `null` for a body that is not a region. */
   body?: string | null;
+  /** The region has the compact size. */
+  compact?: boolean;
   /** How Rimlit is loaded. `none` tests the styles alone. */
   load?: 'global' | 'global twice' | 'global and module' | 'none';
   head?: string;
@@ -15,14 +17,14 @@ interface Options {
 
 /** Loads a page that contains the given markup and the built library. */
 export async function mount(page: Page, html: string, options: Options = {}): Promise<void> {
-  const { body = '', load = 'global', head = '' } = options;
+  const { body = '', compact = false, load = 'global', head = '' } = options;
   const scripts = {
     global: GLOBAL,
     'global twice': GLOBAL + GLOBAL,
     'global and module': GLOBAL + MODULE,
     none: '',
   }[load];
-  const region = body === null ? '' : `class="rimlit" ${body}`;
+  const region = body === null ? '' : `class="rimlit${compact ? ' rl-compact' : ''}" ${body}`;
   await page.route('**/mounted.html', route => route.fulfill({
     contentType: 'text/html',
     body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Test</title>

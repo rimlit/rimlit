@@ -1,5 +1,5 @@
 /* Native form fields */
-.rimlit .rl-field { display: grid; align-content: start; gap: .5rem; min-width: 0; font-weight: 600; font-size: .91rem; }
+.rimlit .rl-field { display: grid; align-content: start; gap: calc(.5rem * var(--rl-tight, 1)); min-width: 0; font-weight: 600; font-size: var(--rl-note, .91rem); }
 .rimlit .rl-field > :is(span, label):first-child, .rimlit .rl-field > .rl-error { padding-inline: .3rem; }
 .rimlit .rl-control, .rimlit .rl-entry {
   --rl-active: var(--rl-focus);
@@ -108,4 +108,4 @@
 }
 .rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { --rl-active: var(--rl-danger); border-color: var(--rl-danger); }
 .rimlit .rl-control:disabled, .rimlit .rl-entry:has(:is(input, select, textarea):disabled) { opacity: .6; cursor: not-allowed; }
-.rimlit .rl-error { font-size: .875rem; font-weight: 400; color: var(--rl-danger); }
+.rimlit .rl-error { font-size: var(--rl-note, .875rem); font-weight: 400; color: var(--rl-danger); }

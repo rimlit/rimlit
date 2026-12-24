@@ -1,9 +1,9 @@
 /* Layout and surfaces */
-.rimlit .rl-stack { display: flex; flex-direction: column; gap: var(--rl-gap); min-width: 0; }
-.rimlit .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-gap); }
+.rimlit .rl-stack { display: flex; flex-direction: column; gap: calc(var(--rl-gap) * var(--rl-tight, 1)); min-width: 0; }
+.rimlit .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--rl-gap) * var(--rl-tight, 1)); }
 .rimlit .rl-between { justify-content: space-between; }
 .rimlit .rl-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rl-col, 16rem)), 1fr));
-  gap: var(--rl-gap);
+  gap: calc(var(--rl-gap) * var(--rl-tight, 1));
 }

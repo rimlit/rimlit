@@ -23,10 +23,22 @@
   --rl-ease: cubic-bezier(.3, 0, .2, 1);
   --rl-font: "Rimlit Inter", Inter, system-ui, sans-serif;
 
-  /* Distances that scale with --rl-depth. */
-  --rl-rise: calc(.65rem * var(--rl-depth));
-  --rl-lift: calc(.35rem * var(--rl-depth));
-  --rl-dip: calc(.23rem * var(--rl-depth));
+  font: 400 var(--rl-body, 1rem)/1.5 var(--rl-font);
+  letter-spacing: var(--rl-track, -.022em);
+  color: var(--rl-text);
+  background-color: var(--rl-surface);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  transition: color .38s, background-color .38s;
+}
+
+/* Shadows. They are worked out again on every compact part, because they are weaker there. */
+.rimlit, .rimlit .rl-compact {
+  /* Distances that scale with the strength of the shadows. */
+  --rl-strength: calc(var(--rl-depth) * var(--rl-flat, 1));
+  --rl-rise: calc(.65rem * var(--rl-strength));
+  --rl-lift: calc(.35rem * var(--rl-strength));
+  --rl-dip: calc(.23rem * var(--rl-strength));
 
   --rl-inset:
     inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) var(--rl-dim),
@@ -42,14 +54,14 @@
    * both shapes are listed and one of them is transparent. The bevel stays 1px at any depth.
    */
   --rl-shadow:
-    calc(.5rem * var(--rl-depth)) calc(.5625rem * var(--rl-depth)) calc(1.5rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 39%), transparent),
+    calc(.5rem * var(--rl-strength)) calc(.5625rem * var(--rl-strength)) calc(1.5rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 39%), transparent),
     var(--rl-rise) var(--rl-rise) calc(3.1 * var(--rl-rise)) light-dark(transparent, var(--rl-dim)),
-    calc(-.25rem * var(--rl-depth)) calc(-.3125rem * var(--rl-depth)) calc(.9375rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 33%)),
+    calc(-.25rem * var(--rl-strength)) calc(-.3125rem * var(--rl-strength)) calc(.9375rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 33%)),
     inset 1px 1px 1.1px light-dark(rgb(255 255 255 / 85%), rgb(226 231 250 / 17%));
   --rl-raised-outer:
-    calc(.25rem * var(--rl-depth)) calc(.3125rem * var(--rl-depth)) calc(.6875rem * var(--rl-depth)) calc(-.0625rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 41%), transparent),
+    calc(.25rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(.6875rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 41%), transparent),
     var(--rl-lift) var(--rl-lift) calc(2.4 * var(--rl-lift)) light-dark(transparent, var(--rl-dim)),
-    calc(-.125rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) calc(.5rem * var(--rl-depth)) calc(-.09375rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%));
+    calc(-.125rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) calc(.5rem * var(--rl-strength)) calc(-.09375rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%));
   --rl-raised:
     var(--rl-raised-outer),
     inset 1px 1px 1px light-dark(rgb(255 255 255 / 78%), rgb(226 231 250 / 16%));
@@ -58,16 +70,8 @@
     var(--rl-raised-outer),
     inset 1px 1px 1px light-dark(rgb(255 255 255 / 20%), rgb(226 231 250 / 16%));
   --rl-thumb:
-    calc(.175rem * var(--rl-depth)) calc(.1875rem * var(--rl-depth)) calc(.375rem * var(--rl-depth)) calc(-.03125rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 43%), transparent),
+    calc(.175rem * var(--rl-strength)) calc(.1875rem * var(--rl-strength)) calc(.375rem * var(--rl-strength)) calc(-.03125rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 43%), transparent),
     var(--rl-dip) var(--rl-dip) calc(2 * var(--rl-dip)) light-dark(transparent, var(--rl-dim)),
-    calc(-.09375rem * var(--rl-depth)) calc(-.125rem * var(--rl-depth)) calc(.3125rem * var(--rl-depth)) calc(-.0625rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%)),
+    calc(-.09375rem * var(--rl-strength)) calc(-.125rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%)),
     inset 1px 1px 1px light-dark(rgb(255 255 255 / 72%), rgb(226 231 250 / 16%));
-
-  font: 400 1rem/1.5 var(--rl-font);
-  letter-spacing: -.022em;
-  color: var(--rl-text);
-  background-color: var(--rl-surface);
-  -webkit-font-smoothing: antialiased;
-  -webkit-text-size-adjust: 100%;
-  transition: color .38s, background-color .38s;
 }

@@ -31,6 +31,25 @@ Every component can be hidden with `hidden` and, if it is a control, switched of
 </div>
 ```
 
+## Compact size
+
+`rl-compact` makes everything smaller and closer together, for tools and pages with a lot of data. Put it on the region, or on a part of it:
+
+```html
+<section class="rl-card rl-stack rl-compact">
+  <h2 class="rl-heading">Observations</h2>
+  <div class="rl-row">
+    <input class="rl-control" type="search" aria-label="Search observations" placeholder="Search" style="width: 12rem">
+    <button type="button" class="rl-button">Export</button>
+  </div>
+</section>
+```
+
+- Buttons, fields, dropdowns and tabs all have the same height of 36 px, so they line up in a toolbar. `rl-small` stays a step smaller.
+- The label of an `rl-entry` stands in front of the value. For long values, use an `rl-field` with a label above.
+- On touch screens, controls keep their normal size, because fingers need it. Only text and spacing get smaller.
+- Inside a compact part, there is no way back to the normal size. Put the class on the parts that need it instead.
+
 ## Card and well
 
 A card is raised, a well is sunk in. `--rl-padding` changes the padding of a card.

@@ -1,2 +1,2 @@
-.rimlit .rl-alert { display: flex; align-items: flex-start; gap: .75rem; border-radius: 1rem; padding: .95rem 1rem; background: var(--rl-high); font-size: .94rem; }
+.rimlit .rl-alert { display: flex; align-items: flex-start; gap: .75rem; border-radius: 1rem; padding: calc(.95rem * var(--rl-tight, 1)) 1rem; background: var(--rl-high); font-size: var(--rl-body, .94rem); }
 .rimlit .rl-alert .rl-icon { margin-top: .1rem; }
