@@ -27,6 +27,7 @@ export function selectTab(tab: HTMLElement | undefined): void {
 
 /** Makes sure exactly one enabled tab is selected and only its panel is visible. */
 export function syncTabs(list: HTMLElement): void {
+  if (!regionOf(list)) return;
   const tabs = tabsOf(list).filter(isEnabled);
   selectTab(tabs.find(tab => tab.getAttribute('aria-selected') === 'true') ?? tabs[0]);
 }

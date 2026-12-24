@@ -86,3 +86,20 @@ test('toasts from the script tag and the module share one status element', async
   });
   await expect(page.getByRole('status')).toHaveText(['From the module']);
 });
+
+test('controls outside a region are left alone until they belong to one', async ({ page }) => {
+  await mount(page, `<main><div class="rl-tabs" role="tablist" aria-label="Host"><button role="tab">One</button><button role="tab">Two</button></div>
+    <nav class="rl-nav"><button data-rl-burger>Menu</button></nav></main>`, { body: null });
+  const touched = page.locator('[aria-selected], [tabindex], [aria-expanded]');
+  await expect(touched).toHaveCount(0);
+  await page.evaluate(async () => {
+    window.Rimlit.init();
+    document.querySelector('.rl-tabs')!.insertAdjacentHTML('beforeend', '<button role="tab">Three</button>');
+    await new Promise(requestAnimationFrame);
+  });
+  await expect(touched).toHaveCount(0);
+
+  await page.evaluate(() => document.querySelector('main')!.classList.add('rimlit'));
+  await expect(page.getByRole('tab', { selected: true })).toHaveText(['One']);
+  await expect(page.locator('[data-rl-burger]')).toHaveAttribute('aria-expanded', 'false');
+});

@@ -5,7 +5,8 @@ const OPEN_BURGER = `.rimlit .rl-nav ${BURGER}[aria-expanded="true"]`;
 
 export function setBurger(button: HTMLElement, open: boolean): void {
   const nav = button.closest('.rl-nav');
-  if (nav && regionOf(nav) === regionOf(button)) setAttribute(button, 'aria-expanded', String(open));
+  const region = regionOf(button);
+  if (nav && region && regionOf(nav) === region) setAttribute(button, 'aria-expanded', String(open));
 }
 
 export function toggleBurger(button: HTMLElement): void {

@@ -8,6 +8,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 ### Fixed
 
 - **Text and ticks on some accents of your own could hardly be seen,** for example on `#378b59`. They are now always white or dark, never a mixture of both.
+- **Tabs and menu buttons outside a region** are left alone. Their attributes were changed before.
 
 ## [0.1.0] - 2026-12-24
 
