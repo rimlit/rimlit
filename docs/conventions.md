@@ -1,0 +1,60 @@
+# Conventions
+
+## Names
+
+| What | Form | Example |
+| --- | --- | --- |
+| Region | `rimlit` | `<main class="rimlit">` |
+| Component | `rl-` and a short noun | `rl-card` |
+| Variant | `rl-` and one adjective, added to the component | `rl-button rl-quiet` |
+| Property | `--rl-` and its purpose, not its value | `--rl-surface`, not a colour name |
+| Behaviour | `data-rl-` and a verb or noun | `data-rl-open` |
+| Event | `rl-` and one word | `rl-themechange` |
+
+State uses standard attributes: `aria-pressed`, `aria-selected`, `aria-invalid`, `disabled`, `hidden`, `open`. There are no state classes.
+
+## CSS
+
+- One file per component, imported in `core.css`.
+- Every selector starts with `.rimlit`. Keep specificity at two classes where possible, and use `:where()` for general defaults.
+- Colours come from tokens. A colour that depends on the theme is a `light-dark()` value in `tokens.css`.
+- Marks that show a state use `var(--rl-state)`, and what is drawn on them `var(--rl-on-state)`.
+- Thin lines in the accent use `var(--rl-line)`, the line around the active field `var(--rl-focus)`, and text on the accent `var(--rl-label)`. All of these follow from the accent, see `base.css`.
+- Sizes in `rem`, so that they follow the font size of the browser. Fine lines are `1px`.
+- Use logical properties (`margin-inline`, `inset-inline-start`). Shadows are the exception.
+- Movements along the line are multiplied by `var(--rl-flip, 1)`.
+- Hover effects go inside `@media (hover: hover)`.
+- Browser-specific parts such as `::-webkit-slider-thumb` and `::-moz-range-thumb` need separate rules. One unknown selector makes a browser drop the whole rule.
+
+## TypeScript
+
+- One file per behaviour, with small functions. `instance.ts` is the only file with listeners on regions.
+- Look up elements within the region (`findById`, `regionOf`).
+- Write attributes with `setAttribute` from `regions.ts`.
+- No runtime dependencies and no code that runs while importing on a server.
+
+## Comments and language
+
+Comments give reasons that the code cannot show. Documentation, comments and commit messages are in British English and plain words.
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `test:`, `chore:`, and `!` for breaking changes (`feat!:`). One topic per commit. Changes that people will notice also go into `CHANGELOG.md`.
+
+## Adding a component
+
+1. Check whether a native element or an existing component already does it.
+2. Add its states to `tests/fixtures/states.ts` and write a failing test for its behaviour.
+3. Create `src/styles/<name>.css` and import it in `core.css`, before `motion.css`.
+4. If it needs a script, create `src/scripts/<name>.ts` and connect it in `instance.ts`.
+5. Add it to `contrast.css` and `forced-colors.css`: a border, and visible marks. If it shows a state with a background, add it to `print.css`.
+6. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
+7. Go through [Checking a design](design-principles.md#checking-a-design).
+8. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
+
+## Tests
+
+- See every new test fail before you make it pass.
+- Try it the way people will use it: with a CSS reset, `hidden`, `disabled`, long text, in a narrow or flexible container, and with an application that changes it. `tests/browser/everyday.spec.ts` has examples.
+- Test what people notice: what is on the screen, what the keyboard does, what a screen reader is told.
+- Do not raise a tolerance to make a test pass. Find out what changed.

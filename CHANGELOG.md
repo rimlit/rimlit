@@ -1,0 +1,20 @@
+# Changelog
+
+Notable changes to `@rimlit/ui`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor version may contain breaking changes.
+
+## [Unreleased]
+
+First version, planned as 0.1.0. Not published yet.
+
+### Added
+
+- **Surfaces and text:** cards, wells, headings, links, badges, avatars and icons.
+- **Actions:** buttons in several weights, toggle buttons and a theme switch.
+- **Forms:** text, dropdown, file and colour fields, checkboxes, radio buttons, switches and sliders, with labels and error messages.
+- **Navigation:** a navbar that folds on narrow screens, tabs and an accordion.
+- **Feedback:** progress bars, a status ring, alerts, dialogs and short messages.
+- **Layout:** stacks, rows and grids.
+- **Light and dark theme,** following the device or chosen. One accent colour, corner radius and shadow depth change everything.
+- **A small optional script** with `init`, `setTheme` and `notify`, as an ES module with types and as a script tag.
+- **The Inter font,** with a second stylesheet that leaves it out.

@@ -1,0 +1,111 @@
+/* Native form fields */
+.rimlit .rl-field { display: grid; align-content: start; gap: .5rem; min-width: 0; font-weight: 600; font-size: .91rem; }
+.rimlit .rl-field > :is(span, label):first-child, .rimlit .rl-field > .rl-error { padding-inline: .3rem; }
+.rimlit .rl-control, .rimlit .rl-entry {
+  --rl-active: var(--rl-focus);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.125rem;
+  font: 400 1rem/1.4 var(--rl-font);
+  letter-spacing: -.025em;
+  color: var(--rl-text);
+  background-color: var(--rl-surface);
+  border: 1px solid transparent;
+  border-radius: min(1.6rem, var(--rl-radius));
+  padding: .75rem 1.3rem;
+  box-shadow: var(--rl-inset);
+  transition: background-color .38s, color .3s, border-color .2s, box-shadow .28s var(--rl-ease);
+}
+.rimlit .rl-control::placeholder, .rimlit .rl-entry :is(input, textarea)::placeholder { color: var(--rl-muted); opacity: 1; }
+.rimlit textarea.rl-control { resize: vertical; min-height: 6.5rem; border-radius: calc(var(--rl-radius) * .65); }
+.rimlit :is(input, textarea).rl-control, .rimlit .rl-entry :is(input, textarea) { caret-color: var(--rl-state); }
+.rimlit .rl-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .05rem 1rem;
+  align-items: center;
+  min-height: 4rem;
+  padding: .6rem 1.35rem;
+  cursor: text;
+}
+.rimlit .rl-entry:has(select) { cursor: default; }
+.rimlit .rl-entry:not(:has(> .rl-icon)) { grid-template-columns: minmax(0, 1fr); }
+.rimlit .rl-entry > .rl-icon { grid-row: 1 / 3; color: var(--rl-muted); stroke-width: 1.5; }
+.rimlit .rl-entry > span { grid-column: -2 / -1; font-size: .825rem; color: var(--rl-muted); line-height: 1.3; }
+.rimlit .rl-entry :is(input, select, textarea) {
+  grid-column: -2 / -1;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rl-text);
+}
+.rimlit .rl-entry textarea { resize: vertical; }
+.rimlit .rl-entry option, .rimlit select.rl-control option { color: var(--rl-text); background: var(--rl-surface); }
+/* A file field: a small raised button in the sunk field, with the same space on three sides. */
+.rimlit :is(.rl-control, .rl-entry input):is([type="file"], [type="color"]):enabled { cursor: pointer; }
+.rimlit .rl-control[type="file"] { padding-block: 0; padding-inline-start: .4375rem; line-height: 2.95rem; } /* The line is as tall as the field, so the button sits in the middle. */
+.rimlit .rl-entry input[type="file"] { width: calc(100% + .5rem); padding: .5rem 0; padding-inline-start: .5rem; margin-block: -.35rem -.5rem; margin-inline-start: -.5rem; } /* Room for the shadow, which browsers cut off at the edge. */
+.rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button {
+  box-sizing: border-box;
+  height: 2.125rem;
+  margin: 0;
+  margin-inline-end: .85rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 99rem;
+  font: 600 .875rem/1.3 var(--rl-font);
+  letter-spacing: -.03em;
+  color: var(--rl-text);
+  background-color: var(--rl-surface);
+  box-shadow: var(--rl-thumb);
+  cursor: inherit;
+}
+.rimlit .rl-entry input[type="file"]::file-selector-button { height: 1.75rem; padding-inline: .8rem; }
+.rimlit :is(.rl-control, .rl-entry input)[type="file"]:enabled:active::file-selector-button { box-shadow: var(--rl-inset); }
+/* A colour field shows its colour as a soft bar. Chromium would draw it in the light theme only. */
+.rimlit :is(.rl-control, .rl-entry input)[type="color"] { appearance: none; height: 3.125rem; padding: .4375rem; }
+.rimlit .rl-entry input[type="color"] { height: 2.4rem; padding: .5rem; margin: -.3rem -.5rem -.5rem; width: calc(100% + 1rem); }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { color-scheme: inherit; border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-moz-color-swatch { border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
+/* Dropdowns draw their own arrow, because browsers size and place the native one differently. */
+.rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) {
+  --rl-arrow: .36rem;
+  --rl-arrow-end: 1.3rem;
+  --rl-arrow-block: calc(50% + .06rem);
+  appearance: none;
+  padding-inline-end: calc(var(--rl-arrow-end) + 2 * var(--rl-arrow) + .6rem);
+  background-image:
+    linear-gradient(45deg, transparent 39%, currentColor 41% 59%, transparent 61%),
+    linear-gradient(-45deg, transparent 39%, currentColor 41% 59%, transparent 61%);
+  background-size: var(--rl-arrow) var(--rl-arrow);
+  background-repeat: no-repeat;
+  /* The middle of the arrow, measured from the middle of the field. Its two halves lie next to each other. */
+  --rl-arrow-middle: calc(50% + var(--rl-flip, 1) * (50% - var(--rl-arrow-end) - var(--rl-arrow) / 2));
+  background-position:
+    calc(var(--rl-arrow-middle) - var(--rl-arrow) / 2) var(--rl-arrow-block),
+    calc(var(--rl-arrow-middle) + var(--rl-arrow) / 2) var(--rl-arrow-block);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.rimlit .rl-entry select:not([multiple], [size]) { --rl-arrow-end: .15rem; }
+/*
+ * The active field, also while its list is open: a fine line with a soft glow. The outline is only
+ * visible where contrast.css or forced-colors.css give it a colour.
+ */
+.rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) {
+  border-color: var(--rl-active);
+  box-shadow: var(--rl-inset), 0 0 .8rem color-mix(in oklab, var(--rl-active) 38%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: .12rem;
+}
+.rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { --rl-active: var(--rl-danger); border-color: var(--rl-danger); }
+.rimlit .rl-control:disabled, .rimlit .rl-entry:has(:is(input, select, textarea):disabled) { opacity: .6; cursor: not-allowed; }
+.rimlit .rl-error { font-size: .875rem; font-weight: 400; color: var(--rl-danger); }

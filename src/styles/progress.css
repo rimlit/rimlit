@@ -1,0 +1,35 @@
+.rimlit .rl-progress {
+  display: block;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--rl-surface);
+  box-shadow: var(--rl-inset);
+  width: 100%;
+  height: .7rem;
+  accent-color: var(--rl-state);
+}
+.rimlit .rl-field > .rl-progress { margin-block: .5rem; } /* As tall as a range, so the two line up. */
+.rimlit .rl-progress::-webkit-progress-bar { background: transparent; }
+.rimlit .rl-progress::-webkit-progress-value { background: var(--rl-state); border-radius: 1rem; box-shadow: inset 0 -2px 2.5px var(--rl-shade); }
+.rimlit .rl-progress::-moz-progress-bar { background: var(--rl-state); border-radius: 1rem; box-shadow: inset 0 -2px 2.5px var(--rl-shade); }
+
+/*
+ * Without a value the bar shows activity: dashes, or a light that passes through where motion is
+ * welcome. Each engine needs its own rule, because one unknown selector drops the whole rule.
+ */
+.rimlit .rl-progress:indeterminate {
+  --rl-activity: repeating-linear-gradient(90deg, var(--rl-state) 0 .75rem, transparent .75rem 1.5rem);
+}
+.rimlit .rl-progress:indeterminate::-webkit-progress-bar { background: var(--rl-activity); }
+.rimlit .rl-progress:indeterminate::-moz-progress-bar { background: var(--rl-activity); }
+@media (prefers-reduced-motion: no-preference) {
+  .rimlit .rl-progress::-webkit-progress-value { transition: width .4s; }
+  .rimlit .rl-progress:indeterminate {
+    --rl-activity: linear-gradient(90deg, transparent, var(--rl-state), transparent) no-repeat 0 0 / 50% 100%;
+  }
+  .rimlit .rl-progress:indeterminate::-webkit-progress-bar { animation: rl-progress 1.6s linear infinite; }
+  .rimlit .rl-progress:indeterminate::-moz-progress-bar { animation: rl-progress 1.6s linear infinite; }
+}
+@keyframes rl-progress { from { background-position: -100% 0; } to { background-position: 200% 0; } }

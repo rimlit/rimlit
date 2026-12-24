@@ -1,0 +1,98 @@
+/*
+ * The open list of a dropdown. The browser still draws it and handles the keyboard, Rimlit only
+ * styles it. Browsers that cannot do this yet show their own list. So do phones and tablets, where
+ * the system's list is easier to use by touch.
+ */
+@media not (pointer: coarse) {
+  @supports (appearance: base-select) {
+    .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) {
+      display: block;
+      align-content: center;
+      overflow: clip;
+      overflow-clip-margin: content-box; /* Chromium does not shorten the text here, so keep it off the arrow. */
+      white-space: nowrap;
+
+      &, &::picker(select) { appearance: base-select; }
+      &::picker-icon { display: none; }
+      &::picker(select) {
+        box-sizing: border-box;
+        inset: auto;
+        position-area: block-end span-inline-end;
+        position-try: normal flip-block, flip-inline, flip-block flip-inline;
+        min-width: anchor-size(width);
+        max-width: max(anchor-size(width), min(24rem, 100vw - 2rem));
+        max-height: min(20rem, 42dvh); /* So that it always fits either below or above the field. */
+        margin: .5rem 0;
+        padding: .45rem;
+        border: 0;
+        border-radius: min(1.6rem, var(--rl-radius));
+        color: var(--rl-text);
+        background: var(--rl-surface);
+        box-shadow: var(--rl-shadow), 0 .75rem 2.25rem -.5rem light-dark(rgb(60 45 38 / 28%), rgb(0 0 0 / 55%));
+        scrollbar-width: thin;
+        scrollbar-color: var(--rl-muted) transparent;
+      }
+
+      & option {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        min-height: 0;
+        padding: .62rem .9rem;
+        border-radius: min(1.15rem, var(--rl-radius));
+        font: 400 1rem/1.4 var(--rl-font);
+        letter-spacing: -.025em;
+        text-indent: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        background: transparent;
+        cursor: pointer;
+      }
+      & option + option { margin-top: .15rem; }
+      & option[hidden] { display: none; }
+      /* A hidden placeholder ("Choose…") takes no space but stays in the list. Safari needs it as the start for the arrow keys. */
+      & option[hidden]:checked { display: block; height: 0; margin: 0; padding: 0; overflow: hidden; outline: 0; box-shadow: none; }
+      & option:disabled { opacity: .48; cursor: not-allowed; }
+      & option::checkmark {
+        content: "";
+        order: 1;
+        flex: none;
+        width: .85rem;
+        height: .42rem;
+        margin-top: -.25rem;
+        border: solid var(--rl-line);
+        border-width: 0 0 .13rem .13rem;
+        rotate: -45deg;
+      }
+
+      /* The label of a group is smaller, and starts where the options do. */
+      & optgroup { border: 0; padding-top: .45rem; font-size: .825rem; font-weight: 600; color: var(--rl-muted); text-indent: .49rem; }
+      & hr { margin: .45rem .9rem; border: 0; border-top: 1px solid var(--rl-rule); }
+
+      /* One row is raised: the one chosen with the keyboard, or else the one under the pointer. */
+      & option:focus-visible { background: var(--rl-high); box-shadow: var(--rl-thumb); outline: 1px solid var(--rl-focus); outline-offset: -1px; }
+      @media (hover: hover) {
+        &:not(:has(option:focus-visible)) option:enabled:hover { background: var(--rl-high); box-shadow: var(--rl-thumb); }
+      }
+      & option:enabled:active { background: transparent; box-shadow: var(--rl-inset); }
+
+      @media (prefers-reduced-motion: no-preference) {
+        & option { transition: background-color .15s, box-shadow .2s; }
+        &::picker(select) {
+          opacity: 0;
+          translate: 0 -.35rem;
+          transition: opacity .18s, translate .22s var(--rl-ease), display .22s allow-discrete, overlay .22s allow-discrete;
+        }
+        &:open::picker(select) { opacity: 1; translate: 0; }
+        @starting-style { &:open::picker(select) { opacity: 0; translate: 0 -.35rem; } }
+      }
+    }
+
+    /* In an entry, the list belongs to the whole surface, not only to the select in it. */
+    .rimlit .rl-entry:has(select) { anchor-name: --rl-entry; anchor-scope: --rl-entry; }
+    .rimlit .rl-entry select { min-height: 0; }
+    .rimlit .rl-entry select::picker(select) { position-anchor: --rl-entry; }
+  }
+}

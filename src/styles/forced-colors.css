@@ -1,0 +1,62 @@
+/*
+ * Forced colours (Windows contrast themes) remove shadows and replace background colours.
+ * Edges become borders. Marks opt out of the replacement and use system colours themselves.
+ */
+@media (forced-colors: active) {
+  .rimlit :where([class^="rl-"], [class*=" rl-"]) {
+    --rl-state: Highlight;
+    --rl-on-state: HighlightText;
+    --rl-line: Highlight;
+    --rl-shade: transparent;
+  }
+  .rimlit :is(
+    .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-toast, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-burger,
+    .rl-tabs, .rl-tabs > *, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
+  ) { border: 1px solid ButtonText; }
+  .rimlit :is([aria-selected="true"], [aria-pressed="true"]) { outline: 2px solid Highlight; }
+  .rimlit :is(.rl-theme, .rl-disc)::before { box-sizing: border-box; border: 1px solid ButtonText; }
+  .rimlit .rl-theme::before, .rimlit .rl-theme .rl-icon { margin: -1px; } /* The border moved them inwards. */
+  .rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { border-width: 2px; }
+  .rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) { outline-color: CanvasText; }
+
+  .rimlit .rl-entry > .rl-icon { color: FieldText; }
+  .rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button { border: 1px solid ButtonText; }
+
+  /* Browsers leave a colour field alone here, so that its colour stays. */
+  .rimlit :is(.rl-control, .rl-entry input)[type="color"] { background-color: Field; box-shadow: none; }
+  .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { box-shadow: none; }
+  .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-moz-color-swatch { box-shadow: none; }
+
+  /* The arrow is a gradient, which this mode would remove. */
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) {
+    forced-color-adjust: none;
+    color: FieldText;
+    background-color: Field;
+    border-color: FieldText;
+    box-shadow: none;
+  }
+  .rimlit :is(select.rl-control, .rl-entry select):disabled { color: GrayText; }
+  .rimlit :is(select.rl-control, .rl-entry select) option { forced-color-adjust: auto; }
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size])::picker(select) { forced-color-adjust: auto; border: 1px solid CanvasText; }
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) option:focus-visible,
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]):not(:has(option:focus-visible)) option:enabled:hover {
+    --rl-line: HighlightText;
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    outline: 0;
+    box-shadow: none;
+  }
+
+  .rimlit .rl-check:is(:checked, :indeterminate),
+  .rimlit :is(.rl-radio, .rl-switch)::before { forced-color-adjust: none; box-shadow: none; }
+  .rimlit .rl-switch:not(:checked)::before { background-color: ButtonText; }
+
+  .rimlit .rl-range::-webkit-slider-runnable-track { box-sizing: border-box; border: 1px solid ButtonText; }
+  .rimlit .rl-range::-moz-range-track { box-sizing: border-box; border: 1px solid ButtonText; }
+  .rimlit .rl-range::-webkit-slider-thumb { forced-color-adjust: none; box-shadow: none; margin-top: calc(-.39rem - 1px); }
+  .rimlit .rl-range::-moz-range-thumb { forced-color-adjust: none; box-shadow: none; }
+  .rimlit .rl-progress:indeterminate::-webkit-progress-bar { forced-color-adjust: none; }
+  .rimlit .rl-progress::-webkit-progress-value { forced-color-adjust: none; }
+  .rimlit .rl-progress::-moz-progress-bar { forced-color-adjust: none; }
+}

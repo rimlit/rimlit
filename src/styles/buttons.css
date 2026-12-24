@@ -1,0 +1,55 @@
+/* Buttons */
+.rimlit .rl-button, .rimlit .rl-theme, .rimlit .rl-burger, .rimlit .rl-tabs > * {
+  appearance: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  vertical-align: middle;
+  border: 0;
+  margin: 0;
+  min-height: 2.875rem;
+  padding: .7rem 1.35rem;
+  gap: .55rem;
+  color: var(--rl-text);
+  background-color: var(--rl-surface);
+  border-radius: 99rem;
+  box-shadow: var(--rl-raised);
+  font: 600 .94rem/1.3 var(--rl-font);
+  letter-spacing: -.03em;
+  text-align: center;
+  text-decoration: none;
+}
+.rimlit .rl-primary {
+  --rl-edge-light: color-mix(in oklab, var(--rl-accent) 12%, white);
+  --rl-edge-dark: color-mix(in oklab, var(--rl-accent) 42%, black);
+  background-color: var(--rl-accent);
+  color: var(--rl-label);
+}
+/* A highlight and a shadow in the tint of the accent keep the edge of the coloured surface visible. */
+.rimlit .rl-button.rl-primary:not(:disabled, [aria-disabled="true"]) {
+  box-shadow:
+    inset 1px 1px 1.3px color-mix(in srgb, var(--rl-edge-light) 33%, transparent),
+    inset -1px -2px 1.6px color-mix(in srgb, var(--rl-edge-dark) 32%, transparent),
+    var(--rl-primary-raised);
+}
+.rimlit .rl-quiet { background: transparent; box-shadow: none; }
+.rimlit .rl-square, .rimlit .rl-burger { padding: 0; width: 2.875rem; height: 2.875rem; flex: none; }
+.rimlit .rl-small { min-height: 2.375rem; font-size: .875rem; padding: .5rem 1rem; }
+.rimlit .rl-square.rl-small { width: 2.375rem; height: 2.375rem; padding: 0; }
+@media (hover: hover) {
+  .rimlit :is(.rl-button, .rl-burger):not(:disabled, [aria-disabled="true"]):hover { transform: translateY(-2px); }
+  .rimlit .rl-quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--rl-high); }
+}
+.rimlit :is(.rl-button, .rl-burger):not(:disabled, [aria-disabled="true"]):active { transform: scale(.96); box-shadow: var(--rl-inset); }
+.rimlit :is(.rl-button[aria-pressed="true"], .rl-burger[aria-expanded="true"]) { box-shadow: var(--rl-inset); }
+.rimlit .rl-button:not(.rl-primary)[aria-pressed="true"] .rl-icon { color: var(--rl-state); }
+/* Only for closed shapes such as a heart. A fill would turn open lines, such as a tick, into a wedge. */
+.rimlit .rl-button[aria-pressed="true"] .rl-fill { fill: currentColor; }
+.rimlit .rl-button.rl-primary:not(:disabled, [aria-disabled="true"]):is(:active, [aria-pressed="true"]) {
+  transform: scale(.96);
+  background-image: none;
+  box-shadow:
+    inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) color-mix(in srgb, var(--rl-edge-dark) 45%, transparent),
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) color-mix(in srgb, var(--rl-edge-light) 38%, transparent);
+  transition: transform .18s var(--rl-ease), box-shadow 45ms ease-out;
+}

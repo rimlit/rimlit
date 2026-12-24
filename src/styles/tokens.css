@@ -1,0 +1,69 @@
+/*
+ * Theme. `color-scheme` decides which half of every light-dark() value applies.
+ * Only the outermost region follows the device by itself. A nested region inherits.
+ */
+.rimlit:where(:not(.rimlit *)),
+.rimlit[data-theme="system"] { color-scheme: light dark; }
+.rimlit[data-theme="light"] { color-scheme: light; }
+.rimlit[data-theme="dark"] { color-scheme: dark; }
+
+.rimlit {
+  --rl-surface: light-dark(#e7e5e1, #1b1c21);
+  --rl-high: light-dark(#eeece8, #24252a);
+  --rl-text: light-dark(#292627, #eeeff1);
+  --rl-muted: light-dark(#686461, #adaeb4);
+  --rl-accent: light-dark(#1d7f3b, #2daf55);
+  --rl-danger: light-dark(#be241f, #f7655e);
+  --rl-dim: light-dark(rgb(150 137 131 / 52%), rgb(3 3 6 / 52%));
+  --rl-light: light-dark(rgb(255 255 255 / 95%), rgb(57 58 63 / 48%));
+  --rl-rule: light-dark(rgb(45 33 27 / 13%), rgb(255 255 255 / 14%));
+  --rl-depth: 1;
+  --rl-radius: 2rem;
+  --rl-gap: 1.125rem;
+  --rl-ease: cubic-bezier(.3, 0, .2, 1);
+  --rl-font: "Rimlit Inter", Inter, system-ui, sans-serif;
+
+  /* Distances that scale with --rl-depth. */
+  --rl-rise: calc(.65rem * var(--rl-depth));
+  --rl-lift: calc(.35rem * var(--rl-depth));
+  --rl-dip: calc(.23rem * var(--rl-depth));
+
+  --rl-inset:
+    inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) var(--rl-dim),
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) var(--rl-light);
+
+  /*
+   * Raised surfaces: a dark shadow below, a light one above, and a fine bevel inside the edge.
+   * The dark shadow has a different shape in each theme. light-dark() only accepts colours, so
+   * both shapes are listed and one of them is transparent. The bevel stays 1px at any depth.
+   */
+  --rl-shadow:
+    calc(.5rem * var(--rl-depth)) calc(.5625rem * var(--rl-depth)) calc(1.5rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 39%), transparent),
+    var(--rl-rise) var(--rl-rise) calc(3.1 * var(--rl-rise)) light-dark(transparent, var(--rl-dim)),
+    calc(-.25rem * var(--rl-depth)) calc(-.3125rem * var(--rl-depth)) calc(.9375rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 33%)),
+    inset 1px 1px 1.1px light-dark(rgb(255 255 255 / 85%), rgb(226 231 250 / 17%));
+  --rl-raised-outer:
+    calc(.25rem * var(--rl-depth)) calc(.3125rem * var(--rl-depth)) calc(.6875rem * var(--rl-depth)) calc(-.0625rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 41%), transparent),
+    var(--rl-lift) var(--rl-lift) calc(2.4 * var(--rl-lift)) light-dark(transparent, var(--rl-dim)),
+    calc(-.125rem * var(--rl-depth)) calc(-.1875rem * var(--rl-depth)) calc(.5rem * var(--rl-depth)) calc(-.09375rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%));
+  --rl-raised:
+    var(--rl-raised-outer),
+    inset 1px 1px 1px light-dark(rgb(255 255 255 / 78%), rgb(226 231 250 / 16%));
+  /* A weaker bevel, because the primary button adds a warm one of its own. */
+  --rl-primary-raised:
+    var(--rl-raised-outer),
+    inset 1px 1px 1px light-dark(rgb(255 255 255 / 20%), rgb(226 231 250 / 16%));
+  --rl-thumb:
+    calc(.175rem * var(--rl-depth)) calc(.1875rem * var(--rl-depth)) calc(.375rem * var(--rl-depth)) calc(-.03125rem * var(--rl-depth)) light-dark(rgb(150 137 131 / 43%), transparent),
+    var(--rl-dip) var(--rl-dip) calc(2 * var(--rl-dip)) light-dark(transparent, var(--rl-dim)),
+    calc(-.09375rem * var(--rl-depth)) calc(-.125rem * var(--rl-depth)) calc(.3125rem * var(--rl-depth)) calc(-.0625rem * var(--rl-depth)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%)),
+    inset 1px 1px 1px light-dark(rgb(255 255 255 / 72%), rgb(226 231 250 / 16%));
+
+  font: 400 1rem/1.5 var(--rl-font);
+  letter-spacing: -.022em;
+  color: var(--rl-text);
+  background-color: var(--rl-surface);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  transition: color .38s, background-color .38s;
+}

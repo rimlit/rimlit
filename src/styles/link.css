@@ -1,0 +1,13 @@
+/* A link in a text keeps the colour of the text, which is always easy to read. The line shows that it is a link. */
+.rimlit .rl-link {
+  color: inherit;
+  border-radius: .2rem;
+  text-decoration-line: underline;
+  text-decoration-color: var(--rl-line);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .22em;
+}
+.rimlit .rl-link:active { text-decoration-thickness: .15em; }
+@media (hover: hover) {
+  .rimlit .rl-link:not([aria-disabled="true"]):hover { text-decoration-thickness: .15em; }
+}

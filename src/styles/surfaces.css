@@ -1,0 +1,40 @@
+.rimlit .rl-card, .rimlit .rl-dialog {
+  background-color: var(--rl-surface);
+  color: var(--rl-text);
+  padding: var(--rl-padding, clamp(1.35rem, 3vw, 2rem));
+  border-radius: var(--rl-radius);
+  border: 0;
+  box-shadow: var(--rl-shadow);
+  min-width: 0;
+}
+.rimlit .rl-well {
+  padding: 1.15rem;
+  border-radius: calc(var(--rl-radius) * .68);
+  background-color: var(--rl-surface);
+  box-shadow: var(--rl-inset);
+}
+.rimlit .rl-title, .rimlit .rl-heading {
+  margin: 0;
+  line-height: 1.16;
+  color: var(--rl-text);
+  letter-spacing: -.05em;
+  font-weight: 600;
+  -webkit-text-stroke: .014em;
+}
+.rimlit .rl-title { font-size: clamp(2rem, 4vw, 3rem); }
+.rimlit .rl-heading { font-size: 1.35rem; letter-spacing: -.04em; }
+.rimlit .rl-muted { margin: 0; color: var(--rl-muted); font-size: .925rem; }
+.rimlit .rl-divider { border: 0; border-top: 1px solid var(--rl-rule); width: 100%; margin: 0; }
+.rimlit .rl-badge, .rimlit .rl-avatar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+  color: var(--rl-text);
+  background-color: var(--rl-high);
+  border-radius: 99rem;
+  font-weight: 600;
+  font-size: .825rem;
+  padding: .3rem .8rem;
+}
+.rimlit .rl-avatar { height: 3rem; width: 3rem; padding: 0; font-size: 1rem; box-shadow: var(--rl-raised); object-fit: cover; }

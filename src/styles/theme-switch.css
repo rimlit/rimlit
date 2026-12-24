@@ -1,0 +1,35 @@
+/* The recessed theme switch uses two icons in one moving disc. */
+.rimlit .rl-theme {
+  position: relative;
+  width: 4.75rem;
+  height: 2.5rem;
+  min-height: 0;
+  padding: 0;
+  box-shadow: var(--rl-inset);
+  flex: none;
+}
+.rimlit .rl-theme::before {
+  content: "";
+  position: absolute;
+  inset-block-start: .25rem;
+  inset-inline-start: .25rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--rl-surface);
+  box-shadow: var(--rl-thumb);
+  transition: transform .4s var(--rl-ease), box-shadow .35s, background .35s;
+}
+.rimlit .rl-theme .rl-icon {
+  position: absolute;
+  inset-block-start: .675rem;
+  inset-inline-start: .675rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--rl-line);
+  transition: transform .4s var(--rl-ease), opacity .3s;
+}
+.rimlit .rl-theme .rl-icon + .rl-icon { opacity: 0; transform: rotate(-60deg); }
+.rimlit .rl-theme[aria-checked="true"]::before { transform: translateX(calc(2.25rem * var(--rl-flip, 1))); }
+.rimlit .rl-theme[aria-checked="true"] .rl-icon { opacity: 0; transform: translateX(calc(2.25rem * var(--rl-flip, 1))) rotate(60deg); }
+.rimlit .rl-theme[aria-checked="true"] .rl-icon + .rl-icon { opacity: 1; transform: translateX(calc(2.25rem * var(--rl-flip, 1))); }

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rimlit · Component library</title>
+  <link rel="icon" href="favicon.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/rimlit.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="../dist/rimlit.global.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body class="rimlit">
+  <div class="gallery">
+    <header class="mast">
+      <a class="rl-brand" href="#library"><span class="brand-icon"><svg class="logo" viewBox="-1.6 0 24 24" aria-hidden="true"><defs><linearGradient id="brand-dome" x1=".15" y1=".1" x2=".85" y2=".9"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><g fill="url(#brand-dome) currentColor"><circle cx="8.2" cy="4.4" r="2.9"/><circle cx="8.2" cy="12" r="2.9"/><circle cx="8.2" cy="19.6" r="2.9"/><circle cx="15.8" cy="12" r="2.9"/></g></svg></span>Rimlit</a>
+      <div class="rl-tabs" role="tablist" aria-label="Explore Rimlit">
+        <button type="button" role="tab" aria-controls="library" id="tab-library" aria-selected="true">Components</button>
+        <button type="button" role="tab" aria-controls="theme" id="tab-theme" aria-selected="false" tabindex="-1">Theme</button>
+        <button type="button" role="tab" aria-controls="start" id="tab-start" aria-selected="false" tabindex="-1">Get started</button>
+      </div>
+      <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+</button>
+    </header>
+    <main>
+      <section class="rl-panel" id="library" role="tabpanel" aria-labelledby="tab-library">
+        <div class="page-title">
+          <h1 class="rl-title">Component library<span>.</span></h1>
+          <label class="filter">
+            <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16 16 5 5"/></svg>
+            <input id="search" class="rl-control" type="search" aria-label="Search components" autocomplete="off" placeholder="Search components">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="examples">
+        <article class="rl-card example " id="buttons" data-keywords="primary secondary action save cancel icon toggle favourite heart bookmark star bell">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Buttons</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Buttons" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack" style="gap:1.7rem">
+              <div class="rl-row">
+                <button type="button" class="rl-button rl-primary" id="save"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg> Save</button>
+                <button type="button" class="rl-button" id="cancel">Cancel</button>
+              </div>
+              <div class="rl-row" style="gap:.95rem">
+                <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Like" aria-pressed="true"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 5.2c-2.3-2.1-6.4-1.7-8.3 1.2-2-2.9-6.2-3.3-8.3-1.1C-1 10 4.8 16.4 12 21c7.1-4.6 13-11.1 8.3-15.8Z"/></svg></button>
+                <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Bookmark" aria-pressed="false"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6c0-2 1-3 3-3h8c2 0 3 1 3 3v14c0 1-.5 1.3-1.3.8L12 17l-5.7 3.8c-.8.5-1.3.2-1.3-.8Z"/></svg></button>
+                <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Favourite" aria-pressed="false"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 3 6 6.6 1-4.8 4.6 1.2 6.6-6-3.1L6 21l1.2-6.6-4.8-4.6 6.6-1Z"/></svg></button>
+                <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Notifications" aria-pressed="false"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 4.4 2 4.5 2 6s-3 1.8-9 1.8S3 17.5 3 16s2-1.6 2-6ZM10 21q2 1.6 4 0"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="fields" data-keywords="name text input email dropdown select role address icon contact invalid error message validation">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Form fields</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Form fields" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack">
+              <label class="rl-entry">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12C2 4.5 2.55 4 12 4S22 4.5 22 12 21.45 20 12 20 2 19.5 2 12ZM2.3 8L9.2 11.32Q12 12.68 14.8 11.32L21.7 8"/></svg>
+                <span>Email</span>
+                <input type="email" name="email" value="alex@example.com" autocomplete="off">
+              </label>
+              <label class="rl-entry">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6.1 21Q4 21 4 19C4 12.3 20 12.3 20 19Q20 21 17.9 21Z"/></svg>
+                <span>Role</span>
+                <select name="role">
+                  <option>Designer</option>
+                  <option>Developer</option>
+                  <option>Editor</option>
+                </select>
+              </label>
+              <div class="rl-field">
+                <label for="code">Code</label>
+                <input class="rl-control" id="code" inputmode="numeric" autocomplete="off" aria-invalid="true" aria-describedby="code-error" value="12">
+                <span class="rl-error" id="code-error">Enter all six digits.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="choices" data-keywords="choice checkbox radio toggle switch notification">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Selection controls</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Selection controls" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack" style="gap:1.3rem">
+              <label class="rl-choice rl-between">Notifications
+                <input class="rl-switch" role="switch" type="checkbox" checked>
+              </label>
+              <label class="rl-choice rl-between">Remember me
+                <input class="rl-check" type="checkbox" checked>
+              </label>
+              <div class="rl-row rl-between" role="group" aria-label="Visibility">
+                <label class="rl-choice"><input class="rl-radio" type="radio" name="visibility" checked> Private</label>
+                <label class="rl-choice"><input class="rl-radio" type="radio" name="visibility"> Public</label>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="disc" data-keywords="login animation logo braille loading disc indicator verification">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Status ring</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Status ring" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack" style="align-items:center;gap:.65rem">
+              <button type="button" class="rl-disc" id="ring" data-rl-toggle aria-pressed="false" aria-label="Toggle verification preview">
+                <svg class="rl-ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="43" pathLength="100"></circle>
+                </svg>
+                <svg class="rl-icon logo" viewBox="-1.6 0 24 24" aria-hidden="true"><g fill="url(#brand-dome) currentColor" stroke="none"><circle cx="8.2" cy="4.4" r="2.9"/><circle cx="8.2" cy="12" r="2.9"/><circle cx="8.2" cy="19.6" r="2.9"/><circle cx="15.8" cy="12" r="2.9"/></g></svg>
+                <svg hidden class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>
+              </button>
+              <span class="rl-muted" id="ring-caption" aria-live="polite">Tap to verify</span>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="tabs" data-keywords="navigation segmented button radio selection keyboard profile sign in join">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Tabs</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Tabs" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack">
+              <div class="rl-tabs" role="tablist" aria-label="Account" style="width:100%">
+                <button type="button" role="tab" id="profile-tab" aria-selected="true" aria-controls="profile-pane">Profile</button>
+                <button type="button" role="tab" id="security-tab" aria-selected="false" aria-controls="security-pane" tabindex="-1">Security</button>
+              </div>
+              <div class="rl-panel" id="profile-pane" role="tabpanel" aria-labelledby="profile-tab">
+                <label class="rl-entry">
+                  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6.1 21Q4 21 4 19C4 12.3 20 12.3 20 19Q20 21 17.9 21Z"/></svg>
+                  <span>Display name</span>
+                  <input type="text" value="Alex Morgan" autocomplete="off">
+                </label>
+              </div>
+              <div class="rl-panel" id="security-pane" role="tabpanel" aria-labelledby="security-tab" hidden>
+                <label class="rl-choice rl-between" style="width:100%;min-height:4rem">Two-step verification
+                  <input type="checkbox" class="rl-switch" role="switch">
+                </label>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="card" data-keywords="name avatar badge user card surface elevated shadow link email">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Profile card</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Profile card" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <article class="rl-card rl-stack" style="--rl-padding:1.35rem;--rl-gap:.95rem">
+              <div class="rl-row">
+                <span class="rl-avatar" aria-hidden="true">AM</span>
+                <div>
+                  <h3 class="rl-heading" style="font-size:1.08rem">Alex Morgan</h3>
+                  <p class="rl-muted">Product designer</p>
+                </div>
+              </div>
+              <hr class="rl-divider">
+              <div class="rl-row rl-between">
+                <span class="rl-muted">Access</span>
+                <span class="rl-badge">Editor</span>
+              </div>
+              <div class="rl-row rl-between">
+                <span class="rl-muted">Email</span>
+                <a class="rl-link" href="mailto:alex@example.com">alex@example.com</a>
+              </div>
+            </article>
+          </div>
+        </article>
+        <article class="rl-card example wide" id="navbar" data-keywords="navigation responsive menu mobile hamburger links header switch dark light theme">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Navbar</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Navbar" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <nav class="rl-nav" aria-label="Example navigation">
+              <a class="rl-brand" href="#navbar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Studio</a>
+              <button class="rl-burger" type="button" aria-label="Navigation menu" data-rl-burger aria-expanded="false" aria-controls="nav-links">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16m-16 5.5h16m-16 5.5h16"/></svg>
+              </button>
+              <div class="rl-links" id="nav-links">
+                <a href="#buttons">Buttons</a>
+                <a href="#fields">Forms</a>
+                <a href="#tabs">Tabs</a>
+              </div>
+              <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
+              <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+              <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+            </button>
+            </nav>
+          </div>
+        </article>
+        <article class="rl-card example " id="feedback" data-keywords="modal alert notification popup toast short confirm">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Dialog & messages</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Dialog & messages" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack">
+              <div class="rl-alert">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>
+                <span>Your trial ends in three days.</span>
+              </div>
+              <button type="button" class="rl-button" data-rl-open="confirm">Open dialog</button>
+              <button type="button" class="rl-button" id="toast">Show message</button>
+            </div>
+            <dialog class="rl-dialog" id="confirm" aria-labelledby="confirm-title">
+              <div class="rl-stack">
+                <h2 class="rl-heading" id="confirm-title">Apply changes?</h2>
+                <p class="rl-muted">This is a preview. You can also press Escape to close it.</p>
+                <div class="rl-row">
+                  <button type="button" class="rl-button rl-primary" id="apply" data-rl-close>Apply</button>
+                  <button type="button" class="rl-button" data-rl-close>Cancel</button>
+                </div>
+              </div>
+            </dialog>
+          </div>
+        </article>
+        <article class="rl-card example " id="slider" data-keywords="range control percentage value volume bar">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Slider & progress</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Slider & progress" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack" style="gap:1.45rem">
+              <label class="rl-field">
+                <span class="rl-row rl-between">Volume <output id="level" for="volume">64%</output></span>
+                <input class="rl-range" id="volume" type="range" min="0" max="100" value="64">
+              </label>
+              <label class="rl-field">
+                <span>Progress</span>
+                <progress class="rl-progress" id="meter" value="64" max="100">64%</progress>
+              </label>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="textarea" data-keywords="input message notes forms textarea comment upload attachment picture document">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Text area & file</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Text area & file" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack">
+              <label class="rl-field">
+                <span>Notes</span>
+                <textarea class="rl-control" name="notes" rows="3" maxlength="250" placeholder="Write a note…"></textarea>
+              </label>
+              <label class="rl-field">
+                <span>Attachment</span>
+                <input class="rl-control" type="file" name="attachment">
+              </label>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="details" data-keywords="faq disclosure questions answers collapsible section details summary">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Accordion</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Accordion" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div>
+              <details class="rl-details" name="faq" open>
+                <summary>How do I use this?</summary>
+                <p class="rl-muted">Open a component’s code and paste it inside your Rimlit container.</p>
+              </details>
+              <details class="rl-details" name="faq">
+                <summary>Can I change the colours?</summary>
+                <p class="rl-muted">Set the accent in the Theme tab and copy the CSS into your project.</p>
+              </details>
+            </div>
+          </div>
+        </article>
+        </div>
+        <div id="empty" hidden>
+          <p role="status">No matching components.</p>
+          <button type="button" id="clear" class="rl-button">Clear search</button>
+        </div>
+      </section>
+      <section class="rl-panel" id="theme" role="tabpanel" aria-labelledby="tab-theme" hidden>
+        <div class="page-title">
+          <h1 class="rl-title">Theme<span>.</span></h1>
+          <button class="rl-button" id="reset-theme" type="button"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8.25 8.25 0 1 1 1.5 6M4 5v6h6"/></svg> Reset</button>
+        </div>
+        <div class="editor">
+          <div class="rl-stack edit-controls">
+            <fieldset>
+              <legend>Accent colour</legend>
+              <div class="rl-row swatches">
+                <input type="radio" aria-label="Coral" title="Coral" name="accent" value="light-dark(#d93b14, #f15d38)" style="--swatch:light-dark(#d93b14, #f15d38)">
+                <input type="radio" aria-label="Amber" title="Amber" name="accent" value="light-dark(#fba307, #fbb136)" style="--swatch:light-dark(#fba307, #fbb136)">
+                <input type="radio" aria-label="Fern" title="Fern" name="accent" value="light-dark(#1d7f3b, #2daf55)" style="--swatch:light-dark(#1d7f3b, #2daf55)" checked>
+                <input type="radio" aria-label="Lake" title="Lake" name="accent" value="light-dark(#226fb3, #489ce9)" style="--swatch:light-dark(#226fb3, #489ce9)">
+                <input type="radio" aria-label="Iris" title="Iris" name="accent" value="light-dark(#7043c3, #9f80eb)" style="--swatch:light-dark(#7043c3, #9f80eb)">
+                <input type="radio" aria-label="Rose" title="Rose" name="accent" value="light-dark(#c2336f, #ea6294)" style="--swatch:light-dark(#c2336f, #ea6294)">
+                <input type="color" aria-label="Custom colour" title="Custom colour" id="custom-accent">
+              </div>
+            </fieldset>
+            <label class="rl-field">
+              <span class="rl-row rl-between">Corner radius <output id="round-val" for="round">32 px</output></span>
+              <input type="range" class="rl-range" min="10" max="48" value="32" id="round">
+            </label>
+            <label class="rl-field">
+              <span class="rl-row rl-between">Shadow depth <output id="depth-val" for="depth">100%</output></span>
+              <input type="range" class="rl-range" min="35" max="145" step="5" value="100" id="depth">
+            </label>
+            <div class="code-area"><pre id="theme-code"><code></code></pre><button class="rl-button rl-small" type="button" data-copy="theme-code"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.8 5.2C15.5 3 14.6 2.8 12 2.8H6.5C3.7 2.8 3 3.9 3 6.4v5.9C3 15 3.7 16 5.4 16"/></svg> Copy</button></div>
+            <p class="rl-muted">Paste this rule after the library stylesheet. The values apply to light and dark mode.</p>
+          </div>
+          <div class="rl-card rl-stack sample">
+            <div class="rl-row rl-between">
+              <h2 class="rl-heading">Preferences</h2>
+              <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+</button>
+            </div>
+            <label class="rl-entry">
+              <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M6.1 21Q4 21 4 19C4 12.3 20 12.3 20 19Q20 21 17.9 21Z"/></svg>
+              <span>Display name</span>
+              <input type="text" name="display" value="Alex Morgan">
+            </label>
+            <label class="rl-choice rl-between">Email updates <input type="checkbox" class="rl-switch" role="switch" checked></label>
+            <label class="rl-choice rl-between">Show my profile <input type="checkbox" class="rl-switch" role="switch"></label>
+            <hr class="rl-divider">
+            <button type="button" class="rl-button rl-primary" data-copy="theme-code"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.8 5.2C15.5 3 14.6 2.8 12 2.8H6.5C3.7 2.8 3 3.9 3 6.4v5.9C3 15 3.7 16 5.4 16"/></svg> Copy theme CSS</button>
+          </div>
+        </div>
+      </section>
+      <section class="rl-panel" id="start" role="tabpanel" aria-labelledby="tab-start" hidden>
+        <div class="page-title"><h1 class="rl-title">Get started<span>.</span></h1></div>
+        <div class="guide">
+          <div class="rl-stack">
+            <h2 class="rl-heading">Add Rimlit to a page</h2>
+            <p>Rimlit is not on npm yet. Until its first release, copy <code>rimlit.css</code>, <code>rimlit.global.js</code> and <code>fonts/</code> from <code>dist/</code> into one folder of your site. Put the first two tags in the page head and the rest in the body.</p>
+            <div class="code-area"><pre id="starter-code"><code>&lt;link rel="stylesheet" href="./rimlit.css"&gt;
+&lt;script src="./rimlit.global.js" defer&gt;&lt;/script&gt;
+
+&lt;main class="rimlit"&gt;
+  &lt;section class="rl-card rl-stack"&gt;
+    &lt;h1 class="rl-heading"&gt;Settings&lt;/h1&gt;
+    &lt;label class="rl-field"&gt;
+      &lt;span&gt;Display name&lt;/span&gt;
+      &lt;input class="rl-control" name="name"&gt;
+    &lt;/label&gt;
+    &lt;button class="rl-button rl-primary" type="button"
+            data-rl-open="preview"&gt;Preview&lt;/button&gt;
+    &lt;dialog class="rl-dialog" id="preview" aria-label="Preview"&gt;
+      &lt;p&gt;Ready to customise.&lt;/p&gt;
+      &lt;button type="button" class="rl-button" data-rl-close&gt;Close&lt;/button&gt;
+    &lt;/dialog&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre><button class="rl-button rl-small" type="button" data-copy="starter-code"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.8 5.2C15.5 3 14.6 2.8 12 2.8H6.5C3.7 2.8 3 3.9 3 6.4v5.9C3 15 3.7 16 5.4 16"/></svg> Copy</button></div>
+            <p>Wrap the page or an individual section in <code>class="rimlit"</code>. Open the code button <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> on any example to copy its HTML. Give each instance unique IDs when reusing a snippet.</p>
+            <p>Use CSS alone for surfaces and native form controls. Add the script for menus, tabs, toggles, theme switches, dialogs and short messages.</p>
+          </div>
+          <article class="rl-card rl-stack starter">
+            <span class="rl-avatar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg></span>
+            <h2 class="rl-heading">Fieldbook</h2>
+            <p class="rl-muted">A working mushroom journal built with the library. Add an observation, open a saved entry and try the responsive navigation.</p>
+            <a id="get-starter" class="rl-button rl-primary" href="../examples/fieldbook/index.html" target="_blank" rel="noopener">Open starter page</a>
+            <p class="rl-muted">Entries stay in your browser. You find the page in <code>examples/fieldbook/</code>.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="rl-row rl-between"><span>Rimlit <span class="version">v0.1.0</span></span><span>Interfaces you can feel.</span></footer>
+  </div>
+  <dialog class="rl-dialog" id="source" aria-labelledby="source-title">
+    <div class="rl-stack">
+      <div class="rl-row rl-between">
+        <h2 class="rl-heading" id="source-title">Component code</h2>
+        <button type="button" class="rl-button rl-square rl-quiet" aria-label="Close" data-rl-close><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+      <p class="rl-muted">Paste inside a <code>.rimlit</code> container. Include the library files once per page.</p>
+      <pre id="sample-code" tabindex="0"><code></code></pre>
+      <button class="rl-button rl-primary" type="button" data-copy="sample-code"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.8 5.2C15.5 3 14.6 2.8 12 2.8H6.5C3.7 2.8 3 3.9 3 6.4v5.9C3 15 3.7 16 5.4 16"/></svg> Copy code</button>
+    </div>
+  </dialog>
+  <script id="demo-buttons">
+document.getElementById('save').onclick = () => {
+  Rimlit.notify(document.querySelector('.rimlit'), 'Saved');
+};
+document.getElementById('cancel').onclick = () => {
+  Rimlit.notify(document.querySelector('.rimlit'), 'Cancelled');
+};
+  </script>
+  <script id="demo-disc">
+const ring = document.getElementById('ring');
+ring.addEventListener('click', () => {
+  const checked = ring.getAttribute('aria-pressed') === 'true';
+  const [logo, tick] = ring.querySelectorAll('.rl-icon');
+  logo.toggleAttribute('hidden', checked);
+  tick.toggleAttribute('hidden', !checked);
+  document.getElementById('ring-caption').textContent = checked ? 'Verified' : 'Tap to verify';
+});
+  </script>
+  <script id="demo-feedback">
+const announce = () => Rimlit.notify(document.querySelector('.rimlit'), 'Changes applied');
+document.getElementById('toast').onclick = announce;
+document.getElementById('apply').onclick = announce;
+  </script>
+  <script id="demo-slider">
+document.getElementById('volume').addEventListener('input', event => {
+  document.getElementById('level').value = event.target.value + '%';
+  document.getElementById('meter').value = Number(event.target.value);
+});
+  </script>
+</body>
+</html>

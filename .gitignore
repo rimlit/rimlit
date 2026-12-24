@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tgz
+.superpowers/
+.claude-receipts/
+backup/
+.DS_Store

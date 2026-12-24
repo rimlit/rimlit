@@ -1,0 +1,37 @@
+/*
+ * For people whose device asks for more contrast: a clear edge everywhere, and stronger marks.
+ * Contrast themes in Windows also report this wish. They are left to forced-colors.css.
+ */
+@property --rl-chosen { syntax: "<color>"; inherits: true; initial-value: #1d7f3b; }
+@media (prefers-contrast: more) and (forced-colors: none) {
+  .rimlit {
+    --rl-muted: var(--rl-text);
+    --rl-rule: var(--rl-text);
+  }
+  .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-links a) {
+    --rl-chosen: var(--rl-mark, var(--rl-accent));
+    /* Limiting the lightness is enough for any colour. */
+    --rl-state: light-dark(oklab(from var(--rl-chosen) min(l, .54) a b), oklab(from var(--rl-chosen) max(l, .65) a b));
+    --rl-on-state: var(--rl-surface);
+  }
+  .rimlit :is(
+    .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-burger,
+    .rl-tabs, .rl-tabs > [aria-selected="true"], .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
+  ) { border: 1px solid var(--rl-text); }
+  .rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button { border: 1px solid var(--rl-text); }
+  .rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) {
+    border-color: var(--rl-text);
+    outline-color: var(--rl-text);
+    box-shadow: var(--rl-inset);
+  }
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size])::picker(select) { border: 1px solid var(--rl-text); }
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) option:focus-visible,
+  .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]):not(:has(option:focus-visible)) option:enabled:hover { outline: 2px solid var(--rl-text); outline-offset: -2px; }
+  .rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { border: 2px solid var(--rl-danger); }
+  .rimlit :is(.rl-button, .rl-disc)[aria-pressed="true"] { border-width: 2px; }
+  .rimlit :is(.rl-switch, .rl-theme, .rl-disc)::before { box-sizing: border-box; border: 1px solid var(--rl-text); }
+  .rimlit .rl-theme::before, .rimlit .rl-theme .rl-icon { margin: -1px; } /* The border moved them inwards. */
+  .rimlit .rl-range::-webkit-slider-runnable-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
+  .rimlit .rl-range::-moz-range-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
+  .rimlit .rl-range::-webkit-slider-thumb { margin-top: calc(-.39rem - 1px); }
+}

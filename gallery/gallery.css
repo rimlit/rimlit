@@ -1,0 +1,206 @@
+/* This file is specific to the documentation. The components only need rimlit.css. */
+body { margin: 0; }
+.gallery { box-sizing: border-box; max-width: 81rem; margin: auto; padding: 2.2rem clamp(1.45rem,5vw,4.5rem) 0; }
+.gallery .mast {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+.gallery .mast .rl-brand {
+  font-size: 1.62rem;
+  letter-spacing: -.062em;
+  gap: .78rem;
+  justify-self: start;
+  border-radius: 1.6rem;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.gallery .brand-icon {
+  width: 2.85rem;
+  height: 2.85rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--rl-accent);
+  box-shadow: var(--rl-raised);
+  transition: box-shadow .38s;
+}
+/*
+ * The icon is the letter r in Braille, in the brand and in the status ring. Each dot is a small dome:
+ * lighter towards the light and darker away from it, with soft shadows below. Three of the four dots
+ * are on the left, so the drawing sits right of the middle of its box (see the viewBox) to look centred.
+ */
+.gallery .logo {
+  color: var(--rl-accent);
+  fill: currentColor;
+  overflow: visible;
+  filter:
+    drop-shadow(calc(.03rem * var(--rl-depth)) calc(.04rem * var(--rl-depth)) calc(.03rem * var(--rl-depth)) light-dark(rgb(90 80 76 / 30%), rgb(0 0 0 / 45%)))
+    drop-shadow(calc(.13rem * var(--rl-depth)) calc(.17rem * var(--rl-depth)) calc(.17rem * var(--rl-depth)) var(--rl-dim))
+    drop-shadow(calc(-.08rem * var(--rl-depth)) calc(-.1rem * var(--rl-depth)) calc(.12rem * var(--rl-depth)) var(--rl-light));
+}
+.gallery .brand-icon .logo { width: 1.85rem; height: 1.85rem; transition: transform .18s var(--rl-ease); }
+/* The shading is defined once, in the brand. */
+.gallery .logo stop { stop-color: var(--rl-accent); }
+/* Without this, an older browser would draw black dots. With it, flat ones. */
+@supports (color: color-mix(in oklab, red calc(10% * 2), white)) {
+  .gallery .logo stop:first-child { stop-color: color-mix(in oklab, var(--rl-accent), white calc(28% * var(--rl-depth))); }
+  .gallery .logo stop:last-child { stop-color: color-mix(in oklab, var(--rl-accent), black calc(24% * var(--rl-depth))); }
+}
+/* Pressing the brand presses the badge in, at once, and the dots go flat. */
+.gallery .mast .rl-brand:active .brand-icon { box-shadow: var(--rl-inset); transition: box-shadow 45ms ease-out; }
+.gallery .mast .rl-brand:active .logo { filter: none; transform: scale(.94); }
+.gallery .mast .rl-brand:active .logo g { fill: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery .brand-icon, .gallery .brand-icon .logo { transition-duration: 0s !important; }
+}
+@media (prefers-contrast: more) and (forced-colors: none) {
+  .gallery .brand-icon { box-sizing: border-box; border: 1px solid var(--rl-text); }
+}
+.gallery .mast .rl-theme { justify-self: end; }
+.gallery .mast .rl-tabs > button { min-width: 6.5rem; }
+.gallery .page-title {
+  margin-block: clamp(3rem,6.3vw,5.15rem) 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+.gallery .rl-title span { color: var(--rl-accent); }
+.gallery .filter { display: grid; align-items: center; position: relative; width: min(100%,18rem); }
+.gallery .filter .rl-control { padding: .65rem 2.8rem .65rem 3rem; font-size: .95rem; }
+.gallery .filter .rl-icon { position: absolute; left: 1.2rem; color: var(--rl-muted); width: 1.15rem; }
+.gallery kbd {
+  font: 400 .87rem/1.15rem var(--rl-font);
+  border: 1px solid var(--rl-rule);
+  position: absolute;
+  right: 1.2rem;
+  border-radius: .4rem;
+  width: 1.15rem;
+  text-align: center;
+  color: var(--rl-muted);
+  pointer-events: none;
+}
+.gallery .filter:focus-within kbd, .gallery .filter:has(:not(:placeholder-shown):is(input)) kbd { display: none; }
+.gallery .examples { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.75rem, 3vw, 2.6rem); grid-auto-flow: dense; }
+.gallery .example {
+  display: flex;
+  flex-direction: column;
+  --rl-padding: clamp(1.45rem,2.4vw,2rem);
+  min-height: 17.8rem;
+  gap: 1.25rem;
+}
+.gallery .example[hidden] { display: none; }
+.gallery .example-title { margin-top: -.32rem; gap: .25rem; flex-wrap: nowrap; }
+.gallery .example-title .rl-heading { font-size: 1.22rem; }
+.gallery .inspect { margin-inline-end: -.6rem; color: var(--rl-muted); }
+.gallery .inspect:hover { color: var(--rl-text); }
+.gallery [data-example] { display: grid; align-content: center; flex: 1; min-width: 0; }
+.gallery [data-example] > * { min-width: 0; }
+.gallery #buttons [data-example] .rl-row { justify-content: space-between; }
+.gallery #buttons [data-example] .rl-row:first-child .rl-button { flex: 1; padding-inline: .9rem; }
+.gallery .wide { grid-column: span 2; }
+.gallery .wide .rl-nav { padding-block: .8rem; }
+.gallery #empty { padding-block: 2rem; text-align: center; }
+.gallery .example:target { outline: 2px solid var(--rl-accent); outline-offset: .35rem; }
+.gallery .example { scroll-margin-top: 2rem; }
+.gallery footer { padding: 3.8rem 0 2.5rem; font-size: .875rem; color: var(--rl-muted); }
+.gallery .version { padding-inline-start: .3rem; }
+.gallery .editor,.gallery .guide { display: grid; align-items: start; gap: 4rem; grid-template-columns: minmax(0,1.5fr) minmax(18.5rem,1fr); }
+.gallery .editor { grid-template-columns: minmax(0,1.1fr) minmax(20rem,1fr); }
+.gallery .edit-controls { --rl-gap: 1.75rem; }
+.gallery .edit-controls .rl-field { font-size: 1rem; }
+.gallery fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.gallery legend { font-weight: 600; margin-bottom: 1rem; }
+.gallery .swatches { gap: clamp(.6rem,1.3vw,1.15rem); }
+.gallery .swatches input {
+  appearance: none;
+  cursor: pointer;
+  width: clamp(2rem,5vw,2.65rem);
+  height: clamp(2rem,5vw,2.65rem);
+  border-radius: 100%;
+  box-shadow: var(--rl-thumb);
+  background: var(--swatch);
+  background-clip: padding-box;
+  margin: 0;
+  border: .23rem solid var(--rl-surface);
+}
+/* The custom colour shows a plus until one is chosen. */
+.gallery .swatches [type="color"] {
+  --line: linear-gradient(var(--rl-text), var(--rl-text)) center no-repeat;
+  --swatch: var(--line), var(--line), var(--rl-high);
+  padding: 0;
+  color: transparent;
+  background-size: 38% 2px, 2px 38%, auto;
+}
+.gallery .swatches [type="color"]::-webkit-color-swatch { visibility: hidden; }
+.gallery .swatches [type="color"]::-moz-color-swatch { visibility: hidden; }
+.gallery .swatches input:checked,
+.gallery .swatches:not(:has(:checked)) [type="color"] { outline: 2px solid var(--rl-text); outline-offset: .15rem; }
+.gallery .swatches input:focus-visible { outline-style: dashed; }
+@media (forced-colors: active) {
+  .gallery .brand-icon { box-sizing: border-box; border: 1px solid LinkText; }
+  /* This mode removes the shadows of boxes, but not these. A colour of its own would also stay, so the drawing takes the one around it. */
+  .gallery .logo { filter: none; color: inherit; }
+  .gallery .logo g { fill: currentColor; }
+  .gallery .swatches input { forced-color-adjust: none; border: 1px solid CanvasText; box-shadow: none; outline-color: CanvasText !important; }
+  .gallery .swatches [type="color"] { --line: linear-gradient(CanvasText, CanvasText) center no-repeat; --swatch: var(--line), var(--line), Canvas; }
+}
+.gallery .sample,.gallery .starter { --rl-gap: 1.55rem; padding: clamp(1.6rem,3vw,2.6rem); }
+.gallery .starter .rl-avatar { width: 4rem; height: 4rem; color: var(--rl-accent); }
+.gallery .starter .rl-avatar .rl-icon { height: 2rem; width: 2rem; }
+.gallery .guide p { margin: 0; line-height: 1.7; }
+.gallery .guide p .rl-icon { margin-inline: .22rem; }
+.rimlit #source { width: min(46rem, 100% - 2.5rem); }
+.rimlit #source .rl-button.rl-primary { align-self: flex-end; }
+.gallery .code-area { position: relative; min-width: 0; }
+.rimlit code { font: .91em/1.62 ui-monospace, Consolas, monospace; letter-spacing: 0; }
+.rimlit pre {
+  margin: 0;
+  box-sizing: border-box;
+  max-height: 50vh;
+  overflow: auto;
+  color: var(--rl-text);
+  background: var(--rl-surface);
+  box-shadow: var(--rl-inset);
+  padding: 1.45rem;
+  font-size: .985rem;
+  border-radius: 1.15rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  tab-size: 2;
+}
+.gallery .code-area pre { padding-bottom: 4.7rem; }
+.gallery .code-area .rl-button { position: absolute; bottom: 1rem; right: 1rem; }
+.gallery #starter-code { max-height: none; }
+@media (max-width: 67rem) {
+  .gallery .examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gallery .editor, .gallery .guide { gap: 2.4rem; }
+  .gallery .mast .rl-tabs > button { padding-inline: 1rem; min-width: 0; }
+}
+@media (max-width: 53rem) {
+  .gallery .mast { grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+  .gallery .mast .rl-tabs { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: min(100%,31rem); }
+  .gallery .page-title { margin: 2.5rem 0 2rem; }
+  .gallery .editor, .gallery .guide { grid-template-columns: minmax(0,1fr); }
+  .gallery .editor > *, .gallery .guide > * { width: 100%; max-width: 36rem; justify-self: center; }
+  .gallery .filter { width: 15.5rem; }
+}
+@media (max-width: 42rem) {
+  .gallery { padding-top: 1.6rem; }
+  .gallery .mast { gap: 1.85rem; }
+  .gallery .mast .rl-tabs > button { padding-inline: .6rem; font-size: .9rem; }
+  .gallery .examples { grid-template-columns: 1fr; }
+  .gallery .wide { grid-column: span 1; min-height: auto; }
+  .gallery #library .page-title { align-items: flex-start; flex-direction: column; margin-top: 2rem; }
+  .gallery .filter { width: 100%; }
+  .gallery #navbar .rl-nav { gap: .5rem; }
+  .gallery .filter .rl-control { font-size: 1rem; }
+  .gallery .example { --rl-padding: clamp(1.35rem,6.5vw,2rem); }
+  .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }
+  .gallery #buttons .rl-row { column-gap: .6rem !important; }
+  .gallery footer { gap: .65rem; }
+}

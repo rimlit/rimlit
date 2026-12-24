@@ -1,0 +1,49 @@
+# Design principles
+
+Rimlit should feel like a well-made physical object: calm, precise, pleasant to touch.
+
+## 1. Light explains everything
+
+One soft light shines from the top left. Raised parts are brighter there and cast a shadow to the bottom right. Sunk parts do the opposite. This also holds in right-to-left layouts, because the light does not move when the text direction changes.
+
+## 2. Height has meaning
+
+| Height | Used for |
+| --- | --- |
+| Raised | Things you can press, and cards that hold content |
+| Level | Text, links, quiet buttons |
+| Sunk | Things you fill in or slide, and buttons that are pressed |
+
+Pressing a button makes it sink. Do not use a shadow only as decoration.
+
+## 3. The rim makes it precise
+
+A fine highlight on the edge separates a surface from its background and keeps soft shadows from looking blurry. It stays one pixel wide at every depth.
+
+## 4. One surface, one accent
+
+Page, cards and controls share the same surface colour. Light separates them, not colour. The accent colour is for the main action, for things that are switched on, and for the field you are in. If everything is accented, nothing is.
+
+## 5. Motion follows the finger
+
+Movements are short, 0.05 to 0.4 seconds, and answer an action. Pressing reacts at once. Only the status ring and a progress bar without a value keep moving, because they show ongoing activity. All movement stops when the device asks for reduced motion.
+
+## 6. Native first
+
+Use the element that the browser already provides and change its look. Add a script only for behaviour the browser lacks.
+
+## 7. Beautiful must not mean unclear
+
+Text is always easy to read, focus is always visible, and state is never shown by colour alone. Where the soft look is not enough for someone, the more-contrast and forced-colours modes take over. Limits are [documented openly](accessibility.md#known-limits).
+
+## 8. Few settings, large effect
+
+Accent, radius and depth change the whole library consistently. A new setting has to earn its place.
+
+## Checking a design
+
+- Does it look right in the light and the dark theme?
+- With depth `.35` and `1.45`, and with all six gallery accents?
+- With more contrast, and in forced colours?
+- At 340 pixels width, with 200 % zoom, and right to left?
+- Can you tell what is raised, what is sunk, and what is on?

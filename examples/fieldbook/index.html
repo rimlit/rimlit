@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fieldbook · Mushroom journal</title>
+  <link rel="icon" href="../../gallery/favicon.png" sizes="32x32">
+  <link rel="icon" href="../../gallery/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../dist/rimlit.css">
+  <script defer src="../../dist/rimlit.global.js"></script>
+  <style>
+    body { margin: 0; }
+    .journal { max-width: 67rem; margin: auto; padding: 2rem clamp(1.3rem,5vw,3.5rem) 5rem; }
+    .journal .rl-brand .rl-icon { color: var(--rl-accent); width: 2rem; height: 2rem; }
+    .journal header { margin: clamp(2.4rem,7vw,4.5rem) 0 2.5rem; }
+    .journal header p { margin-top: .65rem; }
+    .journal main { --rl-col: 21rem; column-gap: 2.2rem; row-gap: 2rem; align-items: start; }
+    .journal section, .journal form { scroll-margin: 1.2rem; }
+    .journal .rl-button { overflow-wrap: anywhere; }
+    .journal .entry { text-align: start; justify-content: space-between; border-radius: 1rem; padding: .8rem 1rem; }
+    .journal .entry small { font: 400 .825rem/1.6 var(--rl-font); color: var(--rl-muted); display: block; }
+    #note-copy { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+    #note-title { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body class="rimlit">
+  <div class="journal">
+    <nav class="rl-nav" aria-label="Journal">
+      <a class="rl-brand" href="#top"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg> Fieldbook</a>
+      <button type="button" class="rl-burger" data-rl-burger aria-label="Menu" aria-expanded="false" aria-controls="links"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16m-16 5.5h16m-16 5.5h16"/></svg></button>
+      <div class="rl-links" id="links">
+        <a href="#new">New entry</a>
+        <a href="#observations">Observations</a>
+      </div>
+      <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+</button>
+    </nav>
+    <header id="top">
+      <h1 class="rl-title">Mushroom journal</h1>
+      <p class="rl-muted">Keep a record of what you found and where it grew.</p>
+    </header>
+    <main class="rl-grid">
+      <form id="new" class="rl-card rl-stack" autocomplete="off">
+        <h2 class="rl-heading">New entry</h2>
+        <label class="rl-entry">
+          <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg>
+          <span>Species</span>
+          <input name="species" placeholder="Craterellus lutescens" maxlength="90" required pattern=".*\S.*">
+        </label>
+        <label class="rl-field"><span>Date found</span>
+          <input name="day" class="rl-control" type="date" required>
+        </label>
+        <label class="rl-entry">
+          <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3C17 6 8 3 4 10a7 7 0 0 0 10 9c6-3 6.5-10 6.5-16ZM3 21c3-4 8-8 12-10"/></svg>
+          <span>Habitat</span>
+          <select name="habitat">
+            <option>Coniferous forest</option><option>Deciduous forest</option>
+            <option>Mixed forest</option><option>Meadow</option><option>Other</option>
+          </select>
+        </label>
+        <label class="rl-field"><span>Field notes</span>
+          <textarea name="notes" class="rl-control" maxlength="1000" placeholder="Nearby trees, soil, weather…"></textarea>
+        </label>
+        <button class="rl-button rl-primary" type="submit"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg> Save entry</button>
+      </form>
+      <section id="observations" class="rl-card rl-stack" aria-labelledby="history">
+        <div class="rl-row rl-between">
+          <h2 class="rl-heading" id="history">Observations</h2>
+          <span class="rl-badge" id="count">0</span>
+        </div>
+        <div class="rl-stack" id="list"></div>
+        <hr class="rl-divider">
+        <p class="rl-muted" id="storage" role="status">Saved only in this browser.</p>
+      </section>
+    </main>
+    <dialog class="rl-dialog" id="details" aria-labelledby="note-title">
+      <div class="rl-stack">
+        <h2 id="note-title" class="rl-heading"></h2>
+        <p class="rl-muted" id="note-meta"></p>
+        <p id="note-copy"></p>
+        <button class="rl-button" type="button" data-rl-close>Done</button>
+      </div>
+    </dialog>
+  </div>
+  <script>
+    // Project-specific behavior. All user-authored text is rendered as text.
+    const journal = document.querySelector('.journal');
+    const form = journal.querySelector('form');
+    const list = journal.querySelector('#list');
+    const storageKey = 'fieldbook.entries.v1';
+    const observations = [];
+    function temporary() {
+      document.getElementById('storage').textContent = 'Storage is unavailable. Entries last until you close or reload this page.';
+    }
+    try {
+      const entries = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(entries)) observations.push(...entries.filter(entry => entry && typeof entry.species === 'string'));
+    } catch { temporary(); }
+    const today = new Date();
+    form.elements.day.defaultValue = new Date(today - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    function render() {
+      list.replaceChildren();
+      document.getElementById('count').textContent = observations.length;
+      if (!observations.length) {
+        const empty = document.createElement('div');
+        empty.className = 'rl-well rl-muted';
+        empty.textContent = 'Your first observation will appear here.';
+        list.append(empty);
+      }
+      for (const item of observations) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'rl-button entry';
+        row.dataset.rlOpen = 'details';
+        const meta = item.day + ' · ' + item.habitat;
+        const text = document.createElement('span');
+        text.textContent = item.species;
+        const date = document.createElement('small');
+        date.textContent = meta;
+        text.append(date);
+        row.append(text);
+        row.addEventListener('click', () => {
+          document.getElementById('note-title').textContent = item.species;
+          document.getElementById('note-meta').textContent = meta;
+          document.getElementById('note-copy').textContent = item.notes || 'No field notes.';
+        });
+        list.append(row);
+      }
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      observations.unshift(Object.fromEntries(new FormData(form)));
+      try { localStorage.setItem(storageKey, JSON.stringify(observations)); }
+      catch { temporary(); }
+      form.reset();
+      render();
+      Rimlit.notify(document.body, 'Observation added');
+    });
+    render();
+  </script>
+</body>
+</html>

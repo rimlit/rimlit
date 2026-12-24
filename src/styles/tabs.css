@@ -1,0 +1,22 @@
+.rimlit .rl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 1.55rem; /* Half the height of one line, and still right for two. */
+  padding: .28rem;
+  background: var(--rl-surface);
+  box-shadow: var(--rl-inset);
+}
+.rimlit .rl-tabs > * {
+  flex: 1 1 auto;
+  min-height: 2.5rem;
+  padding: .6rem 1.25rem;
+  font-size: .92rem;
+  color: var(--rl-muted);
+  background: transparent;
+  box-shadow: none;
+}
+.rimlit .rl-tabs > [aria-selected="true"] { background: var(--rl-high); box-shadow: var(--rl-thumb); color: var(--rl-text); }
+.rimlit .rl-tabs > :focus-visible { outline-offset: -2px; }
+.rimlit .rl-panel { min-width: 0; }

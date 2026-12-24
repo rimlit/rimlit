@@ -1,0 +1,8 @@
+.rimlit .rl-dialog {
+  width: min(26rem, 100% - 2.5rem);
+  margin: auto; /* The browser's own value, which many resets remove. */
+  max-height: 86dvh;
+  overflow: auto;
+  box-shadow: var(--rl-shadow), 0 1.25rem 4rem rgb(0 0 0 / 20%);
+}
+.rimlit .rl-dialog::backdrop { background: rgb(25 24 24 / 38%); backdrop-filter: blur(6px); }

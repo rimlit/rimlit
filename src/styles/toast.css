@@ -1,0 +1,19 @@
+.rimlit .rl-toast {
+  position: fixed;
+  z-index: 100;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 3rem);
+  border-radius: 2rem;
+  box-shadow: 0 .35rem 1.7rem rgb(0 0 0 / 16%);
+  background: var(--rl-text);
+  color: var(--rl-surface);
+  padding: .85rem 1.4rem;
+  font-size: .94rem;
+  pointer-events: none;
+  transform: translate(-50%, .9rem);
+  opacity: 0;
+  transition: opacity .25s, transform .3s var(--rl-ease);
+}
+.rimlit .rl-toast[data-visible] { opacity: 1; transform: translate(-50%, 0); }

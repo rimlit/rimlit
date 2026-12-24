@@ -1,0 +1,8 @@
+/* Paper is white, and browsers leave out backgrounds unless they are told that they carry meaning. */
+@media print {
+  .rimlit.rimlit { color-scheme: light; }
+  .rimlit :is(.rl-check, .rl-radio, .rl-switch, .rl-range, .rl-progress, .rl-primary, [type="color"]) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

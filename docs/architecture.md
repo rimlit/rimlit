@@ -1,0 +1,104 @@
+# Architecture
+
+For people who work on Rimlit itself.
+
+## Overview
+
+```
+src/styles/*.css  ──┐
+src/fonts/*       ──┼─ scripts/build.mjs ──▶ dist/ ──▶ gallery/, examples/, tests/, npm package
+src/scripts/*.ts  ──┘   (esbuild, tsc)
+```
+
+`dist/` is not in Git. The gallery, the examples and the tests all load the built files, so they check what people will get.
+
+A build only writes the files that changed and removes what no longer belongs there. It never empties `dist/` first: an open gallery or a running test may be reading it, and would find no styles.
+
+## Regions
+
+A region is an element with the class `rimlit`. It is the border between Rimlit and the rest of the page:
+
+- Every CSS rule starts with `.rimlit`, so nothing outside is styled.
+- Each control belongs to its nearest region. A dialog, panel or menu is only found in the same region.
+- The theme belongs to the region.
+
+The class has its own name, without `rl-`, because it marks an area and is not a component.
+
+## Styles
+
+`core.css` imports all component files in a fixed order. Many rules have the same specificity, so **this order matters**: tokens and base first, then components, then motion, print, contrast and forced colours, which adjust the components.
+
+`rimlit.css` adds the fonts to it, `rimlit.no-font.css` does not.
+
+### Themes
+
+`data-theme` sets `color-scheme`, and every colour that depends on the theme is a `light-dark()` value. This means:
+
+- the device setting works without the script,
+- both values of a colour stand next to each other,
+- regions can be nested with different themes.
+
+`light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent.
+
+### More contrast and forced colours
+
+`contrast.css` and `forced-colors.css` are the only files for these modes. Only one of them applies at a time, because contrast themes in Windows usually ask for both.
+
+Marks (ticks, switch thumbs, sliders, progress) use `var(--rl-state)`. It is the project's `--rl-mark`, or else the accent, and both files replace it.
+
+### Colours that follow from the accent
+
+`base.css` derives a few internal colours from the accent: the text on it, the soft shade of bright marks, and the colour of thin lines and of the active field. A project then only sets one colour. They are set on each element, not on the region. Otherwise, an accent that is set on a single card would have no effect.
+
+This uses relative colours such as `oklab(from …)`. Their origin is always a colour registered with `@property`, because the oldest supported browsers cannot derive a colour from a `light-dark()` value. A test checks this.
+
+Forced colours remove gradients and replace backgrounds. Parts that need their own colour there use `forced-color-adjust: none` with system colours.
+
+### Dropdowns
+
+The open list is the browser's own, styled with `appearance: base-select` in `dropdown.css`. Everything there is inside `@supports` and `@media not (pointer: coarse)`, so other browsers, phones and tablets keep their native list. [ADR 3](adr/0003-dropdown-and-active-field.md) explains why there is no list of our own.
+
+## Script
+
+| File | Responsibility |
+| --- | --- |
+| `index.ts` | The module: exports `init`, `setTheme`, `notify` |
+| `global.ts` | The script tag build: sets `window.Rimlit` |
+| `instance.ts` | Creates the one instance, attaches listeners, watches for new elements |
+| `regions.ts` | Finds regions and elements in them |
+| `theme.ts`, `tabs.ts`, `burger.ts`, `dialog.ts`, `toast.ts` | One behaviour each |
+
+- **One instance per document.** It is stored on the document under `Symbol.for('@rimlit/ui')`. Loading Rimlit twice returns the first one, because two would undo each other's clicks.
+- **Listeners on the region, in the capture phase.** They run before the application's own handlers. Those see the new state, and cannot get in the way by stopping the event or replacing the clicked element, as React handlers often do. Escape is handled on the document, because Safari does not focus a button on click.
+- **Changes by the application.** A `MutationObserver` sets up regions and controls that are added later, follows changes of `data-theme`, and brings a visible message to the front when a dialog opens.
+- **State lives in the markup**, in standard attributes such as `aria-pressed`. The styles only read those, so an application can also set them itself.
+- **Nothing on a server.** Without a document, the three functions do nothing.
+- **Attributes that are already correct are not written again**, so server-rendered markup stays as React expects it.
+
+## Package
+
+- One ES module and one script-tag file. There is no CommonJS build: current Node versions can load ES modules with `require()`.
+- Files are readable, not minified. Bundlers do that.
+- `sideEffects` lists the scripts and styles, so bundlers keep an import whose exports are not used.
+- The licence is given as `MIT AND OFL-1.1`, because the package contains the Inter font.
+- `@arethetypeswrong/cli`, `publint` and an installation into an empty project check all of this in `tests/node/package.test.mjs`.
+
+## Tests
+
+| Folder | Checks |
+| --- | --- |
+| `tests/browser` | Behaviour and accessibility in Chromium, Firefox and WebKit |
+| `tests/visual` | Screenshots in Chromium |
+| `tests/node` | Build, package, documentation, development server |
+
+The browsers of the suite are new. `tests/node/browsers.test.mjs` keeps out the rules that are known to fail in the oldest supported ones. An older version of Playwright brings older browsers, for a check by hand.
+
+Vite, Next.js and other tools rewrite the stylesheet for older browsers. `tests/visual/bundled.spec.ts` does the same and expects the same pictures as without it.
+
+Many appearance tests in `tests/browser` measure pixels on the screen, for example the contrast of a border. They catch what computed styles do not show.
+
+Screenshots depend on the operating system, because each one draws text differently. The reference images are made on Windows, and the file names say so. GitHub therefore runs them on Windows, and everything else on Linux.
+
+## Decisions
+
+[adr/0001-rimlit-foundation.md](adr/0001-rimlit-foundation.md) explains the foundation and the alternatives. Add a new numbered file for the next decision that would be hard to reverse.

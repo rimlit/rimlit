@@ -1,0 +1,175 @@
+import { expect, test, type Locator } from '@playwright/test';
+
+/** The text colour as red, green and blue, whatever notation the browser reports. */
+const textColour = (locator: Locator) => locator.evaluate(element => {
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  canvas.fillStyle = getComputedStyle(element).color;
+  canvas.fillRect(0, 0, 1, 1);
+  return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3).join(' ');
+});
+
+test('every card has its code button at the same place and size', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const icons = await page.locator('.example').evaluateAll(cards => cards.map(card => {
+    const [outer, icon] = [card, card.querySelector('.inspect .rl-icon')!].map(element => element.getBoundingClientRect());
+    return `${Math.round(outer!.right - icon!.right)} from the edge, ${Math.round(icon!.width)} wide`;
+  }));
+  expect(icons).toHaveLength(11);
+  expect(new Set(icons).size).toBe(1);
+});
+
+test('the navbar example keeps its controls on one line on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 340, height: 800 });
+  await page.goto('/gallery/index.html');
+  const [brand, menu, theme] = await Promise.all(['.rl-brand', '.rl-burger', '.rl-theme'].map(async part => {
+    const box = (await page.locator(`#navbar ${part}`).boundingBox())!;
+    return box.y + box.height / 2;
+  }));
+  expect(Math.abs(brand! - menu!)).toBeLessThan(6);
+  expect(Math.abs(theme! - menu!)).toBeLessThan(6);
+});
+
+test('the code dialog shows the markup and script of an example', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('button', { name: 'View code for Buttons' }).click();
+  await expect(page.locator('#sample-code')).toContainText('class="rl-button rl-primary" id="save"');
+  await expect(page.locator('#sample-code')).toContainText("Rimlit.notify(document.querySelector('.rimlit'), 'Saved')");
+});
+
+test('search filters the components', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.keyboard.press('/');
+  await expect(page.getByLabel('Search components')).toBeFocused();
+  await page.keyboard.type('accordion');
+  await expect(page.locator('.example:visible h2')).toHaveText(['Accordion']);
+});
+
+test('the theme editor changes the page and its CSS', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  await page.getByLabel('Lake').check();
+  await expect(page.locator('#theme-code')).toContainText('--rl-accent: light-dark(#226fb3, #489ce9);');
+  expect(await page.locator('body').evaluate(body => body.style.getPropertyValue('--rl-accent'))).toBe('light-dark(#226fb3, #489ce9)');
+});
+
+test('the theme editor takes a custom colour, with text that stays readable on it', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  const custom = page.getByLabel('Custom colour');
+  const code = page.locator('#theme-code');
+  const button = page.locator('#theme .rl-primary');
+
+  await custom.fill('#123f8a');
+  await expect(code).toContainText('--rl-accent: #123f8a;');
+  await expect(button).toHaveCSS('background-color', 'rgb(18, 63, 138)');
+  await expect.poll(() => textColour(button)).toBe('255 255 255');
+  await expect(custom).toHaveCSS('background-color', 'rgb(18, 63, 138)');
+  await expect(custom).toHaveCSS('outline-style', /solid|dashed/);
+  await expect(page.locator('input[name="accent"]:checked')).toHaveCount(0);
+
+  await custom.fill('#ffe27a');
+  await expect(code).toContainText('--rl-accent: #ffe27a;');
+  await expect.poll(() => textColour(button)).toBe('40 23 19');
+});
+
+test('a custom colour stays available next to the ready-made ones until the theme is reset', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  const custom = page.getByLabel('Custom colour');
+  const accent = () => page.locator('body').evaluate(body => body.style.getPropertyValue('--rl-accent'));
+  // The colour window belongs to the browser. Only the click itself matters here.
+  await custom.evaluate(input => input.addEventListener('click', event => event.preventDefault()));
+
+  await page.getByLabel('Lake').check();
+  await custom.click();
+  expect(await custom.inputValue(), 'the first choice starts from the current colour').toBe('#226fb3');
+  await custom.fill('#123f8a');
+  await page.getByLabel('Rose').check();
+  expect(await accent()).toBe('light-dark(#c2336f, #ea6294)');
+  await expect(custom).toHaveCSS('outline-style', 'none');
+  await custom.click();
+  expect(await accent(), 'a click selects the custom colour again').toBe('#123f8a');
+
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByLabel('Fern')).toBeChecked();
+  await expect(custom).not.toHaveCSS('background-color', 'rgb(18, 63, 138)');
+});
+
+test('the form fields show an invalid field with its message', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const field = page.locator('#fields').getByLabel('Code', { exact: true });
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveAccessibleDescription('Enter all six digits.');
+  const red = await page.locator('#fields .rl-error').evaluate(message => getComputedStyle(message).color);
+  await expect(field).toHaveCSS('border-top-color', red);
+});
+
+test('the accent colours stay recognisable with forced colours', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit has no forced colours.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  await expect(page.getByLabel('Lake')).toHaveCSS('background-color', 'rgb(34, 111, 179)');
+});
+
+test('the gallery opens without a server', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'One browser is enough to prove that all paths are relative.');
+  const problems: string[] = [];
+  page.on('console', message => { if (message.type() === 'error') problems.push(message.text()); });
+  await page.goto(new URL('../../gallery/index.html', import.meta.url).href);
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  await expect(page.locator('#theme')).toBeVisible();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(231, 229, 225)');
+  expect(problems).toEqual([]);
+});
+
+test('the caption of the status ring matches its state', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.locator('#ring').click();
+  await expect(page.locator('#ring')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ring-caption')).toHaveText('Verified');
+  await page.locator('#ring').click();
+  await expect(page.locator('#ring-caption')).toHaveText('Tap to verify');
+});
+
+test('the code of an example is shown in the dialog that opens', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('button', { name: 'View code for Buttons' }).click();
+  await expect(page.locator('#source')).toBeVisible();
+  await expect(page.locator('#sample-code')).toContainText('rl-primary');
+});
+
+test('the brand leads back to the start', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const brand = page.locator('.mast').getByRole('link', { name: 'Rimlit' });
+  await page.getByLabel('Search components').fill('accordion');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  await brand.click();
+  await expect(page.getByRole('tab', { name: 'Components' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#library')).toBeVisible();
+  await expect(page.getByLabel('Search components')).toHaveValue('');
+  await expect(page.locator('.example:visible')).toHaveCount(11);
+
+  // A click by Playwright scrolls to the link first. This one arrives while the page is scrolled down.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await brand.dispatchEvent('click');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('the badge of the brand sinks while it is pressed', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const badge = page.locator('.mast .brand-icon');
+  /** For every shadow of the badge, whether it lies inside the edge. */
+  const inside = () => badge.evaluate(element =>
+    getComputedStyle(element).boxShadow.split(/,(?![^(]*\))/).map(shadow => shadow.includes('inset')));
+  expect(await inside(), 'raised at rest').toContain(false);
+  await page.locator('.mast .rl-brand').hover();
+  await page.mouse.down();
+  await expect.poll(inside, 'sunk while pressed').not.toContain(false);
+  // The dots lose their shadows and their shading.
+  await expect(badge.locator('.logo')).toHaveCSS('filter', 'none');
+  await expect(badge.locator('circle').first()).not.toHaveCSS('fill', /url/);
+  await page.mouse.up();
+  await expect.poll(inside, 'raised again').toContain(false);
+});
