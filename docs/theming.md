@@ -34,7 +34,7 @@ These are optional and usually set on a single element:
 
 | Property | Meaning |
 | --- | --- |
-| `--rl-on-accent` | Text on the accent colour. By default white or `#281713`, whichever is easier to read |
+| `--rl-on-accent` | Text on the accent colour. By default white or a dark brown, depending on how bright the accent is |
 | `--rl-mark` | Colour of everything that shows a state (tick, switch, slider, progress), if it should differ from the accent |
 | `--rl-on-mark` | The tick on that colour. Chosen like the text on the accent |
 | `--rl-padding` | Padding of a card or dialog |
@@ -60,7 +60,7 @@ It often looks better to use a deeper colour in the light theme and a brighter o
 
 Coral is close to the error colour. If your accent is a red or an orange and errors should stand out more, set `--rl-danger` as well.
 
-With a colour of your own, check that switches, ticks and sliders are visible enough on the light surface. [Accessibility](accessibility.md#known-limits) says what to look for.
+With a colour of your own, check that switches, ticks and sliders are visible enough on the light surface, and that the text on the primary button is easy to read. [Accessibility](accessibility.md#known-limits) says what to look for.
 
 ## Light and dark
 

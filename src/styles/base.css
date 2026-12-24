@@ -25,11 +25,14 @@
   --rl-line: light-dark(oklab(from var(--rl-state) min(l, .715) a b), var(--rl-state));
   --rl-focus: light-dark(oklab(from var(--rl-state) min(l, .54) a b), oklab(from var(--rl-state) max(l, .65) a b));
   --rl-shade: light-dark(oklab(from var(--rl-state) min(l, .58) a b / clamp(0, (l - .65) * 6, .75)), transparent);
-  /* White below a luminance of .2, #281713 above it. That is where both are equally easy to read. */
-  --rl-label: var(--rl-on-accent, color(from var(--rl-tint) xyz-d65
-    clamp(.013, (.2 - y) * 9999, .9505) clamp(.0111, (.2 - y) * 9999, 1) clamp(.0076, (.2 - y) * 9999, 1.0891)));
-  --rl-on-state: var(--rl-on-mark, var(--rl-on-accent, color(from var(--rl-state) xyz-d65
-    clamp(.013, (.2 - y) * 9999, .9505) clamp(.0111, (.2 - y) * 9999, 1) clamp(.0076, (.2 - y) * 9999, 1.0891))));
+  /*
+   * White below a luminance of .2, dark above it. The dark one is #281713, or deeper if the accent is not
+   * bright enough for that. The change has to be sudden: a mixture of both would be hard to read.
+   */
+  --rl-label: var(--rl-on-accent, color(from var(--rl-tint) xyz-d65 clamp(.013 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, .9505)
+    clamp(.0111 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1) clamp(.0076 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1.0891)));
+  --rl-on-state: var(--rl-on-mark, var(--rl-on-accent, color(from var(--rl-state) xyz-d65 clamp(.013 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, .9505)
+    clamp(.0111 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1) clamp(.0076 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1.0891))));
 }
 .rimlit :where(.rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-nav a, .rl-choice, .rl-details summary, .rl-check, .rl-radio, .rl-switch, .rl-range, button.rl-disc) {
   cursor: pointer;

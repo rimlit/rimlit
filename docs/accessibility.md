@@ -17,6 +17,8 @@
 
 This means the default look does not meet the WCAG 2.2 criterion 1.4.11 (non-text contrast) everywhere. Text does meet the 4.5:1 of criterion 1.4.3 with the default colours.
 
+**With an accent of your own, white text on it can end a little below 4.5:1**, but not below 4.2:1. This concerns medium colours such as the violet `#8b5cf6`. Dark text on them would reach 4.5:1, but looks heavy, so Rimlit stays with white. If your project has to meet 1.4.3 with such a colour, choose a slightly deeper accent, or set `--rl-on-accent: black`.
+
 If your project has to meet 1.4.11 for everyone, without relying on the device setting:
 
 - With Amber or another bright accent, choose a darker colour for marks in the light theme:

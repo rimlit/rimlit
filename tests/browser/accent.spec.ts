@@ -8,13 +8,13 @@ const SAVE = '<button class="rl-button rl-primary">Save</button>';
 const BAR = '<progress class="rl-progress" aria-label="Bar" value="50" max="100" style="width: 200px"></progress>';
 
 /** Any CSS colour as the browser paints it. */
-const painted = (page: Page, selector: string, property: string) => page.locator(selector).first().evaluate((element, name) => {
+const painted = (page: Page, selector: string, property: string, pseudo?: string) => page.locator(selector).first().evaluate((element, [name, part]) => {
   const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-  canvas.fillStyle = getComputedStyle(element).getPropertyValue(name);
+  canvas.fillStyle = getComputedStyle(element, part).getPropertyValue(name!);
   canvas.fillRect(0, 0, 1, 1);
   const [r, g, b] = canvas.getImageData(0, 0, 1, 1).data;
   return { r: r!, g: g!, b: b! };
-}, property);
+}, [property, pseudo]);
 
 /** The filled half of the bar, from its upper to its lower edge. */
 async function barColumn(page: Page): Promise<Pixel[]> {
@@ -36,6 +36,23 @@ for (const [theme, accent, text] of [['light', 'rgb(29, 127, 59)', 'rgb(255, 255
       const surface = await painted(page, `#a${index} button`, 'background-color');
       const reached = contrast(await painted(page, `#a${index} button`, 'color'), surface);
       expect(reached, accent).toBeGreaterThan(Math.max(contrast(WHITE, surface), contrast(INK, surface)) - .15);
+    }
+  });
+
+  test(`text and ticks are never a mixture of white and dark (${theme})`, async ({ page }) => {
+    // The first four lie right where white turns into dark. The others are popular colours close to it.
+    const accents = ['#378b59', '#097dde', '#ca3bcb', '#f51322', '#8b5cf6', '#6366f1', '#1877f2', '#7b7b7b', '#0284c7', '#a855f7', '#828282'];
+    await mount(page, accents.map((accent, index) => `<div id="a${index}" style="--rl-accent: ${accent}">${SAVE}
+      <input type="checkbox" class="rl-check" aria-label="Tick" checked></div>`).join(''), { body: `data-theme="${theme}"` });
+    for (const [index, accent] of accents.entries()) {
+      const surface = await painted(page, `#a${index} button`, 'background-color');
+      const text = await painted(page, `#a${index} button`, 'color');
+      const tick = await painted(page, `#a${index} input`, 'border-bottom-color', '::before');
+      const white = text.r === 255;
+      expect(white || text.r <= INK.r, `${accent} has text in ${Object.values(text)}`).toBe(true);
+      // White on a medium colour stays a little below 4.5. See docs/accessibility.md.
+      expect(contrast(text, surface), `text on ${accent}`).toBeGreaterThanOrEqual(white ? 4.19 : 4.5);
+      expect(tick, `tick on ${accent}`).toEqual(text);
     }
   });
 

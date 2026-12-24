@@ -3,6 +3,12 @@
 Notable changes to `@rimlit/ui`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor version may contain breaking changes.
 
+## [Unreleased]
+
+### Fixed
+
+- **Text and ticks on some accents of your own could hardly be seen,** for example on `#378b59`. They are now always white or dark, never a mixture of both.
+
 ## [0.1.0] - 2026-12-24
 
 The first version.
