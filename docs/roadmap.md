@@ -8,13 +8,16 @@ Rimlit first serves tools and data applications. [Decision record 5](adr/0005-sc
 
 ### 0.2.0: show and manage records
 
-1. **Table:** sticky header, columns of numbers, scrolling on phones
-2. **Menu of actions,** for a table row or the account. Later also the base for popovers
-3. **Status badges,** such as paid, overdue or draft
-4. **Pagination,** and buttons that show the current page
-5. **Details of a record, empty state, placeholder while loading**
-6. **Page frame with a sidebar** that folds away on phones
-7. **Sorting and selecting in a table:** sort buttons and "select all". The application sorts the data
+The example [Fieldbook](../examples/fieldbook/index.html) grows with this list. A component is finished when it works there with 500 entries, on a phone and with the keyboard alone.
+
+1. **Compact size,** for pages with a lot of data. Controls keep their depth, information such as table rows stays flat
+2. **Table:** sticky header, columns of numbers, scrolling on phones
+3. **Menu of actions,** for a table row or the account. Later also the base for popovers
+4. **Status badges,** such as paid, overdue or draft
+5. **Pagination,** and buttons that show the current page
+6. **Details of a record, empty state, placeholder while loading**
+7. **Page frame with a sidebar** that folds away on phones
+8. **Sorting and selecting in a table:** sort buttons and "select all". The application sorts the data
 
 ### 0.3.0: filter and refine
 
