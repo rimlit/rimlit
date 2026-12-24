@@ -58,7 +58,7 @@ With *trusted publishing*, GitHub proves its identity to npm for each release. N
 
 **Do this only when the next version is ready for its tag.** The connection expires if no version is published with it within two days.
 
-1. On npmjs.com, open the package, then **Settings** and **Trusted publishing**. Choose GitHub Actions and enter exactly this. npm does not check it when you save.
+1. On npmjs.com, open the package, then **Settings** and **Trusted Publisher**. Choose GitHub Actions and enter exactly this. npm does not check it when you save.
 
    | Field | Value |
    | --- | --- |
@@ -69,7 +69,8 @@ With *trusted publishing*, GitHub proves its identity to npm for each release. N
    | Allowed actions | only `npm stage publish` |
 
 2. Release the version as described above, and approve it on the same day.
-3. When it is public, open **Publishing access** in the settings, choose "Require two-factor authentication and disallow tokens", and save.
+
+**Publishing access** in the same settings is already set to "Require two-factor authentication and disallow bypass 2fa tokens". Leave it that way.
 
 ## If something goes wrong
 
