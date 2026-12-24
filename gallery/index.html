@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rimlit · Component library</title>
+  <meta name="description" content="Rimlit gives your pages soft, tactile buttons, fields and cards: plain CSS with a small optional script, for any framework or none.">
   <link rel="icon" href="favicon.png" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../dist/rimlit.css">
@@ -28,7 +29,10 @@
     <main>
       <section class="rl-panel" id="library" role="tabpanel" aria-labelledby="tab-library">
         <div class="page-title">
-          <h1 class="rl-title">Component library<span>.</span></h1>
+          <div>
+            <h1 class="rl-title">Component library<span>.</span></h1>
+            <p class="rl-muted">Rimlit gives your pages soft, tactile buttons, fields and cards: plain CSS with a small optional script, for any framework or none.</p>
+          </div>
           <label class="filter">
             <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16 16 5 5"/></svg>
             <input id="search" class="rl-control" type="search" aria-label="Search components" autocomplete="off" placeholder="Search components">
@@ -361,13 +365,24 @@
             <p>Wrap the page or an individual section in <code>class="rimlit"</code>. Open the code button <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> on any example to copy its HTML. Give each instance unique IDs when reusing a snippet.</p>
             <p>Use CSS alone for surfaces and native form controls. Add the script for menus, tabs, toggles, theme switches, dialogs and short messages.</p>
           </div>
-          <article class="rl-card rl-stack starter">
-            <span class="rl-avatar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg></span>
-            <h2 class="rl-heading">Fieldbook</h2>
-            <p class="rl-muted">A working mushroom journal built with the library. Add an observation, open a saved entry and try the responsive navigation.</p>
-            <a id="get-starter" class="rl-button rl-primary" href="../examples/fieldbook/index.html" target="_blank" rel="noopener">Open Fieldbook</a>
-            <p class="rl-muted">Entries stay in your browser. You find the page in <code>examples/fieldbook/</code>.</p>
-          </article>
+          <div class="aside">
+            <article class="rl-card rl-stack starter">
+              <span class="rl-avatar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg></span>
+              <h2 class="rl-heading">Fieldbook</h2>
+              <p class="rl-muted">A working mushroom journal built with the library. Add an observation, open a saved entry and try the responsive navigation.</p>
+              <a id="get-starter" class="rl-button rl-primary" href="../examples/fieldbook/index.html" target="_blank" rel="noopener">Open Fieldbook</a>
+              <p class="rl-muted">Entries stay in your browser. You find the page in <code>examples/fieldbook/</code>.</p>
+            </article>
+            <nav aria-labelledby="guides">
+              <h2 class="rl-heading" id="guides">Documentation</h2>
+              <ul>
+                <li><a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/docs/components.md">Components</a> <span class="rl-muted">Markup for each one</span></li>
+                <li><a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/docs/theming.md">Theming</a> <span class="rl-muted">Colours, shape and depth</span></li>
+                <li><a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/docs/frameworks.md">Frameworks</a> <span class="rl-muted">React, Vue, Svelte</span></li>
+                <li><a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/docs/accessibility.md">Accessibility</a> <span class="rl-muted">What is covered, and the limits</span></li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </section>
     </main>

@@ -69,7 +69,8 @@ body { margin: 0; }
   gap: 1.6rem;
 }
 .gallery .rl-title span { color: var(--rl-accent); }
-.gallery .filter { display: grid; align-items: center; position: relative; width: min(100%,18rem); }
+.gallery .page-title p { margin-top: .9rem; max-width: 34rem; font-size: 1.05rem; text-wrap: pretty; }
+.gallery .filter { display: grid; align-items: center; align-self: start; position: relative; width: min(100%,18rem); } /* Next to the title, not to the text below it. */
 .gallery .filter .rl-control { padding: .65rem 2.8rem .65rem 3rem; font-size: .95rem; }
 .gallery .filter .rl-icon { position: absolute; left: 1.2rem; color: var(--rl-muted); width: 1.15rem; }
 .gallery kbd {
@@ -152,6 +153,11 @@ body { margin: 0; }
 .gallery .sample,.gallery .starter { --rl-gap: 1.55rem; padding: clamp(1.6rem,3vw,2.6rem); }
 .gallery .starter .rl-avatar { width: 4rem; height: 4rem; color: var(--rl-accent); }
 .gallery .starter .rl-avatar .rl-icon { height: 2rem; width: 2rem; }
+.gallery .aside { display: grid; gap: 2.4rem; }
+.gallery .aside nav { padding-inline: clamp(1.6rem,3vw,2.6rem); } /* In line with the text of the card above. */
+.gallery .aside ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.gallery .aside li { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; }
+.gallery .aside .rl-link { justify-self: start; }
 .gallery .guide p { margin: 0; line-height: 1.7; }
 .gallery .guide p .rl-icon { margin-inline: .22rem; }
 .rimlit #source { width: min(46rem, 100% - 2.5rem); }
@@ -203,6 +209,7 @@ body { margin: 0; }
   .gallery .example { --rl-padding: clamp(1.35rem,6.5vw,2rem); }
   .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }
   .gallery #buttons .rl-row { column-gap: .6rem !important; }
+  .gallery .aside li { grid-template-columns: 1fr; }
   .gallery footer { gap: .65rem; }
   .gallery footer nav { order: -1; width: 100%; } /* The two short texts then share a line. */
 }

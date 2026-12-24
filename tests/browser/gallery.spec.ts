@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { expect, test, type Locator } from '@playwright/test';
 
 /** The text colour as red, green and blue, whatever notation the browser reports. */
@@ -199,4 +200,33 @@ test('the footer leads to the source, the package and the guides', async ({ page
     ['Changelog', 'https://github.com/rimlit/rimlit/blob/main/CHANGELOG.md'],
   ]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scrolling').toBeLessThanOrEqual(340);
+});
+
+for (const [width, height] of [[1300, 900], [340, 740]] as const) {
+  test(`the first screen says what Rimlit is (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/gallery/index.html');
+    const text = page.locator('#library .page-title p');
+    await expect(text).toContainText('plain CSS');
+    const box = (await text.boundingBox())!;
+    expect(box.y + box.height).toBeLessThan(height);
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(await text.textContent());
+  });
+}
+
+test('the start page leads to the guides, without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1300, height: 1000 });
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Get started' }).click();
+  const links = page.getByRole('navigation', { name: 'Documentation' }).getByRole('link');
+  await expect(links).toHaveText(['Components', 'Theming', 'Frameworks', 'Accessibility']);
+  const box = (await links.last().boundingBox())!;
+  expect(box.y + box.height).toBeLessThan(1000);
+});
+
+test('every link to a file in the repository has its file', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const paths = await page.locator('a[href*="/blob/main/"]').evaluateAll(all => all.map(link => link.getAttribute('href')!.split('/blob/main/')[1]!));
+  expect(paths).toContain('docs/accessibility.md');
+  for (const path of paths) expect(existsSync(new URL(`../../${path}`, import.meta.url)), path).toBe(true);
 });
