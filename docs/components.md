@@ -46,8 +46,8 @@ Every component can be hidden with `hidden` and, if it is a control, switched of
 ```
 
 - Buttons, fields, dropdowns and tabs all have the same height of 36 px, so they line up in a toolbar. `rl-small` stays a step smaller.
-- The label of an `rl-entry` stands in front of the value. For long values, use an `rl-field` with a label above.
-- On touch screens, controls keep their normal size, because fingers need it. Only text and spacing get smaller.
+- The label of an `rl-entry` stands in front of the value and takes half of the width at most. A longer one wraps. For long labels or values, use an `rl-field` with a label above.
+- On touch screens, controls keep their normal size, because fingers need it. Text, spacing and the corners of cards get smaller.
 - Inside a compact part, there is no way back to the normal size. Put the class on the parts that need it instead.
 
 ## Card and well

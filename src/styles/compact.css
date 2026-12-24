@@ -9,7 +9,7 @@
  * tight         factor for spaces
  * corner        factor for the corners of surfaces
  */
-.rimlit:where(.rl-compact), .rimlit :where(.rl-compact) {
+.rimlit:where(.rl-compact, .rl-compact *), .rimlit :where(.rl-compact) {
   --rl-body: .875rem;
   --rl-note: .8125rem;
   --rl-track: -.012em;
@@ -19,6 +19,8 @@
   font-size: var(--rl-body);
   letter-spacing: var(--rl-track);
 }
+.rimlit :is(.rl-stack, .rl-row, .rl-grid):where(.rl-compact, .rl-compact *) { gap: calc(var(--rl-gap) * var(--rl-tight)); }
+.rimlit :is(.rl-card, .rl-dialog):where(.rl-compact, .rl-compact *) { border-radius: calc(var(--rl-radius) * var(--rl-corner)); }
 .rimlit .rl-title:where(.rl-compact, .rl-compact *) { font-size: 1.625rem; }
 .rimlit .rl-heading:where(.rl-compact, .rl-compact *) { font-size: 1.1rem; }
 .rimlit .rl-brand:where(.rl-compact, .rl-compact *) { font-size: 1.2rem; }
@@ -34,7 +36,7 @@
  * flat             factor for the shadows
  */
 @media not (pointer: coarse) {
-  .rimlit:where(.rl-compact), .rimlit :where(.rl-compact) {
+  .rimlit:where(.rl-compact, .rl-compact *), .rimlit :where(.rl-compact) {
     --rl-height: 2.25rem;
     --rl-height-small: 1.875rem;
     --rl-slim: .3rem;
@@ -47,15 +49,18 @@
   .rimlit .rl-radio:where(.rl-compact, .rl-compact *)::before { width: .625rem; height: .625rem; } /* Whole pixels. Safari does not draw a circle of 9.86. */
   .rimlit textarea.rl-control:where(.rl-compact, .rl-compact *) { border-radius: calc(var(--rl-radius) * .65 * var(--rl-corner)); }
 
-  /* The label of an entry stands in front of the value. A text area needs the whole width, so there it stays above. */
-  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):not(:has(textarea)) {
-    grid-template-columns: auto auto minmax(0, 1fr);
+  /*
+   * The label of an entry stands in front of the value, and takes half of the width at most. A text area needs
+   * the whole width, so there it stays above. `:where()` lets a rule of the project win, as in the normal size.
+   */
+  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):where(:not(:has(textarea))) {
+    grid-template-columns: auto fit-content(50%) minmax(0, 1fr);
     column-gap: .6rem;
-    &:not(:has(> .rl-icon)) { grid-template-columns: auto minmax(0, 1fr); }
+    &:not(:has(> .rl-icon)) { grid-template-columns: fit-content(50%) minmax(0, 1fr); }
     & > .rl-icon { grid-row: 1; }
-    & > span { grid-column: auto; font-size: inherit; line-height: inherit; }
+    & > span { grid-column: auto; font-size: inherit; line-height: inherit; overflow-wrap: anywhere; }
     & :is(input, select) { grid-column: auto; }
     & input:is([type="file"], [type="color"]) { margin-block: -.34rem; } /* The same above and below, unlike under a label. */
   }
-  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):has(textarea) { padding-block: .48rem; }
+  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):where(:has(textarea)) { padding-block: .48rem; }
 }

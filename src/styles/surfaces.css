@@ -2,7 +2,7 @@
   background-color: var(--rl-surface);
   color: var(--rl-text);
   padding: var(--rl-padding, var(--rl-inner, clamp(1.35rem, 3vw, 2rem)));
-  border-radius: calc(var(--rl-radius) * var(--rl-corner, 1));
+  border-radius: var(--rl-radius);
   border: 0;
   box-shadow: var(--rl-shadow);
   min-width: 0;

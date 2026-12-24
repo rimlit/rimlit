@@ -25,6 +25,17 @@ const TOOLBAR = `<div class="rl-row toolbar">
   <label class="rl-entry" style="width: 18rem"><span>File</span><input type="file"></label>
   <label class="rl-entry" style="width: 14rem"><span>Colour</span><input type="color"></label>
 </div>`;
+/** Controls that are not part of a toolbar. */
+const OTHERS = `<div class="others">
+  <button class="rl-button rl-small">Small</button>
+  <button class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode">${ICON}${ICON}</button>
+  <input type="checkbox" class="rl-check" aria-label="Check">
+  <input type="radio" class="rl-radio" aria-label="Radio">
+  <input type="checkbox" class="rl-switch" role="switch" aria-label="Switch">
+  <input type="range" class="rl-range" aria-label="Range">
+  <textarea class="rl-control" aria-label="Text"></textarea>
+  <label class="rl-entry"><span>Notes</span><textarea rows="2"></textarea></label>
+</div>`;
 const heights = (page: Page, selector = '.toolbar > *') => page.locator(selector).evaluateAll(elements => elements.map(element =>
   [element.className + (element.getAttribute('type') ?? element.textContent!.trim()), Math.round(element.getBoundingClientRect().height * 10) / 10] as const));
 
@@ -47,6 +58,31 @@ test.describe('the compact size', () => {
     await expect(page.locator('#card')).toHaveCSS('row-gap', '32px');
     await expect(page.locator('#card')).toHaveCSS('border-top-left-radius', '11px');
     await expect(page.locator('#padded')).toHaveCSS('padding-top', '48px');
+  });
+
+  test('a rule of a project that is as specific and comes later wins', async ({ page }) => {
+    await mount(page, `<label class="rl-entry wide" id="plain"><span>Name</span><input></label>
+      <label class="rl-entry" id="area"><span>Notes</span><textarea></textarea></label><section class="rl-card rl-stack">Text</section>`,
+    { compact: true, head: `<style>.rimlit .rl-entry > span { font-size: 11px; } .rimlit .rl-entry.wide { grid-template-columns: 50px 60px; }
+      .rimlit .rl-entry { padding-block: 16px; } .rimlit .rl-card { border-radius: 5px; } .rimlit .rl-stack { gap: 7px; }</style>` });
+    await expect(page.locator('#plain span')).toHaveCSS('font-size', '11px');
+    await expect(page.locator('#plain')).toHaveCSS('grid-template-columns', '50px 60px');
+    await expect(page.locator('#plain')).toHaveCSS('padding-top', '16px');
+    await expect(page.locator('#area')).toHaveCSS('padding-top', '16px');
+    await expect(page.locator('.rl-card')).toHaveCSS('border-top-left-radius', '5px');
+    await expect(page.locator('.rl-card')).toHaveCSS('row-gap', '7px');
+  });
+
+  // Applications often set such a class on the root element. Half of it would be worse than all or nothing.
+  test('a region inside an element with the class is compact as a whole', async ({ page }) => {
+    const parts = `<h1 class="rl-title">Title</h1><section class="rl-card rl-stack">Text</section>${TOOLBAR}${OTHERS}`;
+    await mount(page, `<div class="rl-compact"><div class="rimlit" id="around">${parts}</div></div><div class="rimlit rl-compact" id="on">${parts}</div>`, { body: null });
+    expect(await heights(page, '#around :is(.toolbar, .others) > *')).toEqual(await heights(page, '#on :is(.toolbar, .others) > *'));
+    for (const name of ['.rl-title', '.rl-card', '.rl-button.rl-primary', '.others textarea.rl-control']) {
+      for (const property of ['font-size', 'row-gap', 'padding-top', 'border-top-left-radius', 'box-shadow']) {
+        expect(await styleOf(page, `#around ${name}`, property), `${name} ${property}`).toBe(await styleOf(page, `#on ${name}`, property));
+      }
+    }
   });
 
   test('a compact part or a region inside a compact page is as compact as the page', async ({ page }) => {
@@ -83,13 +119,33 @@ test.describe('the compact size', () => {
   });
 
   test('an application can switch it on and off', async ({ page }) => {
-    await mount(page, '<section class="rl-card">Text</section>');
+    await mount(page, `<section class="rl-card">Text</section>${TOOLBAR}${OTHERS}`);
+    const look = async () => ({
+      padding: await styleOf(page, '.rl-card', 'padding-top'),
+      shadows: [await shadowOf(page, '.rl-card'), await shadowOf(page, '.rl-primary')],
+      heights: await heights(page, ':is(.toolbar, .others) > *'),
+    });
     const toggle = () => page.evaluate(() => document.body.classList.toggle('rl-compact'));
-    await expect(page.locator('.rl-card')).toHaveCSS('padding-top', '32px');
+    const normal = await look();
     await toggle();
-    await expect(page.locator('.rl-card')).toHaveCSS('padding-top', '18px');
+    const compact = await look();
+    expect(compact.padding).toBe('18px');
+    compact.shadows.forEach((shadow, index) => expect(shadow).not.toBe(normal.shadows[index]));
+    compact.heights.forEach(([name, height], index) => expect(height, name).toBeLessThan(normal.heights[index]![1]));
     await toggle();
-    await expect(page.locator('.rl-card')).toHaveCSS('padding-top', '32px');
+    expect(await look()).toEqual(normal);
+  });
+
+  test('a short message keeps its size', async ({ page }) => {
+    const size = async (compact: boolean) => {
+      await mount(page, '', { compact });
+      await page.evaluate(() => window.Rimlit.notify(document.body, 'Observation added'));
+      const toast = page.locator('.rl-toast');
+      await expect(toast).toHaveText('Observation added');
+      const { width, height } = (await toast.boundingBox())!;
+      return { width, height };
+    };
+    expect(await size(true)).toEqual(await size(false));
   });
 
   test('all controls in a toolbar have the same height', async ({ page }) => {
@@ -119,6 +175,21 @@ test.describe('the compact size', () => {
       expect(Math.abs((value.y + value.height / 2) - (label.y + label.height / 2)), id).toBeLessThanOrEqual(1);
     }
   });
+
+  // German labels are long, and an existing form gets the class too.
+  for (const label of ['Preferred contact method', 'Benachrichtigungseinstellungen']) {
+    test(`a long label leaves room for the value (${label})`, async ({ page }) => {
+      await mount(page, [ICON, ''].map(icon => ['<input value="Alex">', '<select><option>Editor</option></select>'].map(value =>
+        `<label class="rl-entry" style="width: 200px">${icon}<span>${label}</span>${value}</label>`).join('')).join(''), { compact: true });
+      for (const entry of await page.locator('.rl-entry').all()) {
+        const [outside, text, value] = [await boxOf(entry), await boxOf(entry.locator('span')), await boxOf(entry.locator('input, select'))];
+        expect(value.width).toBeGreaterThanOrEqual(44);
+        expect(value.x).toBeGreaterThanOrEqual(text.x + text.width);
+        expect(text.height, 'the label wraps inside the entry').toBeLessThan(outside.height);
+        expect(await entry.locator('span').evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 
   test('the label of a text area stays above the text', async ({ page }) => {
     await mount(page, `<label class="rl-entry">${ICON}<span>Notes</span><textarea rows="2">Text</textarea></label>`, { compact: true });
@@ -179,8 +250,8 @@ test.describe('the compact size', () => {
     test.use({ hasTouch: true, isMobile: true });
 
     test('controls stay as they are, and only the space gets smaller', async ({ page }) => {
-      await mount(page, `<div id="normal">${TOOLBAR}</div><section class="rl-card rl-compact" id="compact">${TOOLBAR}</section>`);
-      expect(await heights(page, '#compact .toolbar > *')).toEqual(await heights(page, '#normal .toolbar > *'));
+      await mount(page, `<div id="normal">${TOOLBAR}${OTHERS}</div><section class="rl-card rl-compact" id="compact">${TOOLBAR}${OTHERS}</section>`);
+      expect(await heights(page, '#compact :is(.toolbar, .others) > *')).toEqual(await heights(page, '#normal :is(.toolbar, .others) > *'));
       for (const name of ['.rl-button.rl-primary', '.rl-entry:has(svg)', 'input.rl-control[type="text"]']) {
         expect(await shadowOf(page, `#compact ${name}`), name).toBe(await shadowOf(page, `#normal ${name}`));
         expect(await styleOf(page, `#compact ${name}`, 'font-size'), name).toBe(await styleOf(page, `#normal ${name}`, 'font-size'));

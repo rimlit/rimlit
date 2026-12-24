@@ -52,6 +52,17 @@ test('a text area and an entry without an icon fit into the surface', async ({ p
   expect(input.x - entry.x).toBeLessThan(26);
 });
 
+test('space and corners take several values, as gap and border-radius do', async ({ page }) => {
+  await mount(page, '<section class="rl-card rl-stack">A</section><div class="rl-row">B</div><div class="rl-grid">C</div>',
+    { body: 'style="--rl-gap: 8px 16px; --rl-radius: 32px 32px 0 0"' });
+  for (const name of ['.rl-stack', '.rl-row', '.rl-grid']) {
+    await expect(page.locator(name)).toHaveCSS('row-gap', '8px');
+    await expect(page.locator(name)).toHaveCSS('column-gap', '16px');
+  }
+  await expect(page.locator('.rl-card')).toHaveCSS('border-top-left-radius', '32px');
+  await expect(page.locator('.rl-card')).toHaveCSS('border-bottom-left-radius', '0px');
+});
+
 test('a dialog stays centred after a common CSS reset', async ({ page }) => {
   await mount(page, '<dialog class="rl-dialog" id="dialog" aria-label="Dialog">Text</dialog>', { head: '<style>* { margin: 0; padding: 0; }</style>' });
   await page.evaluate(() => (document.querySelector('#dialog') as HTMLDialogElement).showModal());

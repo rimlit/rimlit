@@ -46,7 +46,7 @@ Component styles hold the normal size as the fallback of a property, for example
 
 - **Touch screens:** everything about controls is inside `@media not (pointer: coarse)`. Text, headings and spacing are outside.
 - **Shadows** are calculated on every region and on every element with `rl-compact`. A custom property is resolved where it is set, so a card would otherwise inherit the finished shadows of its region.
-- **A project's own values** are multiplied, not replaced: `--rl-depth`, `--rl-radius` and `--rl-gap`.
+- **A project's own values** are multiplied, not replaced: `--rl-depth`, `--rl-radius` and `--rl-gap`. For cards and layouts, this happens in `compact.css`, because `calc()` in the normal rules would not accept several values such as `--rl-gap: .5rem 1rem`.
 
 [ADR 6](adr/0006-compact-size.md) lists all sizes and the reasons.
 

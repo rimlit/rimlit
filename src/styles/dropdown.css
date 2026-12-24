@@ -68,7 +68,7 @@
       }
 
       /* The label of a group is smaller, and starts where the options do. */
-      & optgroup { border: 0; padding-top: calc(.45rem * var(--rl-scale, 1)); font-size: var(--rl-control-note, .825rem); font-weight: 600; color: var(--rl-muted); text-indent: calc(.49rem * var(--rl-scale, 1)); }
+      & optgroup { border: 0; padding-top: calc(.45rem * var(--rl-scale, 1)); font-size: var(--rl-control-note, .825rem); font-weight: 600; color: var(--rl-muted); text-indent: calc(.9025rem * var(--rl-scale, 1) - .5em); } /* Browsers indent it by .5em. */
       & hr { margin: calc(.45rem * var(--rl-scale, 1)) calc(.9rem * var(--rl-scale, 1)); border: 0; border-top: 1px solid var(--rl-rule); }
 
       /* One row is raised: the one chosen with the keyboard, or else the one under the pointer. */

@@ -16,7 +16,7 @@ On the dark surface, shadows hardly show. Switch thumbs, ticked checkboxes, radi
 | Level | Text, links, quiet buttons, rows of a table |
 | Sunk | Things you fill in or slide, and buttons that are pressed |
 
-Controls you can feel, information stays quiet. A list of 500 raised rows is hard to read and takes twice the space.
+Controls you can feel, information stays quiet. A list of 500 raised rows is hard to read and takes much more space than level ones.
 
 Pressing a button makes it sink. Do not use a shadow only as decoration.
 

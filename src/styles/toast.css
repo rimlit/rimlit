@@ -11,6 +11,7 @@
   color: var(--rl-surface);
   padding: .85rem 1.4rem;
   font-size: .94rem;
+  letter-spacing: -.022rem; /* That of the normal size. A message is not part of the page, so it keeps its size. */
   pointer-events: none;
   transform: translate(-50%, .9rem);
   opacity: 0;

@@ -17,7 +17,7 @@ Three versions of the same records page were compared with today's size, in both
 - **The class `rl-compact` switches it on,** for a whole region or for one part of it, such as a card. Everything inside follows. A region inside another one takes the size around it, as it does with the theme.
 - **All controls that stand next to each other have the same height, 36 px.**
 - **`rl-small` stays one step below a normal button** in both sizes. It marks a single button as less important. The compact size is for an area.
-- **The label of an `rl-entry` stands in front of the value,** with the same markup. With a `textarea` it stays above.
+- **The label of an `rl-entry` stands in front of the value,** with the same markup. It takes half of the width at most, and a longer one wraps. With a `textarea` it stays above.
 - **On touch screens, controls stay as they are in the normal size.** Spacing, headings, other text, rows, and the padding and corners of cards get tighter. Shadows stay at full strength everywhere, because they belong to the size of the controls. This follows `pointer: coarse`, as the dropdown does, so a laptop with a mouse or trackpad is compact even if its screen can be touched.
 - **What a project has set still counts.** Compact multiplies `--rl-depth`, `--rl-radius` and `--rl-gap` instead of replacing them. A project with half the depth also gets half the depth in the compact size. The optional properties `--rl-padding`, `--rl-col` and `--rl-size` are set for a single element on purpose, so they are taken as they are.
 - **Controls can be felt, information stays quiet.** This becomes part of principle 2 of the [design principles](../design-principles.md): table rows are level.
