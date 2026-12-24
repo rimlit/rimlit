@@ -13,10 +13,13 @@ export function closeDialogOf(control: HTMLElement): void {
   if (dialog && regionOf(dialog) === regionOf(control)) dialog.close();
 }
 
+/** Other dialogs belong to the application, and so does the decision when `closedby` says so. */
+const CLOSES_OUTSIDE = '.rl-dialog[open]:not([closedby="none"], [closedby="closerequest"])';
+
 /** A click on the backdrop has the dialog as its target, but lies outside its box. */
 function backdropDialog(event: MouseEvent): HTMLDialogElement | null {
   const dialog = event.target;
-  if (!(dialog instanceof HTMLDialogElement) || !dialog.open) return null;
+  if (!(dialog instanceof HTMLDialogElement) || !dialog.matches(CLOSES_OUTSIDE)) return null;
   const box = dialog.getBoundingClientRect();
   const outside = event.clientX < box.left || event.clientX > box.right ||
     event.clientY < box.top || event.clientY > box.bottom;
@@ -31,9 +34,12 @@ export function rememberBackdropPress(event: PointerEvent): void {
 
 /**
  * Closes the dialog only if the press also started on the backdrop. Selecting text and
- * letting go outside produces a click there too, and must not close it.
+ * letting go outside produces a click there too, and must not close it. Like Escape, this asks
+ * the application first, with the event `cancel`. Safari before 18.4 cannot ask.
  */
 export function closeDialogOnBackdrop(event: MouseEvent): void {
   const dialog = backdropDialog(event);
-  if (dialog && dialog === pressed) dialog.close();
+  if (!dialog || dialog !== pressed) return;
+  if (dialog.requestClose) dialog.requestClose();
+  else dialog.close();
 }

@@ -306,6 +306,10 @@ Use `role="alert"` only for a message that appears while someone is using the pa
 
 **Script.** `data-rl-open` names the ID of a native `dialog` in the same region. `data-rl-close` closes the dialog around it. Escape and a click outside also close it.
 
+To protect unsaved input, set `closedby="closerequest"`, and a click outside does nothing. Or decide case by case: Escape and a click outside send the event `cancel` first, and `preventDefault()` keeps the dialog open. Before Chrome and Edge 134, Firefox 139 and Safari 18.4, a click outside closes it without this event.
+
+A click outside only closes dialogs with the class `rl-dialog`. All others are left to your application.
+
 ```html
 <div>
   <button type="button" class="rl-button" data-rl-open="confirm">Delete project</button>

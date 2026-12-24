@@ -10,6 +10,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 - **Text and ticks on some accents of your own could hardly be seen,** for example on `#378b59`. They are now always white or dark, never a mixture of both.
 - **Tabs and menu buttons outside a region** are left alone. Their attributes were changed before.
 - **Tabs can be reached with the keyboard** after the selected one is disabled or hidden. The first available tab takes over.
+- **A click outside a dialog** no longer closes dialogs without the class `rl-dialog`. For the others it respects `closedby`, and an application can prevent it in the event `cancel`, as it can with Escape.
 
 ## [0.1.0] - 2026-12-24
 

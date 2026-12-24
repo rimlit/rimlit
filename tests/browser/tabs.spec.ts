@@ -65,6 +65,12 @@ for (const attribute of ['disabled', 'hidden', 'aria-disabled']) {
   });
 }
 
+test('the next tab takes over when the selected one is removed', async ({ page }) => {
+  await mount(page, TABS);
+  await page.locator('#one').evaluate(tab => tab.remove());
+  await expect(page.getByRole('tab', { selected: true })).toHaveText(['Three']);
+});
+
 test('the selection stays when another tab gets disabled', async ({ page }) => {
   await mount(page, TABS);
   await page.locator('#three').evaluate((tab: HTMLButtonElement) => { tab.disabled = true; });
