@@ -11,21 +11,23 @@ test.use({ contextOptions: { reducedMotion: 'reduce' }, launchOptions: { args: [
 const SHEET = { width: 960, height: 1380 };
 
 for (const theme of ['light', 'dark'] as const) {
-  test(`all component states (${theme})`, async ({ page }) => {
-    await page.setViewportSize(SHEET);
-    await mount(page, STATES, { body: `data-theme="${theme}"` });
-    await expect(page).toHaveScreenshot(`states-${theme}.png`);
-  });
+  for (const [name, compact] of [['', false], ['compact-', true]] as const) {
+    test(`all component states (${name}${theme})`, async ({ page }) => {
+      await page.setViewportSize(SHEET);
+      await mount(page, STATES, { compact, body: `data-theme="${theme}"` });
+      await expect(page).toHaveScreenshot(`states-${name}${theme}.png`);
+    });
 
-  test(`an open dropdown (${theme})`, async ({ page }) => {
-    await page.setViewportSize({ width: 380, height: 640 });
-    await mount(page, `<label class="rl-entry">${ICON}<span>Role</span><select><option>Designer</option><option>Developer</option>
-      <optgroup label="Guests"><option>Reader</option><option disabled>Visitor</option></optgroup></select></label>`, { body: `data-theme="${theme}"` });
-    await page.locator('select').focus();
-    await page.keyboard.press('Space');
-    await page.keyboard.press('ArrowDown');
-    await expect(page).toHaveScreenshot(`dropdown-${theme}.png`);
-  });
+    test(`an open dropdown (${name}${theme})`, async ({ page }) => {
+      await page.setViewportSize({ width: 380, height: 640 });
+      await mount(page, `<label class="rl-entry">${ICON}<span>Role</span><select><option>Designer</option><option>Developer</option>
+        <optgroup label="Guests"><option>Reader</option><option disabled>Visitor</option></optgroup></select></label>`, { compact, body: `data-theme="${theme}"` });
+      await page.locator('select').focus();
+      await page.keyboard.press('Space');
+      await page.keyboard.press('ArrowDown');
+      await expect(page).toHaveScreenshot(`dropdown-${name}${theme}.png`);
+    });
+  }
 
   for (const name of ['Primary', 'Neutral']) {
     test(`${name} button while pressed (${theme})`, async ({ page }) => {

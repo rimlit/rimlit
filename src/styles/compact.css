@@ -44,6 +44,7 @@
     --rl-control-track: -.015em;
     --rl-flat: .7;
   }
+  .rimlit .rl-radio:where(.rl-compact, .rl-compact *)::before { width: .625rem; height: .625rem; } /* Whole pixels. Safari does not draw a circle of 9.86. */
   .rimlit textarea.rl-control:where(.rl-compact, .rl-compact *) { border-radius: calc(var(--rl-radius) * .65 * var(--rl-corner)); }
 
   /* The label of an entry stands in front of the value. A text area needs the whole width, so there it stays above. */
@@ -54,5 +55,7 @@
     & > .rl-icon { grid-row: 1; }
     & > span { grid-column: auto; font-size: inherit; line-height: inherit; }
     & :is(input, select) { grid-column: auto; }
+    & input:is([type="file"], [type="color"]) { margin-block: -.34rem; } /* The same above and below, unlike under a label. */
   }
+  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):has(textarea) { padding-block: .48rem; }
 }

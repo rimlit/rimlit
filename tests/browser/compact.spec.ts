@@ -125,6 +125,7 @@ test.describe('the compact size', () => {
     const [label, value] = [await boxOf(page.locator('.rl-entry span')), await boxOf(page.locator('textarea'))];
     expect(value.y).toBeGreaterThanOrEqual(label.y + label.height - 1);
     expect(value.x).toBe(label.x);
+    expect(label.y - (await boxOf(page.locator('.rl-entry'))).y).toBeGreaterThanOrEqual(8);
   });
 
   test('choices are far enough apart to hit the right one', async ({ page }) => {
@@ -132,6 +133,20 @@ test.describe('the compact size', () => {
     const boxes = await page.locator('.rl-check').evaluateAll(elements => elements.map(element => element.getBoundingClientRect()).map(({ y, height }) => ({ y, height })));
     expect(boxes[0]!.height).toBeCloseTo(20, 0);
     expect(boxes[1]!.y - boxes[0]!.y).toBeGreaterThanOrEqual(24);
+  });
+
+  // At 9.86 pixels, Safari draws a square with soft corners on a screen of normal density.
+  test('the dot of a radio button is a whole number of pixels, so that it is round', async ({ page }) => {
+    await mount(page, '<input type="radio" class="rl-radio" aria-label="Radio" checked>', { compact: true });
+    expect(await page.locator('.rl-radio').evaluate(element => getComputedStyle(element, '::before').width)).toBe('10px');
+  });
+
+  test('a file and a colour sit in the middle of an entry', async ({ page }) => {
+    await mount(page, ['file', 'color'].map(type => `<label class="rl-entry" id="${type}"><span>Label</span><input type="${type}"></label>`).join(''), { compact: true });
+    for (const type of ['file', 'color']) {
+      const [entry, input] = (await Promise.all([`#${type}`, `#${type} input`].map(selector => page.locator(selector).boundingBox()))).map(box => box!.y + box!.height / 2);
+      expect(Math.abs(entry! - input!), type).toBeLessThanOrEqual(.5);
+    }
   });
 
   test('the lines of a tick keep their strength', async ({ page }) => {

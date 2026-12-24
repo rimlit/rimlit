@@ -27,9 +27,11 @@ for (const [name, body] of [
   ['light', 'data-theme="light"'],
   ['dark', 'data-theme="dark"'],
   ['rtl', 'dir="rtl" data-theme="light"'],
+  ['compact-light', 'data-theme="light"'],
+  ['compact-dark', 'data-theme="dark"'],
 ] as const) {
   test(`all component states look the same after bundling (${name})`, async ({ page }) => {
-    await mount(page, STATES, { body });
+    await mount(page, STATES, { body, compact: name.startsWith('compact') });
     await expect(page).toHaveScreenshot(`states-${name}.png`);
   });
 }
