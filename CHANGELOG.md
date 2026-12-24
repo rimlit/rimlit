@@ -7,7 +7,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 
 ### Changed
 
-- **Checkboxes, radio buttons and switches are easier to find in the dark theme.** Their lower edge now catches a little light.
+- **Checkboxes, radio buttons, switches and the theme switch are easier to find in the dark theme.** Their lower edge now catches a little light.
 
 ### Fixed
 

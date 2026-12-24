@@ -89,9 +89,9 @@ test.describe('the active field', () => {
   });
 });
 
-test('in the dark theme, the lower edge of a choice catches light, without an outline all around', async ({ page }) => {
-  await mount(page, `<input type="checkbox" class="rl-check"><input type="radio" class="rl-radio"><input type="checkbox" class="rl-switch">`, { body: 'data-theme="dark"' });
-  for (const name of ['check', 'radio', 'switch']) {
+test('in the dark theme, the lower edge of choices and the theme switch catches light, without an outline all around', async ({ page }) => {
+  await mount(page, `<input type="checkbox" class="rl-check"><input type="radio" class="rl-radio"><input type="checkbox" class="rl-switch"><button type="button" class="rl-theme" role="switch" aria-checked="true" aria-label="Dark theme"></button>`, { body: 'data-theme="dark"' });
+  for (const name of ['check', 'radio', 'switch', 'theme']) {
     const box = await isolate(page.locator(`.rl-${name}`));
     const surface = await background(page);
     const column = await pixels(page, { x: box.x + Math.round(box.width / 2), y: box.y, width: 1, height: box.height });
