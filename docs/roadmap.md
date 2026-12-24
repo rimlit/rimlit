@@ -41,7 +41,6 @@ Rimlit first serves tools and data applications. [Decision record 5](adr/0005-sc
 
 ## Other work
 
-- Publishing from GitHub, with approval by a person
 - Tests with people who use assistive technology
 - Tests with Vue and Svelte
 - A Rimlit design system in Claude, generated from this repository, so that the code stays the only source

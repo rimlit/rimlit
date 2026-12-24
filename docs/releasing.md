@@ -20,56 +20,62 @@ For a library like this, **a visible change to an existing component is a breaki
 
 ## Step by step
 
+GitHub builds the package and hands it to npm. There it waits until the owner approves it. Before the first release of this kind, [connect npm with GitHub](#connect-npm-with-github-once).
+
 ### 1. Prepare
 
 - [ ] Choose the version, and update `package.json`, `CHANGELOG.md` and the footer of `gallery/index.html`. A test compares them. Run `npm install` once, so that `package-lock.json` follows.
 - [ ] If the look has changed, draw the picture in the README again with `node scripts/picture.mjs`.
-- [ ] Commit and push, then wait for a green CI run.
+- [ ] Run `npm test`, commit and push, then wait for a green CI run.
 
-### 2. Check
-
-```sh
-npm ci
-npm test
-npm pack --dry-run
-```
-
-The last command lists the files: `dist/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `package.json`, nothing else.
-
-### 3. Publish
-
-Use an npm account that may publish in the organisation `rimlit`.
+### 2. Set the tag
 
 ```sh
-npm login
-npm whoami
-npm publish --access public
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
-npm asks for your second factor. `--access public` matters, because npm can treat packages with a scope such as `@rimlit/` as private. `package.json` contains the same setting as a second safeguard.
+The tag starts [release.yml](../.github/workflows/release.yml). It checks that the tag fits the version and that CI has passed for this commit, builds the package and hands it to npm. Nothing is public yet.
+
+### 3. Approve
+
+- [ ] On npmjs.com, open the tab **Staged Packages**. The version has to be the one you want to release.
+- [ ] Choose **Approve** and confirm with your second factor. **From now on, the version is public.**
+
+If something is wrong, choose **Reject** instead.
+
+In the terminal, after `npm login`, `npm stage list @rimlit/ui` shows what is waiting. `npm stage download <stage-id>` fetches the package so that you can try it, and `npm stage approve <stage-id>` approves it.
 
 ### 4. Afterwards
 
 - [ ] Open https://www.npmjs.com/package/@rimlit/ui and look at the README and its links.
 - [ ] Run `npm install @rimlit/ui` in an empty project and try it.
-- [ ] Mark the version in Git, for example:
+- [ ] Create a release on GitHub from the tag, with the text from the changelog.
 
-  ```sh
-  git tag v0.1.0
-  git push origin v0.1.0
-  ```
+## Connect npm with GitHub, once
 
-- [ ] Create a release on GitHub from this tag, with the text from the changelog.
+With *trusted publishing*, GitHub proves its identity to npm for each release. No password or token is stored anywhere, and npm shows from which commit a version was built. With *staged publishing*, a person has the last word.
 
-## Recommended next: publish from GitHub
+**Do this only when the next version is ready for its tag.** The connection expires if no version is published with it within two days.
 
-With *trusted publishing*, GitHub proves its identity to npm for each release. No password or token is stored anywhere, and npm shows from which commit a version was built. It is set up in the settings of the package, so the package has to exist first.
+1. On npmjs.com, open the package, then **Settings** and **Trusted publishing**. Choose GitHub Actions and enter exactly this. npm does not check it when you save.
 
-npm recommends combining it with *staged publishing*: GitHub uploads a version, and it only becomes public after a person has approved it with their second factor.
+   | Field | Value |
+   | --- | --- |
+   | Organization or user | `rimlit` |
+   | Repository | `rimlit` |
+   | Workflow filename | `release.yml` |
+   | Environment name | leave it empty |
+   | Allowed actions | only `npm stage publish` |
 
-1. On npmjs.com, open the settings of the package, then **Trusted publishing**, and choose GitHub Actions. Enter the owner `rimlit`, the repository `rimlit` and the file name of the workflow, for example `release.yml`. Allow only `npm stage publish`.
-2. Add the workflow. It needs `permissions: id-token: write` and `contents: read`, a GitHub-hosted runner, Node 22.14 or newer and npm 11.15 or newer. Its last step is `npm stage publish`.
-3. Publish the next version with it, and approve it on npmjs.com or with `npm stage approve <stage-id>`. The setup expires if it is not used successfully within two days.
-4. When it works, open **Publishing access** in the settings and choose "Require two-factor authentication and disallow tokens".
+2. Release the version as described above, and approve it on the same day.
+3. When it is public, open **Publishing access** in the settings, choose "Require two-factor authentication and disallow tokens", and save.
+
+## If something goes wrong
+
+- **The tag does not fit the version.** Remove it with `git push --delete origin v0.2.0` and `git tag -d v0.2.0`, correct the version, and set it again.
+- **CI has not passed for this commit.** Wait until it is green, then choose **Re-run failed jobs** in the release run on GitHub.
+- **"Unable to authenticate" or `ENEEDAUTH` in the last step.** The connection has expired, or a field differs from the table. A connection cannot be changed: delete it, create it again, then choose **Re-run failed jobs**.
+- **GitHub does not work at all.** The owner can publish from an up-to-date `main` with `npm login` and `npm publish --access public`.
 
 Details: [trusted publishing](https://docs.npmjs.com/trusted-publishers), [staged publishing](https://docs.npmjs.com/staged-publishing).
