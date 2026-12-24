@@ -1,12 +1,12 @@
 # Roadmap
 
-Ideas, not promises. The order may change.
+Ideas, not promises. The order may change. A version gets its number when it is released, so there are none here.
 
 ## Components
 
 Rimlit first serves tools and data applications. [Decision record 5](adr/0005-scope-and-browsers.md) explains this and the limits of the script. Each list is in order of priority.
 
-### 0.2.0: show and manage records
+### Next: show and manage records
 
 The example [Fieldbook](../examples/fieldbook/index.html) grows with this list. A component is finished when it works there with 500 entries, on a phone and with the keyboard alone.
 
@@ -18,7 +18,7 @@ The example [Fieldbook](../examples/fieldbook/index.html) grows with this list. 
 6. **Page frame with a sidebar** that folds away on phones
 7. **Sorting and selecting in a table:** sort buttons and "select all". The application sorts the data
 
-### 0.3.0: filter and refine
+### Then: filter and refine
 
 1. **Popover,** for example with filters
 2. **Segmented control, filter chips, breadcrumb**
@@ -29,7 +29,7 @@ The example [Fieldbook](../examples/fieldbook/index.html) grows with this list. 
 7. **Tooltip**
 8. **Range with two thumbs**
 
-### 0.4.0: richer input
+### Later: richer input
 
 1. **Searchable select,** for lists that are too long for a dropdown
 2. **Multi-select,** built on it

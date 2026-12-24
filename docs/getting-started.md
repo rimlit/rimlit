@@ -53,7 +53,7 @@ This creates `dist/` with all the files. Afterwards, `gallery/index.html` and th
 To try your own changes in another project, run `npm pack` here and install the resulting file there:
 
 ```sh
-npm install ../rimlit/rimlit-ui-0.1.0.tgz
+npm install ../rimlit/rimlit-ui-0.2.0.tgz
 ```
 
 ## What the package contains

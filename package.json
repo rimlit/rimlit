@@ -1,6 +1,6 @@
 {
   "name": "@rimlit/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interfaces you can feel. A tactile, framework-independent component library in plain CSS with a small optional script.",
   "keywords": [
     "ui",
