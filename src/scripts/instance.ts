@@ -1,7 +1,7 @@
 import { BURGER, closeBurgersOnClick, closeBurgersOnEscape, syncBurger, toggleBurger } from './burger.js';
 import { closeDialogOf, closeDialogOnBackdrop, openDialog, rememberBackdropPress } from './dialog.js';
 import { REGION, regionOf, select } from './regions.js';
-import { isEnabled, moveTabWithKeyboard, selectTab, syncPanel, syncTabs, TABLIST } from './tabs.js';
+import { isEnabled, moveTabWithKeyboard, selectTab, syncPanel, syncTabs, TAB, TABLIST } from './tabs.js';
 import { setTheme, syncThemeSwitches, toggleTheme, watchDeviceTheme, type Theme } from './theme.js';
 import { notify, placeVisibleToasts } from './toast.js';
 
@@ -83,16 +83,24 @@ function watchDocument(): void {
         const element = target as HTMLElement;
         if (attributeName === 'open') {
           if (element.matches('dialog:modal')) placeVisibleToasts();
-        } else if (element.matches(REGION)) {
+        } else if (attributeName === 'data-theme' || attributeName === 'class') {
+          if (!element.matches(REGION)) continue;
           if (attributeName === 'data-theme') syncThemeSwitches(element);
           else if (!started.has(element)) setUp(element);
+        } else if (element.matches(`${TABLIST} > ${TAB}`)) {
+          syncTabs(element.parentElement!); // The selected tab may have been disabled or hidden.
         }
         continue;
       }
       for (const node of addedNodes) if (node instanceof Element && node.isConnected) setUp(node);
       if (target instanceof HTMLElement && target.matches(TABLIST)) syncTabs(target);
     }
-  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-theme', 'class', 'open'] });
+  }).observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-theme', 'class', 'open', 'disabled', 'aria-disabled', 'hidden'],
+  });
 }
 
 function start(): Rimlit {

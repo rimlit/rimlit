@@ -51,3 +51,33 @@ test('Home and End go to the first and last tab', async ({ page }) => {
   await page.keyboard.press('Home');
   await expect(page.locator('#one')).toBeFocused();
 });
+
+for (const attribute of ['disabled', 'hidden', 'aria-disabled']) {
+  test(`the next tab takes over when the selected one gets ${attribute}`, async ({ page }) => {
+    await mount(page, `<button id="before">Before</button>${TABS}`);
+    await page.locator('#before').focus();
+    await page.locator('#one').evaluate((tab, name) => tab.setAttribute(name, 'true'), attribute);
+    await expect(page.getByRole('tab', { selected: true, includeHidden: true })).toHaveText(['Three']);
+    await expect(page.locator('.rl-panel:visible')).toHaveText(['Third']);
+    await expect(page.locator('#before'), 'focus stays where it is').toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#three')).toBeFocused();
+  });
+}
+
+test('the selection stays when another tab gets disabled', async ({ page }) => {
+  await mount(page, TABS);
+  await page.locator('#three').evaluate((tab: HTMLButtonElement) => { tab.disabled = true; });
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await expect(page.getByRole('tab', { selected: true })).toHaveText(['One']);
+});
+
+test('a list whose tabs were all disabled can be reached again when one returns', async ({ page }) => {
+  await mount(page, TABS);
+  await page.getByRole('tab').evaluateAll(tabs => tabs.forEach(tab => { (tab as HTMLButtonElement).disabled = true; }));
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+  await page.locator('#two').evaluate((tab: HTMLButtonElement) => { tab.disabled = false; });
+  await expect(page.getByRole('tab', { selected: true })).toHaveText(['Two']);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#two')).toBeFocused();
+});

@@ -147,7 +147,7 @@ Rimlit has no icon set. `rl-icon` draws any line icon on a 24 × 24 grid in the 
 
 ## Tabs
 
-**Script.** The arrow keys, Home and End move between tabs. Each tab names its panel in `aria-controls`. Tabs that do not fit next to each other wrap onto a second line.
+**Script.** The arrow keys, Home and End move between tabs. Each tab names its panel in `aria-controls`. Tabs that do not fit next to each other wrap onto a second line. If the selected tab is disabled, hidden or removed, the first one that is available takes over.
 
 ```html
 <div class="rl-stack">

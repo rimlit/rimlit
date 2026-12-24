@@ -70,7 +70,7 @@ The open list is the browser's own, styled with `appearance: base-select` in `dr
 
 - **One instance per document.** It is stored on the document under `Symbol.for('@rimlit/ui')`. Loading Rimlit twice returns the first one, because two would undo each other's clicks.
 - **Listeners on the region, in the capture phase.** They run before the application's own handlers. Those see the new state, and cannot get in the way by stopping the event or replacing the clicked element, as React handlers often do. Escape is handled on the document, because Safari does not focus a button on click.
-- **Changes by the application.** A `MutationObserver` sets up regions and controls that are added later, follows changes of `data-theme`, and brings a visible message to the front when a dialog opens.
+- **Changes by the application.** A `MutationObserver` sets up regions and controls that are added later, follows changes of `data-theme`, selects another tab when the selected one is disabled or hidden, and brings a visible message to the front when a dialog opens.
 - **State lives in the markup**, in standard attributes such as `aria-pressed`. The styles only read those, so an application can also set them itself.
 - **Nothing on a server.** Without a document, the three functions do nothing.
 - **Attributes that are already correct are not written again**, so server-rendered markup stays as React expects it.

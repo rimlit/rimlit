@@ -1,7 +1,7 @@
 import { findById, regionOf, setAttribute } from './regions.js';
 
 export const TABLIST = '.rl-tabs[role="tablist"]';
-const TAB = '[role="tab"]';
+export const TAB = '[role="tab"]';
 
 export function isEnabled(control: HTMLElement): boolean {
   return !control.matches(':disabled, [aria-disabled="true"], [hidden]');

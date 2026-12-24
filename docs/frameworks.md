@@ -60,6 +60,8 @@ Choose one for each control:
   onClick={() => setTab('one')}>One</button>
 ```
 
+If you disable, hide or remove the selected tab, Rimlit selects the first available one without a click. Change your own state at the same time.
+
 **Dialogs** work both ways: with `data-rl-open`, or with a ref and `showModal()`.
 
 ## Vue, Svelte, Angular and others
