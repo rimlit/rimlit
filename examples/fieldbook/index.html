@@ -10,20 +10,19 @@
   <script defer src="../../dist/rimlit.global.js"></script>
   <style>
     body { margin: 0; }
-    .journal { max-width: 67rem; margin: auto; padding: 2rem clamp(1.3rem,5vw,3.5rem) 5rem; }
-    .journal .rl-brand .rl-icon { color: var(--rl-accent); width: 2rem; height: 2rem; }
-    .journal header { margin: clamp(2.4rem,7vw,4.5rem) 0 2.5rem; }
-    .journal header p { margin-top: .65rem; }
-    .journal main { --rl-col: 21rem; column-gap: 2.2rem; row-gap: 2rem; align-items: start; }
+    .journal { max-width: 67rem; margin: auto; padding: 1.3rem clamp(1.3rem,5vw,3.5rem) 3.3rem; }
+    .journal .rl-brand .rl-icon { color: var(--rl-accent); width: 1.6rem; height: 1.6rem; }
+    .journal header { margin: clamp(1.6rem,4.7vw,3rem) 0 1.7rem; }
+    .journal main { --rl-col: 21rem; align-items: start; }
     .journal section, .journal form { scroll-margin: 1.2rem; }
     .journal .rl-button { overflow-wrap: anywhere; }
-    .journal .entry { text-align: start; justify-content: space-between; border-radius: 1rem; padding: .8rem 1rem; }
-    .journal .entry small { font: 400 .825rem/1.6 var(--rl-font); color: var(--rl-muted); display: block; }
+    .journal .entry { text-align: start; justify-content: space-between; border-radius: .7rem; padding: .45rem .9rem; }
+    .journal .entry small { font: 400 .8125rem/1.5 var(--rl-font); color: var(--rl-muted); display: block; }
     #note-copy { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
     #note-title { overflow-wrap: anywhere; }
   </style>
 </head>
-<body class="rimlit">
+<body class="rimlit rl-compact">
   <div class="journal">
     <nav class="rl-nav" aria-label="Journal">
       <a class="rl-brand" href="#top"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg> Fieldbook</a>
