@@ -14,6 +14,6 @@
 - [Architecture](architecture.md): how the source, build and tests fit together, and why
 - [Design principles](design-principles.md): how Rimlit should look and feel
 - [Conventions](conventions.md): names, code style, and how to add a component
-- [Releasing](releasing.md): the first release step by step, and later ones
+- [Releasing](releasing.md): a new version, step by step
 - [Roadmap](roadmap.md): what may come next
 - [Decision records](adr/): important decisions and their reasons

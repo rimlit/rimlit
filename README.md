@@ -1,4 +1,4 @@
-<img src="gallery/favicon.svg" width="64" height="64" alt="The Rimlit icon: the letter r in Braille">
+<img src="https://raw.githubusercontent.com/rimlit/rimlit/main/gallery/favicon.svg" width="64" height="64" alt="The Rimlit icon: the letter r in Braille">
 
 # Rimlit
 
@@ -6,11 +6,11 @@
 
 Rimlit is a small component library with soft, tactile surfaces: light falls from the top left, raised parts catch it, pressed parts sink in. It is plain CSS with a small optional script, so it works with any framework or none.
 
-![The Rimlit gallery with buttons, fields, switches, tabs and cards, half in the light and half in the dark theme](docs/images/gallery.png)
+![The Rimlit gallery with buttons, fields, switches, tabs and cards, half in the light and half in the dark theme](https://raw.githubusercontent.com/rimlit/rimlit/main/docs/images/gallery.png)
 
 Try every setting in the [online gallery](https://rimlit.github.io/rimlit/).
 
-> **Not published yet.** `@rimlit/ui` is in development and not on npm. Until the first release, [build it from this repository](docs/getting-started.md#from-this-repository).
+> **An early version.** Before 1.0.0, a new 0.x version may change names or the look. The [changelog](https://github.com/rimlit/rimlit/blob/main/CHANGELOG.md) says what.
 
 - **Any project.** Works from two tags in an HTML page, or from any bundler and framework.
 - **No dependencies.** About 7 KB of CSS and 2.6 KB of JavaScript, minified and compressed. The two optional font files add 226 KB.
@@ -20,7 +20,7 @@ Try every setting in the [online gallery](https://rimlit.github.io/rimlit/).
 
 ## Use it
 
-With a bundler, once the package is published:
+With a bundler:
 
 ```sh
 npm install @rimlit/ui
@@ -31,7 +31,7 @@ import '@rimlit/ui/rimlit.css';
 import '@rimlit/ui';
 ```
 
-In a plain HTML page:
+In a plain HTML page, with the files from the folder `dist/` of the package:
 
 ```html
 <link rel="stylesheet" href="./rimlit.css">
@@ -65,14 +65,14 @@ Everything inside an element with the class `rimlit` is styled. Everything outsi
 
 | Guide | Contents |
 | --- | --- |
-| [Getting started](docs/getting-started.md) | Installation, with and without a bundler |
-| [Components](docs/components.md) | Markup for every component |
-| [Theming](docs/theming.md) | Colours, shape, depth, light and dark |
-| [JavaScript](docs/javascript-api.md) | The three functions and the event |
-| [Frameworks](docs/frameworks.md) | React, Vue, Svelte and server rendering |
-| [Accessibility](docs/accessibility.md) | What is covered, and the known limits |
+| [Getting started](https://github.com/rimlit/rimlit/blob/main/docs/getting-started.md) | Installation, with and without a bundler |
+| [Components](https://github.com/rimlit/rimlit/blob/main/docs/components.md) | Markup for every component |
+| [Theming](https://github.com/rimlit/rimlit/blob/main/docs/theming.md) | Colours, shape, depth, light and dark |
+| [JavaScript](https://github.com/rimlit/rimlit/blob/main/docs/javascript-api.md) | The three functions and the event |
+| [Frameworks](https://github.com/rimlit/rimlit/blob/main/docs/frameworks.md) | React, Vue, Svelte and server rendering |
+| [Accessibility](https://github.com/rimlit/rimlit/blob/main/docs/accessibility.md) | What is covered, and the known limits |
 
-[docs/README.md](docs/README.md) also lists the guides for working on Rimlit itself. To report a problem or propose a change, see [Contributing](CONTRIBUTING.md).
+[docs/README.md](https://github.com/rimlit/rimlit/blob/main/docs/README.md) also lists the guides for working on Rimlit itself. To report a problem or propose a change, see [Contributing](https://github.com/rimlit/rimlit/blob/main/CONTRIBUTING.md).
 
 ## Browsers
 
@@ -80,4 +80,4 @@ Chrome and Edge 127, Firefox 128, Safari 17.5, and everything newer (July 2024 o
 
 ## Licence
 
-Rimlit is [MIT licensed](LICENSE). The included [Inter](https://rsms.me/inter/) font has its own licence, the SIL Open Font License 1.1, which is in the package next to the font files.
+Rimlit is [MIT licensed](https://github.com/rimlit/rimlit/blob/main/LICENSE). The included [Inter](https://rsms.me/inter/) font has its own licence, the SIL Open Font License 1.1, which is in the package next to the font files.

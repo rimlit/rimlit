@@ -53,6 +53,5 @@ for (const page of pages) {
 
 test('the README shows the icon', async () => {
   const [, source] = (await read('README.md')).match(/<img src="([^"]+)"/);
-  await access(join(root, source));
-  assert.equal(source, 'gallery/favicon.svg');
+  assert.equal(source, 'https://raw.githubusercontent.com/rimlit/rimlit/main/gallery/favicon.svg');
 });

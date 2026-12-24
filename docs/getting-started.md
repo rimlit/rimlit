@@ -7,8 +7,6 @@ Rimlit has two parts:
 
 ## With a bundler
 
-> `@rimlit/ui` is not on npm yet. Until the first release, use [this repository](#from-this-repository).
-
 ```sh
 npm install @rimlit/ui
 ```
@@ -30,7 +28,7 @@ Vite, webpack, Next.js and similar tools handle the font files on their own. Wit
 
 ## With two tags
 
-Copy `rimlit.css`, `rimlit.global.js` and the folder `fonts/` from the package into one folder of your site.
+Copy `rimlit.css`, `rimlit.global.js` and the folder `fonts/` into one folder of your site. After `npm install @rimlit/ui` you find them in `node_modules/@rimlit/ui/dist/`.
 
 ```html
 <link rel="stylesheet" href="./rimlit.css">
@@ -52,7 +50,7 @@ npm run build
 
 This creates `dist/` with all the files. Afterwards, `gallery/index.html` and the pages in `examples/` open with a double-click.
 
-To try the package in another project before it is published, run `npm pack` here and install the resulting file there:
+To try your own changes in another project, run `npm pack` here and install the resulting file there:
 
 ```sh
 npm install ../rimlit/rimlit-ui-0.1.0.tgz

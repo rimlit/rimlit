@@ -3,9 +3,9 @@
 Notable changes to `@rimlit/ui`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor version may contain breaking changes.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-24
 
-First version, planned as 0.1.0. Not published yet.
+The first version.
 
 ### Added
 
@@ -18,3 +18,5 @@ First version, planned as 0.1.0. Not published yet.
 - **Light and dark theme,** following the device or chosen. One accent colour, corner radius and shadow depth change everything.
 - **A small optional script** with `init`, `setTheme` and `notify`, as an ES module with types and as a script tag.
 - **The Inter font,** with a second stylesheet that leaves it out.
+
+[0.1.0]: https://github.com/rimlit/rimlit/releases/tag/v0.1.0

@@ -1,6 +1,6 @@
 # Rimlit
 
-"Interfaces you can feel." A framework-independent, neumorphic component library in plain CSS with a small optional script. Later published as `@rimlit/ui`. This repository is the only source.
+"Interfaces you can feel." A framework-independent, neumorphic component library in plain CSS with a small optional script. Published on npm as `@rimlit/ui`. This repository is the only source.
 
 ## Commands
 
@@ -17,7 +17,7 @@ Tests read `dist/`. Build before running a single test command.
 
 ## Rules
 
-- **Do not publish.** `private: true` stays until the owner decides to release. See [docs/releasing.md](docs/releasing.md).
+- **Only the owner publishes.** Never run `npm publish`, and push only when the owner says so: `main` is public and updates the online gallery. See [docs/releasing.md](docs/releasing.md).
 - **No runtime dependencies**, no peer dependencies, nothing that favours one framework.
 - **Names:** region class `rimlit`, classes `rl-*`, properties `--rl-*`, attributes `data-rl-*`, global `window.Rimlit`.
 - **Browsers:** Chrome and Edge 127, Firefox 128, Safari 17.5. Newer features only where these still get a working result. Not a hard limit: if an old version causes substantial work, propose to raise the minimum.

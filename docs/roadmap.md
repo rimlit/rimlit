@@ -2,13 +2,7 @@
 
 Ideas, not promises. The order may change.
 
-## Before the first release
-
-- The repository on GitHub, with the first CI run.
-- The gallery online, as soon as the repository is public.
-- The release itself: see [Releasing](releasing.md).
-
-## Components after it
+## Components
 
 Rimlit first serves tools and data applications. [Decision record 5](adr/0005-scope-and-browsers.md) explains this and the limits of the script. Each list is in order of priority.
 
@@ -45,7 +39,7 @@ Rimlit first serves tools and data applications. [Decision record 5](adr/0005-sc
 - A calendar of our own, until a real project needs it
 - Charts, spreadsheet-like grids and rich text editors. Specialised libraries do these better
 
-## Other work after it
+## Other work
 
 - Publishing from GitHub, with approval by a person
 - Tests with people who use assistive technology

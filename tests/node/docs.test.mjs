@@ -29,7 +29,8 @@ for (const [path, text] of Object.entries(texts)) {
     ];
     const commands = Object.keys(JSON.parse(await read('package.json')).scripts);
     unknown.push(...[...all(text, /npm run ([a-z:]+)/g)].filter(name => !commands.includes(name)));
-    for (const link of all(text, /\]\((?!https?:|#|mailto:)([^)#]+)/g)) {
+    const local = text.replaceAll('https://github.com/rimlit/rimlit/blob/main/', '');
+    for (const link of all(local, /\]\((?!https?:|#|mailto:)([^)#]+)/g)) {
       await access(join(root, dirname(path), link)).catch(() => unknown.push(link));
     }
     assert.deepEqual(unknown, []);
@@ -58,4 +59,15 @@ test('the documents promise the browsers that the build is made for', () => {
   for (const path of ['README.md', 'CLAUDE.md']) {
     assert.ok(texts[path].includes(`Chrome and Edge ${chrome}, Firefox ${firefox}, Safari ${safari}`), path);
   }
+});
+
+test('the README only has full addresses, because npm shows it far away from the other files', () => {
+  const prose = texts['README.md'].replace(/^```.*?^```/gms, '');
+  assert.deepEqual([...all(prose, /(?:\]\(|(?:src|href)=")(?!https:)([^)"]+)/g)], []);
+});
+
+test('the changelog and the gallery name the version of the package', async () => {
+  const { version } = JSON.parse(await read('package.json'));
+  assert.match(texts['CHANGELOG.md'], new RegExp(`^## \\[${version.replaceAll('.', '\\.')}\\] - \\d{4}-\\d\\d-\\d\\d$`, 'm'));
+  assert.ok((await read('gallery/index.html')).includes(`<span class="version">v${version}</span>`));
 });

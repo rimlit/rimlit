@@ -129,8 +129,9 @@ describe('the package', { concurrency: true }, () => {
     assert.equal(code, 0, stdout + stderr);
   });
 
-  // npm refuses to publish a package that says so. Remove this test together with the setting, for the first release.
-  test('is marked as private until its first release', async () => {
-    assert.equal(JSON.parse(await readFile(join(root, 'package.json'), 'utf8')).private, true);
+  test('can be published, for everyone', async () => {
+    const { private: locked, publishConfig } = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+    assert.equal(locked, undefined);
+    assert.equal(publishConfig.access, 'public');
   });
 });
