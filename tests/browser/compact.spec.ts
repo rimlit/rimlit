@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mount } from '../fixtures/mount.js';
+import { ICON, mount } from '../fixtures/mount.js';
+import { boxOf, pixels } from '../fixtures/pixels.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' }, colorScheme: 'light' });
 
@@ -9,6 +10,23 @@ const styleOf = (page: Page, selector: string, property: string) =>
 /** The shadow, with lengths rounded: .5 × .7 is not exactly .35 for a computer. */
 const shadowOf = async (page: Page, selector: string) =>
   (await styleOf(page, selector, 'box-shadow')).replace(/-?[\d.]+px/g, length => `${Number.parseFloat(length).toFixed(2)}px`);
+
+/** Everything that can stand next to each other in a toolbar. */
+const TOOLBAR = `<div class="rl-row toolbar">
+  <button class="rl-button">Button</button>
+  <button class="rl-button rl-primary">Primary</button>
+  <button class="rl-button rl-square" aria-label="Square">${ICON}</button>
+  <button class="rl-burger" aria-label="Menu">${ICON}</button>
+  <div class="rl-tabs" role="tablist" aria-label="Tabs"><button role="tab" aria-selected="true">One</button><button role="tab" aria-selected="false">Two</button></div>
+  ${['text', 'search', 'date', 'file', 'color'].map(type => `<input class="rl-control" type="${type}" aria-label="${type}" style="width: 14rem">`).join('')}
+  <select class="rl-control" aria-label="Select" style="width: 10rem"><option>Option</option></select>
+  <label class="rl-entry" style="width: 14rem">${ICON}<span>Name</span><input value="Alex"></label>
+  <label class="rl-entry" style="width: 14rem"><span>Role</span><select><option>Editor</option></select></label>
+  <label class="rl-entry" style="width: 18rem"><span>File</span><input type="file"></label>
+  <label class="rl-entry" style="width: 14rem"><span>Colour</span><input type="color"></label>
+</div>`;
+const heights = (page: Page, selector = '.toolbar > *') => page.locator(selector).evaluateAll(elements => elements.map(element =>
+  [element.className + (element.getAttribute('type') ?? element.textContent!.trim()), Math.round(element.getBoundingClientRect().height * 10) / 10] as const));
 
 test.describe('the compact size', () => {
   test('a compact card in a normal page gets weaker shadows', async ({ page }) => {
@@ -72,5 +90,87 @@ test.describe('the compact size', () => {
     await expect(page.locator('.rl-card')).toHaveCSS('padding-top', '18px');
     await toggle();
     await expect(page.locator('.rl-card')).toHaveCSS('padding-top', '32px');
+  });
+
+  test('all controls in a toolbar have the same height', async ({ page }) => {
+    await mount(page, TOOLBAR, { compact: true });
+    for (const [name, height] of await heights(page)) expect(Math.abs(height - 36), `${name}: ${height}`).toBeLessThanOrEqual(.5);
+  });
+
+  test('controls grow with the font size of the browser', async ({ page }) => {
+    await mount(page, TOOLBAR, { compact: true, head: '<style>html { font-size: 24px; }</style>' });
+    for (const [name, height] of await heights(page)) expect(Math.abs(height - 54), `${name}: ${height}`).toBeLessThanOrEqual(.75);
+  });
+
+  test('a small button stays a step below the others', async ({ page }) => {
+    await mount(page, `<button class="rl-button rl-small" id="small">Small</button>
+      <button class="rl-button rl-small rl-square" id="square" aria-label="Square">${ICON}</button>`, { compact: true });
+    await expect(page.locator('#small')).toHaveCSS('height', '30px');
+    await expect(page.locator('#square')).toHaveCSS('height', '30px');
+    await expect(page.locator('#square')).toHaveCSS('width', '30px');
+  });
+
+  test('the label of an entry stands in front of the value', async ({ page }) => {
+    await mount(page, `<label class="rl-entry" id="icon">${ICON}<span>Name</span><input value="Alex"></label>
+      <label class="rl-entry" id="plain"><span>Role</span><select><option>Editor</option></select></label>`, { compact: true });
+    for (const id of ['icon', 'plain']) {
+      const [label, value] = [await boxOf(page.locator(`#${id} span`)), await boxOf(page.locator(`#${id} :is(input, select)`))];
+      expect(value.x, id).toBeGreaterThan(label.x + label.width);
+      expect(Math.abs((value.y + value.height / 2) - (label.y + label.height / 2)), id).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('the label of a text area stays above the text', async ({ page }) => {
+    await mount(page, `<label class="rl-entry">${ICON}<span>Notes</span><textarea rows="2">Text</textarea></label>`, { compact: true });
+    const [label, value] = [await boxOf(page.locator('.rl-entry span')), await boxOf(page.locator('textarea'))];
+    expect(value.y).toBeGreaterThanOrEqual(label.y + label.height - 1);
+    expect(value.x).toBe(label.x);
+  });
+
+  test('choices are far enough apart to hit the right one', async ({ page }) => {
+    await mount(page, `<div class="rl-stack">${['A', 'B', 'C'].map(name => `<label class="rl-choice"><input type="checkbox" class="rl-check"> ${name}</label>`).join('')}</div>`, { compact: true });
+    const boxes = await page.locator('.rl-check').evaluateAll(elements => elements.map(element => element.getBoundingClientRect()).map(({ y, height }) => ({ y, height })));
+    expect(boxes[0]!.height).toBeCloseTo(20, 0);
+    expect(boxes[1]!.y - boxes[0]!.y).toBeGreaterThanOrEqual(24);
+  });
+
+  test('the lines of a tick keep their strength', async ({ page }) => {
+    await mount(page, '<input type="checkbox" class="rl-check" aria-label="Check" checked>', { compact: true });
+    expect(await page.locator('.rl-check').evaluate(element => Number.parseFloat(getComputedStyle(element, '::before').borderBottomWidth))).toBeGreaterThanOrEqual(2);
+  });
+
+  test('a long label wraps, and nothing is cut off', async ({ page }) => {
+    await mount(page, '<div style="width: 120px"><button class="rl-button">Export all of the observations</button></div>', { compact: true });
+    const { scroll, client, padding } = await page.locator('.rl-button').evaluate(element => (
+      { scroll: element.scrollHeight, client: element.clientHeight, padding: Number.parseFloat(getComputedStyle(element).paddingTop) }));
+    expect(client).toBeGreaterThan(50);
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(padding).toBeGreaterThanOrEqual(4);
+  });
+
+  test('a long value ends before the arrow', async ({ page }) => {
+    await mount(page, '<label class="rl-entry" style="width: 180px"><span>Habitat</span><select><option>Coniferous forest with a very long name</option></select></label>', { compact: true });
+    const select = await boxOf(page.locator('select'));
+    const surface = (await pixels(page, { x: 2, y: 2, width: 1, height: 1 }))[0]!;
+    // The strip between the text and the arrow stays empty.
+    const strip = await pixels(page, { x: select.x + select.width - 18, y: select.y, width: 3, height: select.height });
+    expect(strip.filter(({ r }) => surface.r - r > 60)).toEqual([]);
+    const text = await pixels(page, { x: select.x, y: select.y, width: 40, height: select.height });
+    expect(text.filter(({ r }) => surface.r - r > 60).length).toBeGreaterThan(20);
+  });
+
+  test.describe('on a touch screen', () => {
+    test.skip(({ browserName }) => browserName === 'firefox', 'Playwright cannot imitate a phone in Firefox.');
+    test.use({ hasTouch: true, isMobile: true });
+
+    test('controls stay as they are, and only the space gets smaller', async ({ page }) => {
+      await mount(page, `<div id="normal">${TOOLBAR}</div><section class="rl-card rl-compact" id="compact">${TOOLBAR}</section>`);
+      expect(await heights(page, '#compact .toolbar > *')).toEqual(await heights(page, '#normal .toolbar > *'));
+      for (const name of ['.rl-button.rl-primary', '.rl-entry:has(svg)', 'input.rl-control[type="text"]']) {
+        expect(await shadowOf(page, `#compact ${name}`), name).toBe(await shadowOf(page, `#normal ${name}`));
+        expect(await styleOf(page, `#compact ${name}`, 'font-size'), name).toBe(await styleOf(page, `#normal ${name}`, 'font-size'));
+      }
+      await expect(page.locator('#compact')).toHaveCSS('padding-top', '18px');
+    });
   });
 });

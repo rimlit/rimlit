@@ -37,4 +37,4 @@
   font-size: .825rem;
   padding: .3rem .8rem;
 }
-.rimlit .rl-avatar { height: 3rem; width: 3rem; padding: 0; font-size: 1rem; box-shadow: var(--rl-raised); object-fit: cover; }
+.rimlit .rl-avatar { height: var(--rl-height, 3rem); width: var(--rl-height, 3rem); padding: 0; font-size: calc(1rem * var(--rl-scale, 1)); box-shadow: var(--rl-raised); object-fit: cover; }

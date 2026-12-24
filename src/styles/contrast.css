@@ -37,5 +37,5 @@
   .rimlit .rl-theme::before, .rimlit .rl-theme .rl-icon { margin: -1px; } /* The border moved them inwards. */
   .rimlit .rl-range::-webkit-slider-runnable-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
   .rimlit .rl-range::-moz-range-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
-  .rimlit .rl-range::-webkit-slider-thumb { margin-top: calc(-.39rem - 1px); }
+  .rimlit .rl-range::-webkit-slider-thumb { margin-top: calc(-.39rem * var(--rl-scale, 1) - 1px); }
 }

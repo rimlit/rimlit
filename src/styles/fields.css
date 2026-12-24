@@ -6,33 +6,33 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 3.125rem;
-  font: 400 1rem/1.4 var(--rl-font);
-  letter-spacing: -.025em;
+  min-height: var(--rl-height, 3.125rem);
+  font: 400 var(--rl-control-text, 1rem)/1.4 var(--rl-font);
+  letter-spacing: var(--rl-control-track, -.025em);
   color: var(--rl-text);
   background-color: var(--rl-surface);
   border: 1px solid transparent;
   border-radius: min(1.6rem, var(--rl-radius));
-  padding: .75rem 1.3rem;
+  padding: var(--rl-slim, .75rem) calc(1.3rem * var(--rl-scale, 1));
   box-shadow: var(--rl-inset);
   transition: background-color .38s, color .3s, border-color .2s, box-shadow .28s var(--rl-ease);
 }
 .rimlit .rl-control::placeholder, .rimlit .rl-entry :is(input, textarea)::placeholder { color: var(--rl-muted); opacity: 1; }
-.rimlit textarea.rl-control { resize: vertical; min-height: 6.5rem; border-radius: calc(var(--rl-radius) * .65); }
+.rimlit textarea.rl-control { resize: vertical; min-height: calc(6.5rem * var(--rl-scale, 1)); padding-block: calc(.75rem * var(--rl-scale, 1)); border-radius: calc(var(--rl-radius) * .65); }
 .rimlit :is(input, textarea).rl-control, .rimlit .rl-entry :is(input, textarea) { caret-color: var(--rl-state); }
 .rimlit .rl-entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: .05rem 1rem;
+  gap: .05rem calc(1rem * var(--rl-scale, 1));
   align-items: center;
-  min-height: 4rem;
-  padding: .6rem 1.35rem;
+  min-height: var(--rl-height, 4rem);
+  padding: var(--rl-slim, .6rem) calc(1.35rem * var(--rl-scale, 1));
   cursor: text;
 }
 .rimlit .rl-entry:has(select) { cursor: default; }
 .rimlit .rl-entry:not(:has(> .rl-icon)) { grid-template-columns: minmax(0, 1fr); }
 .rimlit .rl-entry > .rl-icon { grid-row: 1 / 3; color: var(--rl-muted); stroke-width: 1.5; }
-.rimlit .rl-entry > span { grid-column: -2 / -1; font-size: .825rem; color: var(--rl-muted); line-height: 1.3; }
+.rimlit .rl-entry > span { grid-column: -2 / -1; font-size: var(--rl-control-note, .825rem); color: var(--rl-muted); line-height: 1.3; }
 .rimlit .rl-entry :is(input, select, textarea) {
   grid-column: -2 / -1;
   width: 100%;
@@ -50,35 +50,35 @@
 .rimlit .rl-entry option, .rimlit select.rl-control option { color: var(--rl-text); background: var(--rl-surface); }
 /* A file field: a small raised button in the sunk field, with the same space on three sides. */
 .rimlit :is(.rl-control, .rl-entry input):is([type="file"], [type="color"]):enabled { cursor: pointer; }
-.rimlit .rl-control[type="file"] { padding-block: 0; padding-inline-start: .4375rem; line-height: 2.95rem; } /* The line is as tall as the field, so the button sits in the middle. */
-.rimlit .rl-entry input[type="file"] { width: calc(100% + .5rem); padding: .5rem 0; padding-inline-start: .5rem; margin-block: -.35rem -.5rem; margin-inline-start: -.5rem; } /* Room for the shadow, which browsers cut off at the edge. */
+.rimlit .rl-control[type="file"] { padding-block: 0; padding-inline-start: calc((var(--rl-height, 3.125rem) - 2.125rem * var(--rl-scale, 1)) / 2 - .0625rem); line-height: calc(var(--rl-height, 3.125rem) - .175rem); } /* The line is as tall as the field, so the button sits in the middle. */
+.rimlit .rl-entry input[type="file"] { width: calc(100% + .5rem); padding: calc(.5rem * var(--rl-scale, 1)) 0; padding-inline-start: .5rem; margin-block: calc(-.35rem * var(--rl-scale, 1)) calc(-.5rem * var(--rl-scale, 1)); margin-inline-start: -.5rem; } /* Room for the shadow, which browsers cut off at the edge. */
 .rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button {
   box-sizing: border-box;
-  height: 2.125rem;
+  height: calc(2.125rem * var(--rl-scale, 1));
   margin: 0;
   margin-inline-end: .85rem;
-  padding: 0 1rem;
+  padding: 0 calc(1rem * var(--rl-scale, 1));
   border: 0;
   border-radius: 99rem;
-  font: 600 .875rem/1.3 var(--rl-font);
-  letter-spacing: -.03em;
+  font: 600 var(--rl-control-note, .875rem)/1.3 var(--rl-font);
+  letter-spacing: var(--rl-control-track, -.03em);
   color: var(--rl-text);
   background-color: var(--rl-surface);
   box-shadow: var(--rl-thumb);
   cursor: inherit;
 }
-.rimlit .rl-entry input[type="file"]::file-selector-button { height: 1.75rem; padding-inline: .8rem; }
+.rimlit .rl-entry input[type="file"]::file-selector-button { height: calc(1.75rem * var(--rl-scale, 1)); padding-inline: calc(.8rem * var(--rl-scale, 1)); }
 .rimlit :is(.rl-control, .rl-entry input)[type="file"]:enabled:active::file-selector-button { box-shadow: var(--rl-inset); }
 /* A colour field shows its colour as a soft bar. Chromium would draw it in the light theme only. */
-.rimlit :is(.rl-control, .rl-entry input)[type="color"] { appearance: none; height: 3.125rem; padding: .4375rem; }
-.rimlit .rl-entry input[type="color"] { height: 2.4rem; padding: .5rem; margin: -.3rem -.5rem -.5rem; width: calc(100% + 1rem); }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"] { appearance: none; height: var(--rl-height, 3.125rem); padding: calc(.4375rem * var(--rl-scale, 1)); }
+.rimlit .rl-entry input[type="color"] { height: calc(2.4rem * var(--rl-scale, 1)); padding: calc(.5rem * var(--rl-scale, 1)); margin: calc(-.3rem * var(--rl-scale, 1)) -.5rem calc(-.5rem * var(--rl-scale, 1)); width: calc(100% + 1rem); }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { color-scheme: inherit; border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-moz-color-swatch { border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
 /* Dropdowns draw their own arrow, because browsers size and place the native one differently. */
 .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) {
   --rl-arrow: .36rem;
-  --rl-arrow-end: 1.3rem;
+  --rl-arrow-end: calc(1.3rem * var(--rl-scale, 1));
   --rl-arrow-block: calc(50% + .06rem);
   appearance: none;
   padding-inline-end: calc(var(--rl-arrow-end) + 2 * var(--rl-arrow) + .6rem);

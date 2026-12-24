@@ -56,7 +56,7 @@
 
   .rimlit .rl-range::-webkit-slider-runnable-track { box-sizing: border-box; border: 1px solid ButtonText; }
   .rimlit .rl-range::-moz-range-track { box-sizing: border-box; border: 1px solid ButtonText; }
-  .rimlit .rl-range::-webkit-slider-thumb { forced-color-adjust: none; box-shadow: none; margin-top: calc(-.39rem - 1px); }
+  .rimlit .rl-range::-webkit-slider-thumb { forced-color-adjust: none; box-shadow: none; margin-top: calc(-.39rem * var(--rl-scale, 1) - 1px); }
   .rimlit .rl-range::-moz-range-thumb { forced-color-adjust: none; box-shadow: none; }
   .rimlit .rl-progress:indeterminate::-webkit-progress-bar { forced-color-adjust: none; }
   .rimlit .rl-progress::-webkit-progress-value { forced-color-adjust: none; }

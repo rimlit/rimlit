@@ -27,8 +27,32 @@
 /*
  * Controls. Not on touch screens, where they keep their size, and with it the full strength of the shadows.
  *
- * flat    factor for the shadows
+ * height           everything that can stand in a toolbar, and small buttons below
+ * slim             space above and below the text
+ * scale            factor for all other sizes
+ * control-text     text, that of small buttons, and the space between letters
+ * flat             factor for the shadows
  */
 @media not (pointer: coarse) {
-  .rimlit:where(.rl-compact), .rimlit :where(.rl-compact) { --rl-flat: .7; }
+  .rimlit:where(.rl-compact), .rimlit :where(.rl-compact) {
+    --rl-height: 2.25rem;
+    --rl-height-small: 1.875rem;
+    --rl-slim: .3rem;
+    --rl-scale: .8;
+    --rl-control-text: .875rem;
+    --rl-control-note: .8125rem;
+    --rl-control-track: -.015em;
+    --rl-flat: .7;
+  }
+  .rimlit textarea.rl-control:where(.rl-compact, .rl-compact *) { border-radius: calc(var(--rl-radius) * .65 * var(--rl-corner)); }
+
+  /* The label of an entry stands in front of the value. A text area needs the whole width, so there it stays above. */
+  .rimlit .rl-entry:where(.rl-compact, .rl-compact *):not(:has(textarea)) {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: .6rem;
+    &:not(:has(> .rl-icon)) { grid-template-columns: auto minmax(0, 1fr); }
+    & > .rl-icon { grid-row: 1; }
+    & > span { grid-column: auto; font-size: inherit; line-height: inherit; }
+    & :is(input, select) { grid-column: auto; }
+  }
 }

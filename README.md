@@ -13,7 +13,7 @@ Try every setting in the [online gallery](https://rimlit.github.io/rimlit/).
 > **An early version.** Before 1.0.0, a new 0.x version may change names or the look. The [changelog](https://github.com/rimlit/rimlit/blob/main/CHANGELOG.md) says what.
 
 - **Any project.** Works from two tags in an HTML page, or from any bundler and framework.
-- **No dependencies.** About 7.5 KB of CSS and 2.6 KB of JavaScript, minified and compressed. The two optional font files add 226 KB.
+- **No dependencies.** About 8 KB of CSS and 2.6 KB of JavaScript, minified and compressed. The two optional font files add 226 KB.
 - **Native elements.** Real buttons, inputs, dialogs and details, with keyboard support and screen reader semantics.
 - **Light and dark.** Follows the device by default, or a theme you choose.
 - **Adaptable.** One accent colour, corner radius and shadow depth change everything.

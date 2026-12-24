@@ -1,5 +1,5 @@
 .rimlit .rl-details { border-block-end: 1px solid var(--rl-rule); }
-.rimlit .rl-details summary { display: flex; gap: 1rem; padding-block: .85rem; list-style: none; align-items: center; justify-content: space-between; font-weight: 600; }
+.rimlit .rl-details summary { display: flex; gap: 1rem; padding-block: calc(.85rem * var(--rl-scale, 1)); list-style: none; align-items: center; justify-content: space-between; font-weight: 600; }
 .rimlit .rl-details summary::-webkit-details-marker { display: none; }
 .rimlit .rl-details summary::after {
   content: "";

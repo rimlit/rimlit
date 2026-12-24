@@ -3,16 +3,16 @@
   flex-wrap: wrap;
   width: fit-content;
   max-width: 100%;
-  border-radius: 1.55rem; /* Half the height of one line, and still right for two. */
-  padding: .28rem;
+  border-radius: calc(1.55rem * var(--rl-scale, 1)); /* Half the height of one line, and still right for two. */
+  padding: calc(.28rem * var(--rl-scale, 1));
   background: var(--rl-surface);
   box-shadow: var(--rl-inset);
 }
 .rimlit .rl-tabs > * {
   flex: 1 1 auto;
-  min-height: 2.5rem;
-  padding: .6rem 1.25rem;
-  font-size: .92rem;
+  min-height: calc(var(--rl-height, 3.06rem) - 2 * .28rem * var(--rl-scale, 1)); /* What is left of the height inside the padding. */
+  padding: var(--rl-slim, .6rem) calc(1.25rem * var(--rl-scale, 1));
+  font-size: var(--rl-control-text, .92rem);
   color: var(--rl-muted);
   background: transparent;
   box-shadow: none;
