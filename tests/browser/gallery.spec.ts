@@ -53,6 +53,29 @@ test('the theme editor changes the page and its CSS', async ({ page }) => {
   expect(await page.locator('body').evaluate(body => body.style.getPropertyValue('--rl-accent'))).toBe('light-dark(#226fb3, #489ce9)');
 });
 
+test('the Theme tab shows the compact size', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  const compact = page.getByRole('switch', { name: 'Compact size' });
+  const sample = page.locator('.sample');
+  const height = async () => (await sample.getByRole('button', { name: 'Copy theme CSS' }).boundingBox())!.height;
+  const code = page.locator('#theme-code');
+  const comment = '/* Compact size: add the class rl-compact to the region, or to a part of it. */';
+  await expect(sample).not.toHaveClass(/rl-compact/);
+  await expect(code).not.toContainText('Compact');
+
+  await compact.press('Space');
+  await expect(sample).toHaveClass(/rl-compact/);
+  expect(await height()).toBeCloseTo(36, 0);
+  expect((await code.textContent())!.endsWith(`}\n${comment}`)).toBe(true);
+
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(compact).not.toBeChecked();
+  await expect(sample).not.toHaveClass(/rl-compact/);
+  expect(await height()).toBeCloseTo(46, 0);
+  await expect(code).not.toContainText('Compact');
+});
+
 test('the theme editor takes a custom colour, with text that stays readable on it', async ({ page }) => {
   await page.goto('/gallery/index.html');
   await page.getByRole('tab', { name: 'Theme' }).click();

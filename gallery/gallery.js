@@ -91,6 +91,7 @@
 
   const round = $('#round');
   const depth = $('#depth');
+  const compact = $('#compact');
   const custom = $('#custom-accent');
   const chosen = () => $('input[name="accent"]:checked');
   const hasCustom = () => custom.style.getPropertyValue('--swatch') !== '';
@@ -113,9 +114,11 @@
     root.style.setProperty('--rl-accent', accent);
     root.style.setProperty('--rl-radius', radius);
     root.style.setProperty('--rl-depth', amount);
+    $('.sample').classList.toggle('rl-compact', compact.checked);
     $('#theme-code code').textContent = [
       '.rimlit {', '  --rl-accent: ' + accent + ';',
-      '  --rl-radius: ' + radius + ';', '  --rl-depth: ' + amount + ';', '}'
+      '  --rl-radius: ' + radius + ';', '  --rl-depth: ' + amount + ';', '}',
+      ...compact.checked ? ['/* Compact size: add the class rl-compact to the region, or to a part of it. */'] : []
     ].join('\n');
   }
   custom.addEventListener('input', useCustom);
@@ -128,6 +131,7 @@
   $('#reset-theme').addEventListener('click', () => {
     round.value = round.defaultValue;
     depth.value = depth.defaultValue;
+    compact.checked = false;
     for (const choice of document.querySelectorAll('input[name="accent"]')) choice.checked = choice.defaultChecked;
     custom.style.removeProperty('--swatch');
     customize();
