@@ -57,6 +57,8 @@ for (const [theme, accent, text] of [['light', 'rgb(29, 127, 59)', 'rgb(255, 255
   });
 
   test(`the accents of the gallery are readable and visible (${theme})`, async ({ page }) => {
+    // On a busy computer that draws few frames, a transition stays at the old colour for seconds.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/gallery/index.html');
     await page.getByRole('tab', { name: 'Theme' }).click();
     await page.evaluate(name => { document.body.dataset.theme = name; document.body.style.transition = 'none'; }, theme);

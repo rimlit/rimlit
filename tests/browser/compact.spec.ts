@@ -138,7 +138,7 @@ test.describe('the compact size', () => {
 
   test('a short message keeps its size', async ({ page }) => {
     const size = async (compact: boolean) => {
-      await mount(page, '', { compact });
+      await mount(page, '<p>Text loads the font before the message is measured.</p>', { compact });
       await page.evaluate(() => window.Rimlit.notify(document.body, 'Observation added'));
       const toast = page.locator('.rl-toast');
       await expect(toast).toHaveText('Observation added');
