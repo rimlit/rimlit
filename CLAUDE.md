@@ -25,7 +25,7 @@ Tests read `dist/`. Build before running a single test command.
 - **The look is the product.** Bevels, shadows, motion and pressed states only change on purpose. A changed screenshot needs a reason.
 - **Test first.** Write the failing test, then the change.
 - **Documentation is part of the change.** Tests compare names and examples in the docs with the code.
-- Ask the owner when a decision is theirs, one question at a time, with a recommendation.
+- Ask the owner when a decision is theirs, interactively and several questions together, each with a recommendation.
 
 ## Where things are
 
