@@ -108,6 +108,7 @@ body { margin: 0; }
 .gallery .example { scroll-margin-top: 2rem; }
 .gallery footer { padding: 3.8rem 0 2.5rem; font-size: .875rem; color: var(--rl-muted); }
 .gallery .version { padding-inline-start: .3rem; }
+.gallery footer .rl-link { text-decoration-color: var(--rl-rule); } /* The accent is for the components above. */
 .gallery .editor,.gallery .guide { display: grid; align-items: start; gap: 4rem; grid-template-columns: minmax(0,1.5fr) minmax(18.5rem,1fr); }
 .gallery .editor { grid-template-columns: minmax(0,1.1fr) minmax(20rem,1fr); }
 .gallery .edit-controls { --rl-gap: 1.75rem; }
@@ -203,4 +204,5 @@ body { margin: 0; }
   .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }
   .gallery #buttons .rl-row { column-gap: .6rem !important; }
   .gallery footer { gap: .65rem; }
+  .gallery footer nav { order: -1; width: 100%; } /* The two short texts then share a line. */
 }

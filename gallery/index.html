@@ -365,13 +365,22 @@
             <span class="rl-avatar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg></span>
             <h2 class="rl-heading">Fieldbook</h2>
             <p class="rl-muted">A working mushroom journal built with the library. Add an observation, open a saved entry and try the responsive navigation.</p>
-            <a id="get-starter" class="rl-button rl-primary" href="../examples/fieldbook/index.html" target="_blank" rel="noopener">Open starter page</a>
+            <a id="get-starter" class="rl-button rl-primary" href="../examples/fieldbook/index.html" target="_blank" rel="noopener">Open Fieldbook</a>
             <p class="rl-muted">Entries stay in your browser. You find the page in <code>examples/fieldbook/</code>.</p>
           </article>
         </div>
       </section>
     </main>
-    <footer class="rl-row rl-between"><span>Rimlit <span class="version">v0.1.0</span></span><span>Interfaces you can feel.</span></footer>
+    <footer class="rl-row rl-between">
+      <span>Rimlit <span class="version">v0.1.0</span></span>
+      <nav class="rl-row" aria-label="Project">
+        <a class="rl-link" href="https://github.com/rimlit/rimlit">GitHub</a>
+        <a class="rl-link" href="https://www.npmjs.com/package/@rimlit/ui">npm</a>
+        <a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/docs/README.md">Documentation</a>
+        <a class="rl-link" href="https://github.com/rimlit/rimlit/blob/main/CHANGELOG.md">Changelog</a>
+      </nav>
+      <span>Interfaces you can feel.</span>
+    </footer>
   </div>
   <dialog class="rl-dialog" id="source" aria-labelledby="source-title">
     <div class="rl-stack">
@@ -391,6 +400,15 @@ document.getElementById('save').onclick = () => {
 document.getElementById('cancel').onclick = () => {
   Rimlit.notify(document.querySelector('.rimlit'), 'Cancelled');
 };
+  </script>
+  <script id="demo-fields">
+const code = document.getElementById('code');
+code.addEventListener('input', () => {
+  const valid = /^[0-9]{6}$/.test(code.value);
+  code.setAttribute('aria-invalid', String(!valid));
+  // Empty, not hidden: screen readers would still read a hidden message.
+  document.getElementById('code-error').textContent = valid ? '' : 'Enter all six digits.';
+});
   </script>
   <script id="demo-disc">
 const ring = document.getElementById('ring');

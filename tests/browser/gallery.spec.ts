@@ -173,3 +173,30 @@ test('the badge of the brand sinks while it is pressed', async ({ page }) => {
   await page.mouse.up();
   await expect.poll(inside, 'raised again').toContain(false);
 });
+
+test('the message of the code field goes and comes back with the error', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const field = page.locator('#code');
+  for (const [value, valid] of [['123456', true], ['12345', false], ['001234', true], ['12a456', false], ['1234567', false]] as const) {
+    await field.fill(value);
+    await expect(field, value).toHaveAttribute('aria-invalid', String(!valid));
+    await expect(field, value).toHaveAccessibleDescription(valid ? '' : 'Enter all six digits.');
+    await expect(page.locator('#code-error'), value).toBeVisible({ visible: !valid });
+  }
+  await page.getByRole('button', { name: 'View code for Form fields' }).click();
+  await expect(page.locator('#sample-code')).toContainText('value="12"');
+  await expect(page.locator('#sample-code')).toContainText("getElementById('code')");
+});
+
+test('the footer leads to the source, the package and the guides', async ({ page }) => {
+  await page.setViewportSize({ width: 340, height: 800 });
+  await page.goto('/gallery/index.html');
+  const links = page.getByRole('contentinfo').getByRole('link');
+  expect(await links.evaluateAll(all => all.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([
+    ['GitHub', 'https://github.com/rimlit/rimlit'],
+    ['npm', 'https://www.npmjs.com/package/@rimlit/ui'],
+    ['Documentation', 'https://github.com/rimlit/rimlit/blob/main/docs/README.md'],
+    ['Changelog', 'https://github.com/rimlit/rimlit/blob/main/CHANGELOG.md'],
+  ]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scrolling').toBeLessThanOrEqual(340);
+});
