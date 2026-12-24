@@ -48,9 +48,11 @@ Marks (ticks, switch thumbs, sliders, progress) use `var(--rl-state)`. It is the
 
 ### Colours that follow from the accent
 
-`base.css` derives a few internal colours from the accent: the text on it, the soft shade of bright marks, and the colour of thin lines and of the active field. A project then only sets one colour. They are set on each element, not on the region. Otherwise, an accent that is set on a single card would have no effect.
+`base.css` derives a few internal colours from the accent: the text on it, the soft lower edge of marks, and the colour of thin lines and of the active field. A project then only sets one colour. They are set on each element, not on the region. Otherwise, an accent that is set on a single card would have no effect.
 
 This uses relative colours such as `oklab(from …)`. Their origin is always a colour registered with `@property`, because the oldest supported browsers cannot derive a colour from a `light-dark()` value. A test checks this.
+
+In the dark theme, marks are also shaded across their face with `--rl-dome`: one gradient that lightens and one that darkens. They have no colour of their own and lie over the background colour with `background-blend-mode`. This way the background colour can still fade when a switch is used. Colours inside a gradient could only fade as registered properties, and WebKit does not show that reliably. Both modes for more contrast remove the shading, because an even colour is the clearest.
 
 Forced colours remove gradients and replace backgrounds. Parts that need their own colour there use `forced-color-adjust: none` with system colours.
 

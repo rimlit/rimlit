@@ -8,6 +8,8 @@
     --rl-on-state: HighlightText;
     --rl-line: Highlight;
     --rl-shade: transparent;
+    --rl-gleam: transparent;
+    --rl-dome: none;
   }
   .rimlit :is(
     .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-toast, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-burger,

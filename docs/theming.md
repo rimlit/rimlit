@@ -45,7 +45,7 @@ Properties that are not listed here are internal and may change in any version.
 
 ### Choose an accent
 
-One colour is enough. Rimlit works out the rest: readable text on it, the edge of the primary button, the line around the active field, and a soft shade on bright switches and sliders in the light theme. You can also set the accent on one element, and it applies to everything inside it.
+One colour is enough. Rimlit works out the rest: readable text on it, the edge of the primary button, the line around the active field, and the soft shading of switches, ticks, sliders and progress bars. You can also set the accent on one element, and it applies to everything inside it.
 
 It often looks better to use a deeper colour in the light theme and a brighter one in the dark theme. These six are made that way:
 

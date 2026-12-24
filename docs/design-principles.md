@@ -6,6 +6,8 @@ Rimlit should feel like a well-made physical object: calm, precise, pleasant to 
 
 One soft light shines from the top left. Raised parts are brighter there and cast a shadow to the bottom right. Sunk parts do the opposite. This also holds in right-to-left layouts, because the light does not move when the text direction changes.
 
+On the dark surface, shadows hardly show. Switch thumbs, ticked checkboxes, radio dots, slider thumbs and progress bars are therefore shaded on their face as well, like small domes. The shading stays matte: a shiny spot would make them look like bubbles.
+
 ## 2. Height has meaning
 
 | Height | Used for |

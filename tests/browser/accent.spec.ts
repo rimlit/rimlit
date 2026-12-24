@@ -92,7 +92,7 @@ test('a text colour chosen by the project is used', async ({ page }) => {
   await expect(page.locator('button')).toHaveCSS('color', 'rgb(0, 0, 200)');
 });
 
-test('a bright accent has a soft, deeper lower edge on the light surface only', async ({ page }) => {
+test('marks have a soft, deeper lower edge: bright ones on the light surface, all on the dark one', async ({ page }) => {
   const depth = async (theme: string, accent: string) => {
     await mount(page, BAR, { body: `data-theme="${theme}" style="--rl-accent: ${accent}"` });
     const column = (await barColumn(page)).slice(2, -1);
@@ -100,7 +100,8 @@ test('a bright accent has a soft, deeper lower edge on the light surface only', 
   };
   expect(await depth('light', '#fba307'), 'amber').toBeGreaterThan(1.25);
   expect(await depth('light', '#1d7f3b'), 'fern').toBeLessThan(1.05);
-  expect(await depth('dark', '#fbb136'), 'amber in the dark theme').toBeLessThan(1.05);
+  expect(await depth('dark', '#fbb136'), 'amber in the dark theme').toBeGreaterThan(1.25);
+  expect(await depth('dark', '#2daf55'), 'fern in the dark theme').toBeGreaterThan(1.25);
 });
 
 test('the edge of the primary button takes its tint from the accent', async ({ page }) => {

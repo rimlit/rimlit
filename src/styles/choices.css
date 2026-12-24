@@ -13,7 +13,7 @@
   width: 1.55rem;
   transition: background-color .28s, box-shadow .28s;
 }
-.rimlit .rl-check { border-radius: .52rem; }
+.rimlit .rl-check { --rl-curve: .7; border-radius: .52rem; }
 .rimlit :is(.rl-check, .rl-radio, .rl-switch)::before {
   content: "";
   display: block;
@@ -27,15 +27,20 @@
   transition: transform .25s var(--rl-ease), background .3s, box-shadow .3s;
 }
 .rimlit .rl-check::before { width: .45rem; height: .82rem; background: transparent; border: solid var(--rl-on-state); border-width: 0 .145rem .145rem 0; border-radius: 0; }
-.rimlit .rl-check:checked { background-color: var(--rl-state); box-shadow: var(--rl-thumb), inset -1px -2px 2.5px var(--rl-shade); }
+.rimlit .rl-check:is(:checked, :indeterminate) {
+  background: var(--rl-dome);
+  background-color: var(--rl-state);
+  background-blend-mode: overlay, normal;
+  box-shadow: var(--rl-thumb), inset 1px 1px 1.3px var(--rl-gleam), inset -1px -2px 2.5px var(--rl-shade);
+}
 .rimlit .rl-check:checked::before { transform: translateY(-.07rem) rotate(45deg); }
-.rimlit .rl-check:indeterminate { background-color: var(--rl-state); box-shadow: var(--rl-thumb), inset -1px -2px 2.5px var(--rl-shade); }
 .rimlit .rl-check:indeterminate::before { width: .8rem; height: .145rem; border: 0; background-color: var(--rl-on-state); transform: none; }
+.rimlit :is(.rl-radio, .rl-switch)::before { background-image: var(--rl-dome); background-blend-mode: overlay, normal; }
 .rimlit .rl-radio::before { box-shadow: inset -1px -1.5px 2px var(--rl-shade); }
 .rimlit .rl-radio:checked::before { transform: scale(1); }
 .rimlit .rl-switch { width: 3.4rem; height: 1.95rem; }
-.rimlit .rl-switch::before { width: 1.5rem; height: 1.5rem; background-color: var(--rl-high); box-shadow: var(--rl-thumb); transform: translateX(calc(-.72rem * var(--rl-flip, 1))); }
-.rimlit .rl-switch:where(:checked)::before { box-shadow: var(--rl-thumb), inset -1px -2px 2.5px var(--rl-shade); } /* As weak as the rule above, so that forced colours can remove it. */
+.rimlit .rl-switch::before { width: 1.5rem; height: 1.5rem; background-color: var(--rl-high); box-shadow: var(--rl-thumb), inset -1px -2px 2.5px light-dark(transparent, rgb(0 0 0 / 16%)); transform: translateX(calc(-.72rem * var(--rl-flip, 1))); }
+.rimlit .rl-switch:where(:checked)::before { box-shadow: var(--rl-thumb), inset 1px 1px 1.3px var(--rl-gleam), inset -1px -2px 2.5px var(--rl-shade); } /* As weak as the rule above, so that forced colours can remove it. */
 .rimlit .rl-switch:checked::before { background-color: var(--rl-state); transform: translateX(calc(.72rem * var(--rl-flip, 1))); }
 .rimlit .rl-choice:has(:disabled) { opacity: .55; cursor: not-allowed; }
 .rimlit .rl-choice :disabled { opacity: 1; } /* The label around it is already faded. */

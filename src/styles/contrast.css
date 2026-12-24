@@ -13,6 +13,10 @@
     /* Limiting the lightness is enough for any colour. */
     --rl-state: light-dark(oklab(from var(--rl-chosen) min(l, .54) a b), oklab(from var(--rl-chosen) max(l, .65) a b));
     --rl-on-state: var(--rl-surface);
+    /* An even colour is the clearest. */
+    --rl-shade: transparent;
+    --rl-gleam: transparent;
+    --rl-dome: none;
   }
   .rimlit :is(
     .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-burger,

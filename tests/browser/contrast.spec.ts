@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { ICON, mount } from '../fixtures/mount.js';
-import { boxOf, contrast, isOrange, ORANGE, pixels, type Pixel } from '../fixtures/pixels.js';
+import { boxOf, contrast, isolate, isOrange, ORANGE, pixels, type Pixel } from '../fixtures/pixels.js';
 import { STATES } from '../fixtures/states.js';
 
 /** The six of the gallery, and extremes that a project might choose. */
@@ -23,18 +23,6 @@ async function markColours(page: Page): Promise<Record<string, Pixel>> {
     found[name] = picture[Math.round(box.y - row.y + box.height * y) * row.width + Math.round(box.x - row.x + box.width * x)]!;
   }
   return found;
-}
-
-/**
- * Shows one element alone, starting on a whole pixel. Between two pixels, a one-pixel line is spread
- * over both and looks fainter than it is.
- */
-async function isolate(locator: Locator) {
-  await locator.evaluate((element: HTMLElement) => {
-    document.querySelectorAll<HTMLElement>('.rimlit *').forEach(other => { other.style.visibility = 'hidden'; });
-    Object.assign(element.style, { visibility: 'visible', position: 'fixed', left: '40px', top: '40px' });
-  });
-  return boxOf(locator);
 }
 
 const background = async (page: Page) => (await pixels(page, { x: 2, y: 2, width: 1, height: 1 }))[0]!;

@@ -13,7 +13,7 @@
 
 ## Known limits
 
-**In the default look, edges are made of shadows and stay below a contrast of 3:1.** Of the six accents in the gallery, Amber also stays below it in the light theme, with 1.6:1 for switches, ticks, sliders and progress. The other five reach at least 3.6:1 there, and all six at least 5:1 in the dark theme.
+**In the default look, edges are made of shadows and stay below a contrast of 3:1.** Of the six accents in the gallery, Amber also stays below it in the light theme, with 1.6:1 for switches, ticks, sliders and progress. The other five reach at least 3.6:1 there, and all six about 5:1 or more in the dark theme. That is measured in the middle of a mark. The shading in the dark theme lowers it towards the lower edge, for Coral to about 3.3:1.
 
 This means the default look does not meet the WCAG 2.2 criterion 1.4.11 (non-text contrast) everywhere. Text does meet the 4.5:1 of criterion 1.4.3 with the default colours.
 

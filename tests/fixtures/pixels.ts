@@ -28,6 +28,18 @@ export async function boxOf(locator: Locator): Promise<Area> {
   return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) };
 }
 
+/**
+ * Shows one element alone, starting on a whole pixel. Between two pixels, a one-pixel line is spread
+ * over both and looks fainter than it is.
+ */
+export async function isolate(locator: Locator) {
+  await locator.evaluate((element: HTMLElement) => {
+    document.querySelectorAll<HTMLElement>('.rimlit *').forEach(other => { other.style.visibility = 'hidden'; });
+    Object.assign(element.style, { visibility: 'visible', position: 'fixed', left: '40px', top: '40px' });
+  });
+  return boxOf(locator);
+}
+
 /** For tests of shapes: an accent that no other part of a page has, whatever the default is. */
 export const ORANGE = '<style>.rimlit { --rl-accent: #ff5935; --rl-on-accent: #281713; }</style>';
 export const isOrange = ({ r, g, b }: Pixel) => r > 200 && g < 130 && b < 100;

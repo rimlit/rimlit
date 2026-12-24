@@ -18,7 +18,7 @@ State uses standard attributes: `aria-pressed`, `aria-selected`, `aria-invalid`,
 - One file per component, imported in `core.css`.
 - Every selector starts with `.rimlit`. Keep specificity at two classes where possible, and use `:where()` for general defaults.
 - Colours come from tokens. A colour that depends on the theme is a `light-dark()` value in `tokens.css`.
-- Marks that show a state use `var(--rl-state)`, and what is drawn on them `var(--rl-on-state)`.
+- Marks that show a state use `var(--rl-state)`, and what is drawn on them `var(--rl-on-state)`. For depth in the dark theme they add `var(--rl-dome)`, see `base.css`.
 - Thin lines in the accent use `var(--rl-line)`, the line around the active field `var(--rl-focus)`, and text on the accent `var(--rl-label)`. All of these follow from the accent, see `base.css`.
 - Sizes in `rem`, so that they follow the font size of the browser. Fine lines are `1px`.
 - Use logical properties (`margin-inline`, `inset-inline-start`). Shadows are the exception.

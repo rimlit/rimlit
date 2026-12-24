@@ -16,15 +16,26 @@
  * tint    the accent itself
  * line    the same for thin lines, a little deeper if the accent is bright
  * focus   the line around the active field, clear enough with any accent
- * shade   the soft lower edge of bright marks on the light surface
+ * shade   the soft lower edge of marks: of bright ones on the light surface, of all on the dark one
  * label   text on the accent
+ *
+ * Shadows hardly show on the dark surface, so marks are also shaded there:
+ *
+ * gleam   the upper edge
+ * dome    the face, lighter towards the light and darker away from it. It has no colour of its own, so that
+ *         the colour below can fade when a switch is used. For use with `background-blend-mode: overlay, normal`,
+ *         which keeps the lighter side as colourful as the rest. A part can set its --rl-curve and --rl-tilt
  */
 .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-links a) {
   --rl-state: var(--rl-mark, var(--rl-accent));
   --rl-tint: var(--rl-accent);
   --rl-line: light-dark(oklab(from var(--rl-state) min(l, .715) a b), var(--rl-state));
   --rl-focus: light-dark(oklab(from var(--rl-state) min(l, .54) a b), oklab(from var(--rl-state) max(l, .65) a b));
-  --rl-shade: light-dark(oklab(from var(--rl-state) min(l, .58) a b / clamp(0, (l - .65) * 6, .75)), transparent);
+  --rl-shade: light-dark(oklab(from var(--rl-state) min(l, .58) a b / clamp(0, (l - .65) * 6, .75)), oklab(from var(--rl-state) calc(l * .42) calc(a * .42) calc(b * .42) / 25%));
+  --rl-gleam: light-dark(transparent, rgb(255 255 255 / 24%));
+  --rl-dome:
+    linear-gradient(var(--rl-tilt, 135deg), light-dark(transparent, rgb(255 255 255 / calc(30% * var(--rl-depth) * var(--rl-curve, 1)))) 10%, transparent 90%),
+    linear-gradient(var(--rl-tilt, 135deg), transparent 10%, light-dark(transparent, rgb(0 0 0 / calc(18% * var(--rl-depth) * var(--rl-curve, 1)))) 90%);
   /*
    * White below a luminance of .2, dark above it. The dark one is #281713, or deeper if the accent is not
    * bright enough for that. The change has to be sudden: a mixture of both would be hard to read.

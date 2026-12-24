@@ -8,6 +8,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 ### Changed
 
 - **Checkboxes, radio buttons, switches and the theme switch are easier to find in the dark theme.** Their lower edge now catches a little light.
+- **Switches, ticked checkboxes, radio buttons, sliders and progress bars look round in the dark theme,** no longer flat. They are a little lighter towards the light and darker away from it. The light theme stays as it was.
 
 ### Fixed
 
