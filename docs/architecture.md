@@ -26,7 +26,7 @@ The class has its own name, without `rl-`, because it marks an area and is not a
 
 ## Styles
 
-`core.css` imports all component files in a fixed order. Many rules have the same specificity, so **this order matters**: tokens and base first, then components, then motion, print, contrast and forced colours, which adjust the components.
+`core.css` imports all component files in a fixed order. Many rules have the same specificity, so **this order matters**: tokens and base first, then components, then the compact size, motion, print, contrast and forced colours, which adjust the components.
 
 `rimlit.css` adds the fonts to it, `rimlit.no-font.css` does not.
 
@@ -39,6 +39,16 @@ The class has its own name, without `rl-`, because it marks an area and is not a
 - regions can be nested with different themes.
 
 `light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent.
+
+### Sizes
+
+Component styles hold the normal size as the fallback of a property, for example `min-height: var(--rl-height, 2.875rem)`. `compact.css` is the only file that sets these properties, on elements with `rl-compact`. So the normal size cannot change by accident, and everything inside a compact part follows, also a region.
+
+- **Touch screens:** everything about controls is inside `@media not (pointer: coarse)`. Text, headings and spacing are outside.
+- **Shadows** are calculated on every region and on every element with `rl-compact`. A custom property is resolved where it is set, so a card would otherwise inherit the finished shadows of its region.
+- **A project's own values** are multiplied, not replaced: `--rl-depth`, `--rl-radius` and `--rl-gap`.
+
+[ADR 6](adr/0006-compact-size.md) lists all sizes and the reasons.
 
 ### More contrast and forced colours
 

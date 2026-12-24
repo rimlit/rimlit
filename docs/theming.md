@@ -30,6 +30,8 @@ The Theme tab in the gallery lets you try values, including an accent colour of 
 | `--rl-rule` | translucent | Fine lines |
 | `--rl-dim`, `--rl-light` | translucent | The dark and the light side of soft shadows |
 
+The [compact size](components.md#compact-size) works with your values: it takes 70 % of `--rl-depth`, 69 % of `--rl-radius` and two thirds of `--rl-gap`. On touch screens, the depth stays as you set it.
+
 These are optional and usually set on a single element:
 
 | Property | Meaning |

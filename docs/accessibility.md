@@ -8,6 +8,7 @@
 - **Reduced motion:** when the device asks for it, transitions and animations stop.
 - **More contrast:** when the device asks for it, every control and surface gets a clear edge, and marks that show a state reach at least 3:1. For this, Rimlit makes your accent darker in the light theme and lighter in the dark one, if necessary. This holds for any accent on the default surface colours.
 - **Forced colours** (contrast themes in Windows): every control stays visible in the colours the person has chosen.
+- **Sizes:** buttons are 46 px high, fields 50 px. In the [compact size](components.md#compact-size), both have 36 px, but only with a mouse or trackpad. On touch screens, controls keep their normal size. Apart from links in a text, nothing that can be clicked takes less than 24 px, counting the free space around it.
 - **Right-to-left text:** layouts and moving parts follow the text direction.
 - **Short messages** are announced to screen readers, also while a dialog is open.
 

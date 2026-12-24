@@ -52,7 +52,7 @@ Letters stand a little further apart than in the normal size, because small text
 
 The other components follow in proportion: switch, slider, progress bar, file and colour field, open dropdown, alert, accordion, well, navbar. The status ring has a size of its own and the short message is not part of the page, so both keep their size.
 
-Nothing that can be clicked is smaller than 24 px, counting the free space around it.
+Apart from links in a text, nothing that can be clicked is smaller than 24 px, counting the free space around it.
 
 ### Where it shows
 

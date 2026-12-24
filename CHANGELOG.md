@@ -5,6 +5,10 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 
 ## [Unreleased]
 
+### Added
+
+- **A compact size for tools and pages with a lot of data.** Add the class `rl-compact` to the region or to a part of it. Buttons, fields, dropdowns and tabs are then all 36 px high, and text, spacing, corners and shadows follow. On touch screens, controls keep their size. Nothing changes without the class.
+
 ### Changed
 
 - **Checkboxes, radio buttons, switches and the theme switch are easier to find in the dark theme.** Their lower edge now catches a little light.

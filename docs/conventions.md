@@ -21,6 +21,7 @@ State uses standard attributes: `aria-pressed`, `aria-selected`, `aria-invalid`,
 - Marks that show a state use `var(--rl-state)`, and what is drawn on them `var(--rl-on-state)`. For depth in the dark theme they add `var(--rl-dome)`, see `base.css`.
 - Thin lines in the accent use `var(--rl-line)`, the line around the active field `var(--rl-focus)`, and text on the accent `var(--rl-label)`. All of these follow from the accent, see `base.css`.
 - Sizes in `rem`, so that they follow the font size of the browser. Fine lines are `1px`.
+- Heights, spacing and text of a control use a size property with the normal value as its fallback, such as `min-height: var(--rl-height, 2.875rem)`. Only `compact.css` sets these properties. It also lists them.
 - Use logical properties (`margin-inline`, `inset-inline-start`). Shadows are the exception.
 - Movements along the line are multiplied by `var(--rl-flip, 1)`.
 - Hover effects go inside `@media (hover: hover)`.
@@ -45,12 +46,13 @@ Comments give reasons that the code cannot show. Documentation, comments and com
 
 1. Check whether a native element or an existing component already does it.
 2. Add its states to `tests/fixtures/states.ts` and write a failing test for its behaviour.
-3. Create `src/styles/<name>.css` and import it in `core.css`, before `motion.css`.
-4. If it needs a script, create `src/scripts/<name>.ts` and connect it in `instance.ts`.
-5. Add it to `contrast.css` and `forced-colors.css`: a border, and visible marks. If it shows a state with a background, add it to `print.css`.
-6. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
-7. Go through [Checking a design](design-principles.md#checking-a-design).
-8. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
+3. Create `src/styles/<name>.css` and import it in `core.css`, before `compact.css`.
+4. Give it both sizes. Take heights, spacing and text from the size properties instead of fixed values, and look at it inside `rl-compact`, also on a touch screen.
+5. If it needs a script, create `src/scripts/<name>.ts` and connect it in `instance.ts`.
+6. Add it to `contrast.css` and `forced-colors.css`: a border, and visible marks. If it shows a state with a background, add it to `print.css`.
+7. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
+8. Go through [Checking a design](design-principles.md#checking-a-design).
+9. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
 
 ## Tests
 

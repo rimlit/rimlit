@@ -31,7 +31,7 @@ Tests read `dist/`. Build before running a single test command.
 
 | Path | Contents |
 | --- | --- |
-| `src/styles/` | One file per component. `tokens.css` holds the theme, `core.css` the order |
+| `src/styles/` | One file per component. `tokens.css` holds the theme, `compact.css` the compact size, `core.css` the order |
 | `src/scripts/` | One TypeScript file per behaviour. `instance.ts` connects them |
 | `gallery/`, `examples/` | Pages that load `dist/`, and open without a server |
 | `tests/` | `browser` (three engines), `visual` (screenshots), `node` (package, docs, server) |

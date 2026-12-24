@@ -13,8 +13,10 @@ On the dark surface, shadows hardly show. Switch thumbs, ticked checkboxes, radi
 | Height | Used for |
 | --- | --- |
 | Raised | Things you can press, and cards that hold content |
-| Level | Text, links, quiet buttons |
+| Level | Text, links, quiet buttons, rows of a table |
 | Sunk | Things you fill in or slide, and buttons that are pressed |
+
+Controls you can feel, information stays quiet. A list of 500 raised rows is hard to read and takes twice the space.
 
 Pressing a button makes it sink. Do not use a shadow only as decoration.
 
@@ -47,6 +49,7 @@ Accent, radius and depth change the whole library consistently. A new setting ha
 ## Checking a design
 
 - Does it look right in the light and the dark theme?
+- In the normal and the compact size?
 - With depth `.35` and `1.45`, and with all six gallery accents?
 - With more contrast, and in forced colours?
 - At 340 pixels width, with 200 % zoom, and right to left?
