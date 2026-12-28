@@ -30,7 +30,7 @@ test('server-rendered React markup hydrates without warnings and works', async (
   await page.route('**/react.html', route => route.fulfill({
     contentType: 'text/html',
     body: `<!doctype html><html lang="en"><head><title>React</title><link rel="stylesheet" href="/dist/rimlit.css"><link rel="icon" href="data:,"></head>
-      <body><div id="app">${renderToString(createElement(App))}</div><script src="/react.js"></script></body></html>`,
+      <body><div id="app">${renderToString(createElement(App))}</div><script>document.querySelector('main').dataset.theme = 'dark';</script><script src="/react.js"></script></body></html>`,
   }));
   await page.route('**/react.js', route => route.fulfill({ contentType: 'text/javascript', body: outputFiles[0]!.text }));
   await page.goto('/react.html');
@@ -38,6 +38,11 @@ test('server-rendered React markup hydrates without warnings and works', async (
 
   expect(problems).toEqual([]);
   await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
+  const dark = page.getByRole('button', { name: 'Dark', exact: true });
+  await expect(dark, 'a remembered theme').toHaveAttribute('aria-pressed', 'true');
+  await dark.click();
+  await expect(dark).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('main')).toHaveAttribute('data-theme', 'system');
   await page.getByRole('tab', { name: 'Two' }).click();
   await expect(page.locator('#p2')).toBeVisible();
   await page.getByRole('button', { name: 'Like' }).click();

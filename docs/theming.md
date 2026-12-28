@@ -105,6 +105,8 @@ Rimlit does not store anything. When the theme changes, the region sends the eve
 </body>
 ```
 
+The theme switch only knows light and dark. With a [theme rocker](components.md#theme-rocker), people can also go back to the device setting, and the script above remembers that too, as `system`.
+
 ## Font
 
 `rimlit.css` loads Inter in two weights, 400 and 600. To use your own font, load `rimlit.no-font.css` instead and name the font:

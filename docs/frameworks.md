@@ -15,6 +15,7 @@ These rules keep server-rendered pages free of hydration warnings:
 
 - Write the state that Rimlit would otherwise add: `aria-pressed`, `aria-expanded` and `aria-selected`, `tabIndex={-1}` on tabs that are not selected, and `hidden` on their panels.
 - Add `suppressHydrationWarning` to theme switches. The server cannot know the theme of the device.
+- If your page [remembers the theme](theming.md#remember-the-choice), add it to the region and to both halves of a theme rocker too. The server cannot know what the browser has stored.
 
 ```jsx
 export function Header() {

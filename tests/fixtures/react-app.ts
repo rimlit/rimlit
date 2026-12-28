@@ -3,7 +3,8 @@ import { createElement as h, useState } from 'react';
 /** The markup documented in docs/frameworks.md. */
 export function App() {
   const [extra, setExtra] = useState(false);
-  return h('main', { className: 'rimlit' },
+  // A remembered theme is set on the region before React starts.
+  return h('main', { className: 'rimlit', suppressHydrationWarning: true },
     h('nav', { className: 'rl-nav', 'aria-label': 'Main' },
       h('a', { className: 'rl-brand', href: '#top' }, 'Studio'),
       h('button', {
@@ -15,7 +16,13 @@ export function App() {
       h('button', {
         type: 'button', className: 'rl-theme', 'data-rl-theme': '', role: 'switch',
         'aria-checked': false, 'aria-label': 'Dark mode', suppressHydrationWarning: true,
-      })),
+      }),
+      // Neither can it know a theme that the browser remembers.
+      h('div', { className: 'rl-theme-rocker', role: 'group', 'aria-label': 'Theme' },
+        ...(['light', 'dark'] as const).map(theme => h('button', {
+          key: theme, type: 'button', 'data-rl-theme': theme, 'aria-pressed': false,
+          'aria-label': theme === 'light' ? 'Light' : 'Dark', suppressHydrationWarning: true,
+        })))),
     h('div', { className: 'rl-tabs', role: 'tablist', 'aria-label': 'Account' },
       h('button', { type: 'button', role: 'tab', id: 'one', 'aria-controls': 'p1', 'aria-selected': true }, 'One'),
       h('button', { type: 'button', role: 'tab', id: 'two', 'aria-controls': 'p2', 'aria-selected': false, tabIndex: -1 }, 'Two')),

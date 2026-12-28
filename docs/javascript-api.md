@@ -32,7 +32,7 @@ Sets up all Rimlit controls in `scope`, or in the whole document. This happens b
 
 ## Event
 
-`rl-themechange` is sent by a region when its theme was changed by a theme switch or by `setTheme`. It bubbles. `event.detail.theme` holds the new value.
+`rl-themechange` is sent by a region when its theme was changed by a theme switch, a theme rocker or `setTheme`. It bubbles. `event.detail.theme` holds the new value.
 
 It is not sent when the device changes its theme, or when your own code changes `data-theme`.
 
@@ -41,6 +41,7 @@ It is not sent when the device changes its theme, or when your own code changes 
 | Attribute | On | Effect |
 | --- | --- | --- |
 | `data-rl-theme` | button | Switches the region between light and dark |
+| `data-rl-theme="light"`, `data-rl-theme="dark"` | button | Chooses this theme for the region. If it is chosen already, the region follows the device again |
 | `data-rl-toggle` | button | Switches `aria-pressed` |
 | `data-rl-burger` | button in `rl-nav` | Opens and closes the links |
 | `data-rl-open="id"` | button | Opens the dialog with this ID |

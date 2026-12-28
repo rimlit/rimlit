@@ -3,6 +3,13 @@
 Notable changes to `@rimlit/ui`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor version may contain breaking changes.
 
+## [Unreleased]
+
+### Added
+
+- **A theme rocker for system, light and dark.** It works like a light switch with a third position: press the sun or the moon, and press the same side again to follow the device. Use the class `rl-theme-rocker`. The theme switch stays as it is.
+- **`data-rl-theme="light"` and `data-rl-theme="dark"`** on a button choose that theme. Without a value, the attribute still switches between the two.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

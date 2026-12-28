@@ -51,3 +51,21 @@ test('the documented script remembers the theme', async ({ page }) => {
   await expect(themeSwitch).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark');
 });
+
+test('the documented script also remembers the way back to the device setting', async ({ page }) => {
+  const [snippet] = examples('docs/theming.md', 'html').filter(code => code.includes('localStorage'));
+  const [rocker] = examples('docs/components.md', 'html').filter(code => code.includes('class="rl-theme-rocker"'));
+  await page.route('**/remember.html', route => route.fulfill({
+    contentType: 'text/html',
+    body: `<!doctype html><html lang="en"><head><title>Theme</title><link rel="stylesheet" href="/dist/rimlit.css">
+      <script src="/dist/rimlit.global.js" defer></script></head>${snippet!.replace('</body>', `${rocker}</body>`)}</html>`,
+  }));
+  await page.goto('/remember.html');
+  const dark = page.getByRole('button', { name: 'Dark', exact: true });
+  for (const [pressed, theme] of [['true', 'dark'], ['false', 'system']] as const) {
+    await dark.click();
+    await page.reload();
+    await expect(page.locator('body')).toHaveAttribute('data-theme', theme);
+    await expect(dark).toHaveAttribute('aria-pressed', pressed);
+  }
+});

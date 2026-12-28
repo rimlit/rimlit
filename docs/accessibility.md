@@ -9,7 +9,7 @@
 - **More contrast:** when the device asks for it, every control and surface gets a clear edge, and marks that show a state reach at least 3:1. For this, Rimlit makes your accent darker in the light theme and lighter in the dark one, if necessary. This holds for any accent on the default surface colours.
 - **Forced colours** (contrast themes in Windows): every control stays visible in the colours the person has chosen.
 - **Sizes:** buttons are 46 px high, fields 50 px. In the [compact size](components.md#compact-size), both have 36 px, but only with a mouse or trackpad. On touch screens, controls keep their normal size. Apart from links in a text, nothing that can be clicked takes less than 24 px, counting the free space around it.
-- **Right-to-left text:** layouts and moving parts follow the text direction.
+- **Right-to-left text:** layouts and moving parts follow the text direction. Only the theme rocker keeps its order, with light on the left.
 - **Short messages** are announced to screen readers, also while a dialog is open.
 
 ## Known limits
@@ -44,6 +44,7 @@ If your project has to meet 1.4.11 for everyone, without relying on the device s
 - Give each `nav`, `role="tablist"` and `dialog` a name with `aria-label` or `aria-labelledby`.
 - Connect error messages with `aria-describedby`, and do not rely on colour alone.
 - After changing colours, check the contrast again.
+- Say near a theme rocker how to go back to the device setting, if many people use your page on a touch screen. Its tooltip does not show there.
 - Do not use a short message for anything important. It disappears after three seconds.
 
 ## How it is tested
