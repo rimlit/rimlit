@@ -7,7 +7,7 @@ IDs have to be unique on the page, so change them when you use an example twice.
 Every component can be hidden with `hidden` and, if it is a control, switched off with `disabled`. For links, which have no `disabled`, use `aria-disabled="true"` and leave out the `href`.
 
 - Layout and surfaces: [layout](#layout), [card and well](#card-and-well), [text](#text), [link](#link), [badge and avatar](#badge-and-avatar), [icon](#icon)
-- Actions: [button](#button), [toggle button](#toggle-button), [theme switch](#theme-switch)
+- Actions: [button](#button), [toggle button](#toggle-button), [theme switch](#theme-switch), [theme rocker](#theme-rocker)
 - Navigation: [navbar](#navbar), [tabs](#tabs), [accordion](#accordion)
 - Forms: [fields](#fields), [choices](#choices), [range](#range)
 - Feedback: [progress](#progress), [status ring](#status-ring), [alert](#alert), [dialog](#dialog), [short message](#short-message)
@@ -145,6 +145,25 @@ Rimlit has no icon set. `rl-icon` draws any line icon on a 24 × 24 grid in the 
   <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
 </button>
+```
+
+The switch changes to the opposite of what is visible, so there is no way back to the device setting. If people should have one, use the theme rocker.
+
+## Theme rocker
+
+**Script.** A light switch with three positions. Pressing the sun or the moon chooses that theme for the region. Pressing the same half again lets go: the rocker is level, and the region follows the device. Then the icon of the theme that the device picked is the stronger one.
+
+`data-rl-theme="light"` and `data-rl-theme="dark"` say what a half stands for. The first half is always on the left, also in right-to-left text, because the light does not move either. The `title` explains the second press, in the language of your page. Touch screens do not show it.
+
+```html
+<div class="rl-theme-rocker" role="group" aria-label="Theme">
+  <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
+    <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
+  <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
+    <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+  </button>
+</div>
 ```
 
 ## Navbar

@@ -1,4 +1,4 @@
-.rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-field > *, .rl-tabs > *, .rl-nav > *) { box-sizing: border-box; }
+.rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-field > *, .rl-tabs > *, .rl-nav > *, .rl-theme-rocker > *) { box-sizing: border-box; }
 .rimlit :where(.rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-card, .rl-well, .rl-nav, .rl-tabs, .rl-dialog, .rl-disc, .rl-badge) {
   transition: box-shadow .28s var(--rl-ease), background-color .38s, color .3s, transform .18s var(--rl-ease);
 }
@@ -45,7 +45,7 @@
   --rl-on-state: var(--rl-on-mark, var(--rl-on-accent, color(from var(--rl-state) xyz-d65 clamp(.013 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, .9505)
     clamp(.0111 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1) clamp(.0076 * min(1, (y - .1775) * 19.5), (.2 - y) * 1e9, 1.0891))));
 }
-.rimlit :where(.rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-nav a, .rl-choice, .rl-details summary, .rl-check, .rl-radio, .rl-switch, .rl-range, button.rl-disc) {
+.rimlit :where(.rl-button, .rl-theme, .rl-theme-rocker > *, .rl-tabs > *, .rl-burger, .rl-nav a, .rl-choice, .rl-details summary, .rl-check, .rl-radio, .rl-switch, .rl-range, button.rl-disc) {
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -55,11 +55,11 @@
   outline: 2px solid var(--rl-text);
   outline-offset: .25rem;
 }
-.rimlit :where(.rl-button, .rl-burger, .rl-tabs > *, .rl-theme, .rl-check, .rl-radio, .rl-switch, .rl-range, .rl-disc, .rl-link):is(:disabled, [aria-disabled="true"]) {
+.rimlit :where(.rl-button, .rl-burger, .rl-tabs > *, .rl-theme, .rl-theme-rocker > *, .rl-check, .rl-radio, .rl-switch, .rl-range, .rl-disc, .rl-link):is(:disabled, [aria-disabled="true"]) {
   opacity: .48;
   cursor: not-allowed;
 }
-.rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *)[hidden]:not([hidden="until-found"]) { display: none !important; }
+.rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *, .rl-theme-rocker > *)[hidden]:not([hidden="until-found"]) { display: none !important; }
 /*
  * Moving parts travel the other way in right-to-left text. Shadows do not: the light stays put.
  * This reads the attribute, because Vite and Next.js turn :dir() into a list of languages.

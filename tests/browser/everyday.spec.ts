@@ -6,7 +6,7 @@ import { boxOf } from '../fixtures/pixels.js';
 test.use({ contextOptions: { reducedMotion: 'reduce' }, colorScheme: 'light' });
 
 test('hidden hides every component', async ({ page }) => {
-  const classes = ['stack', 'row', 'grid', 'card', 'well', 'title', 'badge', 'avatar', 'button', 'theme', 'nav', 'brand', 'links', 'tabs', 'panel',
+  const classes = ['stack', 'row', 'grid', 'card', 'well', 'title', 'badge', 'avatar', 'button', 'theme', 'theme-rocker', 'nav', 'brand', 'links', 'tabs', 'panel',
     'details', 'field', 'choice', 'check', 'radio', 'switch', 'range', 'progress', 'disc', 'alert', 'entry', 'control'];
   await mount(page, `${classes.map(name => `<div class="rl-${name}" hidden>${name}</div>`).join('')}
     <div class="rl-tabs" role="tablist" aria-label="Tabs"><button role="tab">One</button><button role="tab" id="tab" hidden>Two</button></div>`);

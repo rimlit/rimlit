@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { ICON, mount } from '../fixtures/mount.js';
-import { STATES } from '../fixtures/states.js';
+import { rocker, STATES } from '../fixtures/states.js';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' }, launchOptions: { args: ['--disable-gpu', '--force-color-profile=srgb'] } });
 
@@ -28,6 +28,14 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page).toHaveScreenshot(`dropdown-${name}${theme}.png`);
     });
   }
+
+  test(`the theme rocker with little and much depth, in both sizes (${theme})`, async ({ page }) => {
+    await page.setViewportSize({ width: 660, height: 260 });
+    const row = (depth: number) => ['', 'rl-compact'].map(size => `<div class="rimlit ${size}" style="--rl-depth: ${depth}; display: flex; gap: 20px; align-items: center">
+      ${rocker('light')}${rocker(null)}${rocker('dark')}</div>`).join('');
+    await mount(page, `<div style="display: grid; grid-template-columns: 330px auto; gap: 40px 20px">${[.35, 1, 1.45].map(row).join('')}</div>`, { body: `data-theme="${theme}"` });
+    await expect(page).toHaveScreenshot(`theme-rocker-${theme}.png`);
+  });
 
   for (const name of ['Primary', 'Neutral']) {
     test(`${name} button while pressed (${theme})`, async ({ page }) => {

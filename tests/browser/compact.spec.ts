@@ -29,6 +29,7 @@ const TOOLBAR = `<div class="rl-row toolbar">
 const OTHERS = `<div class="others">
   <button class="rl-button rl-small">Small</button>
   <button class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode">${ICON}${ICON}</button>
+  <div class="rl-theme-rocker" role="group" aria-label="Theme"><button aria-label="Light">${ICON}</button><button aria-label="Dark">${ICON}</button></div>
   <input type="checkbox" class="rl-check" aria-label="Check">
   <input type="radio" class="rl-radio" aria-label="Radio">
   <input type="checkbox" class="rl-switch" role="switch" aria-label="Switch">

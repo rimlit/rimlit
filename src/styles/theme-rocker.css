@@ -1,0 +1,98 @@
+/*
+ * A light switch for the theme: pressed on the left for light, on the right for dark, and level while the
+ * device decides.
+ *
+ * One number moves everything. --rl-tip is -1 with the left half pressed, 0 when level, and 1 with the right
+ * half pressed. It is registered, so that it can move from one to the other. Each half works out the rest:
+ *
+ * down    1 when it is pressed, 0 when level, -1 when it stands up
+ * low     only the pressed part of that, from 0 to 1
+ * up      how far it stands out of the frame, from 0 to 1
+ * lit     how much light it catches
+ */
+@property --rl-tip { syntax: "<number>"; inherits: true; initial-value: 0; }
+.rimlit .rl-theme-rocker {
+  --rl-tip: 0;
+  display: inline-flex;
+  direction: ltr; /* The light does not move when the text direction changes, and the fold is shaded for it. */
+  flex: none;
+  vertical-align: middle;
+  width: calc(5.5rem * var(--rl-scale, 1));
+  height: calc(2.5rem * var(--rl-scale, 1));
+  padding: calc(.2rem * var(--rl-scale, 1));
+  border-radius: calc(.84rem * var(--rl-scale, 1)); /* In proportion, the corners of a checkbox. */
+  background-color: var(--rl-surface);
+  box-shadow: var(--rl-hollow);
+  transition: --rl-tip .26s var(--rl-ease);
+}
+.rimlit .rl-theme-rocker:has(> :first-child[aria-pressed="true"]) { --rl-tip: -1; }
+.rimlit .rl-theme-rocker:has(> :last-child[aria-pressed="true"]) { --rl-tip: 1; }
+.rimlit .rl-theme-rocker:has(> :first-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: -1; }
+.rimlit .rl-theme-rocker:has(> :last-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: 1; }
+
+.rimlit .rl-theme-rocker > * {
+  --rl-low: max(0, var(--rl-down));
+  --rl-up: calc((1 - var(--rl-down)) / 2);
+  --rl-rim: light-dark(rgb(255 255 255 / calc(90% * (1 - var(--rl-low)))), rgb(226 231 250 / calc(19% * (1 - var(--rl-low)))));
+  --rl-foot: light-dark(rgb(110 96 89 / calc(20% * (1 - var(--rl-low)))), rgb(0 0 0 / calc(45% * (1 - var(--rl-low)))));
+  --rl-lip: light-dark(rgb(255 255 255 / calc(55% * var(--rl-low))), rgb(226 231 250 / calc(10% * var(--rl-low))));
+  --rl-cast: calc(.26rem * var(--rl-up) * var(--rl-strength)) calc(.26rem * var(--rl-up) * var(--rl-strength)) calc(.32rem * var(--rl-up) * var(--rl-strength)) var(--rl-dim);
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--rl-high);
+  background-image:
+    linear-gradient(var(--rl-tone), var(--rl-tone)),
+    linear-gradient(var(--rl-glow), var(--rl-glow));
+  --rl-tone: light-dark(rgb(45 33 27 / calc(9.5% * var(--rl-low))), rgb(0 0 0 / calc(36% * var(--rl-low))));
+  --rl-glow: light-dark(rgb(255 255 255 / calc(30% * var(--rl-lit))), rgb(255 255 255 / calc(3.4% * var(--rl-lit))));
+  transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(var(--rl-slope) + 12deg * var(--rl-tip)));
+  transition: color .3s;
+}
+/* Level, the icon of the theme that the device picked is the stronger one. This works without the script. */
+.rimlit .rl-theme-rocker > :first-child {
+  --rl-down: calc(-1 * var(--rl-tip));
+  --rl-lit: calc(1.5 * max(0, var(--rl-tip)));
+  --rl-slope: 8deg;
+  color: light-dark(var(--rl-text), color-mix(in srgb, var(--rl-muted) 80%, transparent));
+  border-radius: calc(.64rem * var(--rl-scale, 1)) 0 0 calc(.64rem * var(--rl-scale, 1));
+  box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
+  transform-origin: 100% 50%;
+}
+/* The slope on the right faces the light, so it is a little brighter, and its edge at the crease shows. */
+.rimlit .rl-theme-rocker > :last-child {
+  --rl-down: var(--rl-tip);
+  --rl-lit: calc(min(1, 1 - var(--rl-tip)) + .5 * max(0, -1 * var(--rl-tip)));
+  --rl-slope: -8deg;
+  --rl-crease: light-dark(rgb(255 255 255 / calc(55% * var(--rl-lit))), rgb(226 231 250 / calc(11% * var(--rl-lit))));
+  color: light-dark(color-mix(in srgb, var(--rl-muted) 80%, transparent), var(--rl-text));
+  border-radius: 0 calc(.64rem * var(--rl-scale, 1)) calc(.64rem * var(--rl-scale, 1)) 0;
+  box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
+  transform-origin: 0 50%;
+}
+.rimlit .rl-theme-rocker:has(> [aria-pressed="true"]) > * { color: var(--rl-muted); }
+.rimlit .rl-theme-rocker > [aria-pressed="true"] { color: var(--rl-line); }
+.rimlit .rl-theme-rocker > :focus-visible { outline-offset: -2px; }
+
+/* The shadow that the frame throws on the pressed half. It gets wider towards the deep end. */
+.rimlit .rl-theme-rocker > *::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: light-dark(rgb(96 82 75 / calc(15% * var(--rl-low))), rgb(0 0 0 / calc(34% * var(--rl-low))));
+  clip-path: polygon(0 0, 100% 0, 100% calc(.05rem * var(--rl-scale, 1)), 0 calc(.3rem * var(--rl-scale, 1)));
+  pointer-events: none;
+}
+.rimlit .rl-theme-rocker > :last-child::before { clip-path: polygon(0 0, 100% 0, 100% calc(.3rem * var(--rl-scale, 1)), 0 calc(.05rem * var(--rl-scale, 1))); }
+.rimlit .rl-theme-rocker .rl-icon {
+  position: relative;
+  width: calc(1.15rem * var(--rl-scale, 1));
+  height: calc(1.15rem * var(--rl-scale, 1));
+}

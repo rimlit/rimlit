@@ -1,5 +1,9 @@
 import { ICON } from './mount.js';
 
+/** A theme rocker that the script leaves alone, so that all of its positions can be shown in one region. */
+export const rocker = (pressed: 'light' | 'dark' | null, attributes = '') => `<div class="rl-theme-rocker" role="group" aria-label="Theme" ${attributes}>
+  <button aria-pressed="${pressed === 'light'}" aria-label="Light">${ICON}</button><button aria-pressed="${pressed === 'dark'}" aria-label="Dark">${ICON}</button></div>`;
+
 /** Every component in the states that matter for its appearance. Must fit into SHEET in tests/visual. */
 export const STATES = `
 <div class="rl-stack">
@@ -18,6 +22,7 @@ export const STATES = `
     <button class="rl-button rl-quiet" disabled>Quiet</button>
     <a class="rl-button" role="link" aria-disabled="true">Link</a>
     <button class="rl-theme" data-rl-theme aria-label="Dark mode">${ICON}${ICON}</button>
+    ${rocker('light')}${rocker(null)}${rocker('dark')}
   </div>
   <div class="rl-row">
     <label class="rl-choice"><input type="checkbox" class="rl-check"> Off</label>

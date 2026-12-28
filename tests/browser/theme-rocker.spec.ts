@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ICON, mount } from '../fixtures/mount.js';
+import { boxOf, contrast, pixels } from '../fixtures/pixels.js';
 
 const ROCKER = `<div class="rl-theme-rocker" role="group" aria-label="Theme">
   <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light">${ICON}</button>
@@ -106,4 +107,164 @@ test('a theme switch with another value still changes between light and dark', a
     await page.getByRole('switch').click();
     expect(await themeOf(page)).toBe(theme);
   }
+});
+
+/** A rocker that the script leaves alone, in a position of our choice. The icons are squares, so that their colour can be measured. */
+const SQUARE = '<svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4Z" style="fill: currentColor"/></svg>';
+const fixed = (pressed: 'sun' | 'moon' | 'level', attributes = '') => `<div class="rl-theme-rocker" role="group" aria-label="Theme" ${attributes}>
+  <button type="button" aria-pressed="${pressed === 'sun'}" aria-label="Light">${SQUARE}</button>
+  <button type="button" aria-pressed="${pressed === 'moon'}" aria-label="Dark">${SQUARE}</button></div>`;
+const rocker = (page: Page) => page.locator('.rl-theme-rocker').first();
+/** Where the rocker is on its way: -1 with the sun pressed, 0 level, 1 with the moon pressed. */
+const tip = (page: Page) => rocker(page).evaluate(element => Number(getComputedStyle(element).getPropertyValue('--rl-tip')));
+
+/** The colours of both halves, below the icon and in its middle. */
+async function halves(page: Page) {
+  const box = await boxOf(rocker(page));
+  const picture = await pixels(page, box);
+  const at = (x: number, y: number) => picture[Math.round(box.height * y) * box.width + Math.round(box.width * x)]!;
+  return { left: { plate: at(.26, .84), icon: at(.26, .5) }, right: { plate: at(.74, .84), icon: at(.74, .5) } };
+}
+
+test.describe('the look of the theme rocker', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' }, colorScheme: 'light' });
+
+  test('has its size, also in a narrow toolbar and right to left, where the sun stays on the left', async ({ page }) => {
+    for (const direction of ['ltr', 'rtl']) {
+      await mount(page, `<div style="display: flex; width: 60px"><button class="rl-button">Save</button>${ROCKER}</div>`, { body: `dir="${direction}"` });
+      const { width, height } = (await rocker(page).boundingBox())!;
+      expect([width, height], direction).toEqual([88, 40]);
+      expect((await sun(page).boundingBox())!.x, direction).toBeLessThan((await moon(page).boundingBox())!.x);
+    }
+  });
+
+  test('is smaller in the compact size', async ({ page }) => {
+    await mount(page, ROCKER, { compact: true });
+    const { width, height } = (await rocker(page).boundingBox())!;
+    expect(width).toBeCloseTo(70.4, 1);
+    expect(height).toBeCloseTo(32, 1);
+  });
+
+  test('looks the same after a common CSS reset', async ({ page }) => {
+    const picture = async (head: string) => {
+      await mount(page, ROCKER, { head });
+      return pixels(page, await boxOf(rocker(page)));
+    };
+    const plain = await picture('');
+    expect(await picture('<style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } button { font: inherit; background: none; border: 0; }</style>')).toEqual(plain);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`the pressed half is the darker one (${theme})`, async ({ page }) => {
+      const difference = async (pressed: 'sun' | 'moon' | 'level') => {
+        await mount(page, fixed(pressed), { body: `data-theme="${theme}"` });
+        const { left, right } = await halves(page);
+        return right.plate.g - left.plate.g;
+      };
+      const [withSun, level, withMoon] = [await difference('sun'), await difference('level'), await difference('moon')];
+      expect(withSun, 'sun').toBeGreaterThan(12);
+      expect(withMoon, 'moon').toBeLessThan(-12);
+      expect(Math.abs(level), 'level').toBeLessThan(9);
+    });
+
+    test(`the icon of the theme that the device picked is stronger, with styles alone (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await mount(page, fixed('level'), { load: 'none' });
+      const { left, right } = await halves(page);
+      const [sunIcon, moonIcon] = [contrast(left.icon, left.plate), contrast(right.icon, right.plate)];
+      const [picked, other] = theme === 'light' ? [sunIcon, moonIcon] : [moonIcon, sunIcon];
+      expect(other).toBeGreaterThanOrEqual(3);
+      expect(picked).toBeGreaterThan(other * 2);
+    });
+
+    test(`the icon of the pressed half has the accent (${theme})`, async ({ page }) => {
+      await mount(page, fixed('sun'), { body: `data-theme="${theme}" style="--rl-accent: rgb(0, 90, 200)"` });
+      const { left, right } = await halves(page);
+      expect(left.icon).toMatchObject({ r: 0, g: 90, b: 200 });
+      expect(Math.abs(right.icon.r - right.icon.b)).toBeLessThan(20);
+    });
+  }
+
+  test('--rl-depth changes the shadows and not the tilt', async ({ page }) => {
+    const look = async (depth: number) => {
+      await mount(page, fixed('sun'), { body: `style="--rl-depth: ${depth}"` });
+      return moon(page).evaluate(element => { const { boxShadow, transform } = getComputedStyle(element); return { boxShadow, transform }; });
+    };
+    const [low, high] = [await look(.35), await look(1.45)];
+    expect(low.transform).toBe(high.transform);
+    expect(low.transform).toContain('matrix3d');
+    expect(low.boxShadow).not.toBe(high.boxShadow);
+  });
+
+  test('reacts while a half is held down, and tips over when the other one was pressed', async ({ page }) => {
+    await mount(page, ROCKER, { body: 'data-theme="dark"' });
+    expect(await tip(page)).toBe(1);
+    await sun(page).hover();
+    await page.mouse.down();
+    await expect.poll(() => tip(page)).toBe(-1);
+    expect(await themeOf(page), 'not chosen yet').toBe('dark');
+    await page.mouse.up();
+    expect(await themeOf(page)).toBe('light');
+  });
+
+  test('a half that is disabled does not react to being held down', async ({ page }) => {
+    await mount(page, ROCKER.replace('data-rl-theme="light"', '$& disabled').replace('data-rl-theme="dark"', '$& aria-disabled="true"'));
+    for (const half of [sun, moon]) {
+      await half(page).hover({ force: true });
+      await page.mouse.down();
+      expect(await tip(page)).toBe(0);
+      await page.mouse.up();
+      await expect(half(page)).toHaveCSS('cursor', 'not-allowed');
+      expect(Number(await half(page).evaluate(element => getComputedStyle(element).opacity))).toBeLessThan(.7);
+    }
+  });
+
+  test('focus is visible on each half', async ({ page }) => {
+    await mount(page, ROCKER);
+    const box = await boxOf(rocker(page));
+    const area = { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: box.height + 16 };
+    const plain = await pixels(page, area);
+    for (const half of [sun, moon]) {
+      await half(page).focus();
+      await page.keyboard.press('Shift'); // Tells the browser that the keyboard is in use.
+      const focused = await pixels(page, area);
+      const changed = focused.filter((pixel, index) => contrast(pixel, plain[index]!) >= 3);
+      expect(changed.length, half.name).toBeGreaterThan(100);
+    }
+  });
+
+  test('changes its position at once with reduced motion', async ({ page }) => {
+    await mount(page, ROCKER);
+    await moon(page).click();
+    expect(await tip(page)).toBe(1);
+  });
+});
+
+test('the rocker is in its place at once when a page loads, and only moves when it is used', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await mount(page, ROCKER, { load: 'none', body: 'data-theme="dark"' });
+  expect(await tip(page), 'the page is already visible, but the script has not started').toBe(0);
+  await page.evaluate(() => new Promise<void>(resolve => {
+    const script = document.createElement('script');
+    script.src = '/dist/rimlit.global.js';
+    script.onload = () => {
+      document.body.dataset.start = getComputedStyle(document.querySelector('.rl-theme-rocker')!).getPropertyValue('--rl-tip');
+      resolve();
+    };
+    document.body.append(script);
+  }));
+  await expect(page.locator('body')).toHaveAttribute('data-start', '1');
+
+  const seen = await page.evaluate(() => new Promise<number[]>(resolve => {
+    const places: number[] = [];
+    const element = document.querySelector('.rl-theme-rocker')!;
+    const watch = () => {
+      places.push(Number(getComputedStyle(element).getPropertyValue('--rl-tip')));
+      if (places.at(-1) === 0) resolve(places);
+      else requestAnimationFrame(watch);
+    };
+    element.querySelector<HTMLElement>('[data-rl-theme="dark"]')!.click();
+    requestAnimationFrame(watch);
+  }));
+  expect(seen.some(place => place > 0 && place < 1), 'on its way').toBe(true);
 });
