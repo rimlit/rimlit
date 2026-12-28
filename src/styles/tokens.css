@@ -1,11 +1,16 @@
 /*
  * Theme. `color-scheme` decides which half of every light-dark() value applies.
  * Only the outermost region follows the device by itself. A nested region inherits.
+ * light-dark() only accepts colours. --rl-night says the same as a number, for lengths.
  */
 .rimlit:where(:not(.rimlit *)),
-.rimlit[data-theme="system"] { color-scheme: light dark; }
-.rimlit[data-theme="light"] { color-scheme: light; }
-.rimlit[data-theme="dark"] { color-scheme: dark; }
+.rimlit[data-theme="system"] { color-scheme: light dark; --rl-night: 0; }
+.rimlit[data-theme="light"] { color-scheme: light; --rl-night: 0; }
+.rimlit[data-theme="dark"] { color-scheme: dark; --rl-night: 1; }
+@media (prefers-color-scheme: dark) {
+  .rimlit:where(:not(.rimlit *)),
+  .rimlit[data-theme="system"] { --rl-night: 1; }
+}
 
 .rimlit {
   --rl-surface: light-dark(#e7e5e1, #1b1c21);
@@ -26,7 +31,7 @@
   font: 400 var(--rl-body, 1rem)/1.5 var(--rl-font);
   letter-spacing: var(--rl-track, -.022em);
   color: var(--rl-text);
-  background-color: var(--rl-surface);
+  background-color: color-mix(in srgb, currentcolor 0%, var(--rl-surface)); /* See --rl-face in base.css. */
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   transition: color .38s, background-color .38s;
@@ -40,9 +45,18 @@
   --rl-lift: calc(.35rem * var(--rl-strength));
   --rl-dip: calc(.23rem * var(--rl-strength));
 
+  /*
+   * While the theme changes, the surface is grey for a moment. A translucent white line that hardly shows on the
+   * light or the dark surface would light up on that grey. So light edges are listed once for each theme, and the
+   * one that leaves also moves outwards, behind the edge. By the time the surface is grey, little of it is left.
+   */
+  --rl-by-day: calc(-5px * var(--rl-night));
+  --rl-by-night: calc(-5px * (1 - var(--rl-night)));
+
   --rl-inset:
     inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) var(--rl-dim),
-    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) var(--rl-light);
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-8 * var(--rl-dip) * var(--rl-night)) light-dark(var(--rl-light), transparent),
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-8 * var(--rl-dip) * (1 - var(--rl-night))) light-dark(transparent, var(--rl-light));
   /* For small controls. In the dark theme their shadows alone are hard to see, so the lower edge catches light. */
   --rl-hollow:
     var(--rl-inset),
@@ -50,21 +64,23 @@
 
   /*
    * Raised surfaces: a dark shadow below, a light one above, and a fine bevel inside the edge.
-   * The dark shadow has a different shape in each theme. light-dark() only accepts colours, so
-   * both shapes are listed and one of them is transparent. The bevel stays 1px at any depth.
+   * The dark shadow has a different shape in each theme, so both shapes are listed and one of them is
+   * transparent. The bevel stays 1px at any depth.
    */
   --rl-shadow:
     calc(.5rem * var(--rl-strength)) calc(.5625rem * var(--rl-strength)) calc(1.5rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 39%), transparent),
     var(--rl-rise) var(--rl-rise) calc(3.1 * var(--rl-rise)) light-dark(transparent, var(--rl-dim)),
     calc(-.25rem * var(--rl-strength)) calc(-.3125rem * var(--rl-strength)) calc(.9375rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 33%)),
-    inset 1px 1px 1.1px light-dark(rgb(255 255 255 / 85%), rgb(226 231 250 / 17%));
+    inset 1px 1px 1.1px var(--rl-by-day) light-dark(rgb(255 255 255 / 85%), transparent),
+    inset 1px 1px 1.1px var(--rl-by-night) light-dark(transparent, rgb(226 231 250 / 17%));
   --rl-raised-outer:
     calc(.25rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(.6875rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 41%), transparent),
     var(--rl-lift) var(--rl-lift) calc(2.4 * var(--rl-lift)) light-dark(transparent, var(--rl-dim)),
     calc(-.125rem * var(--rl-strength)) calc(-.1875rem * var(--rl-strength)) calc(.5rem * var(--rl-strength)) calc(-.09375rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%));
   --rl-raised:
     var(--rl-raised-outer),
-    inset 1px 1px 1px light-dark(rgb(255 255 255 / 78%), rgb(226 231 250 / 16%));
+    inset 1px 1px 1px var(--rl-by-day) light-dark(rgb(255 255 255 / 78%), transparent),
+    inset 1px 1px 1px var(--rl-by-night) light-dark(transparent, rgb(226 231 250 / 16%));
   /* A weaker bevel, because the primary button adds a warm one of its own. */
   --rl-primary-raised:
     var(--rl-raised-outer),
@@ -73,5 +89,6 @@
     calc(.175rem * var(--rl-strength)) calc(.1875rem * var(--rl-strength)) calc(.375rem * var(--rl-strength)) calc(-.03125rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 43%), transparent),
     var(--rl-dip) var(--rl-dip) calc(2 * var(--rl-dip)) light-dark(transparent, var(--rl-dim)),
     calc(-.09375rem * var(--rl-strength)) calc(-.125rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%)),
-    inset 1px 1px 1px light-dark(rgb(255 255 255 / 72%), rgb(226 231 250 / 16%));
+    inset 1px 1px 1px var(--rl-by-day) light-dark(rgb(255 255 255 / 72%), transparent),
+    inset 1px 1px 1px var(--rl-by-night) light-dark(transparent, rgb(226 231 250 / 16%));
 }

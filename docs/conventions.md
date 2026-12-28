@@ -18,6 +18,7 @@ State uses standard attributes: `aria-pressed`, `aria-selected`, `aria-invalid`,
 - One file per component, imported in `core.css`.
 - Every selector starts with `.rimlit`. Keep specificity at two classes where possible, and use `:where()` for general defaults.
 - Colours come from tokens. A colour that depends on the theme is a `light-dark()` value in `tokens.css`.
+- A surface that changes with the theme has the background `var(--rl-face)`, or `var(--rl-face-high)` for the lighter one, and fades in `.38s` together with its shadows. [Architecture](architecture.md#while-the-theme-changes) says why.
 - Marks that show a state use `var(--rl-state)`, and what is drawn on them `var(--rl-on-state)`. For depth in the dark theme they add `var(--rl-dome)`, see `base.css`.
 - Thin lines in the accent use `var(--rl-line)`, the line around the active field `var(--rl-focus)`, and text on the accent `var(--rl-label)`. All of these follow from the accent, see `base.css`.
 - Sizes in `rem`, so that they follow the font size of the browser. Fine lines are `1px`.
@@ -50,9 +51,10 @@ Comments give reasons that the code cannot show. Documentation, comments and com
 4. Give it both sizes. Take heights, spacing and text from the size properties instead of fixed values, and look at it inside `rl-compact`, also on a touch screen.
 5. If it needs a script, create `src/scripts/<name>.ts` and connect it in `instance.ts`.
 6. Add it to `contrast.css` and `forced-colors.css`: a border, and visible marks. If it shows a state with a background, add it to `print.css`.
-7. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
-8. Go through [Checking a design](design-principles.md#checking-a-design).
-9. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
+7. If it has a surface or a shadow, add it to `tests/browser/theme-change.spec.ts`.
+8. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
+9. Go through [Checking a design](design-principles.md#checking-a-design).
+10. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
 
 ## Tests
 

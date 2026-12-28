@@ -1,5 +1,5 @@
 .rimlit .rl-card, .rimlit .rl-dialog {
-  background-color: var(--rl-surface);
+  background-color: var(--rl-face);
   color: var(--rl-text);
   padding: var(--rl-padding, var(--rl-inner, clamp(1.35rem, 3vw, 2rem)));
   border-radius: var(--rl-radius);
@@ -10,7 +10,7 @@
 .rimlit .rl-well {
   padding: calc(1.15rem * var(--rl-tight, 1));
   border-radius: calc(var(--rl-radius) * .68 * var(--rl-corner, 1));
-  background-color: var(--rl-surface);
+  background-color: var(--rl-face);
   box-shadow: var(--rl-inset);
 }
 .rimlit .rl-title, .rimlit .rl-heading {
@@ -31,7 +31,7 @@
   align-items: center;
   flex: none;
   color: var(--rl-text);
-  background-color: var(--rl-high);
+  background-color: var(--rl-face-high);
   border-radius: 99rem;
   font-weight: 600;
   font-size: .825rem;

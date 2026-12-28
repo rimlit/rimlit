@@ -10,6 +10,14 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 - **A theme rocker for system, light and dark.** It works like a light switch with a third position: press the sun or the moon, and press the same side again to follow the device. Use the class `rl-theme-rocker`. The theme switch stays as it is.
 - **`data-rl-theme="light"` and `data-rl-theme="dark"`** on a button choose that theme. Without a value, the attribute still switches between the two.
 
+### Changed
+
+- **Browsers report the colour of a surface as `color(srgb …)`,** no longer as `rgb(…)`. The colour is the same. You only notice it if your own script or test reads `getComputedStyle(…).backgroundColor`.
+
+### Fixed
+
+- **Edges no longer light up while the theme changes,** for example on cards, buttons, tabs, fields and switches. In Chrome on phones, surfaces also no longer change before their edges do. At rest, everything looks as before.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

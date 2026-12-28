@@ -16,9 +16,9 @@
   width: calc(2rem * var(--rl-scale, 1));
   height: calc(2rem * var(--rl-scale, 1));
   border-radius: 50%;
-  background: var(--rl-surface);
+  background: var(--rl-face);
   box-shadow: var(--rl-thumb);
-  transition: transform .4s var(--rl-ease), box-shadow .35s, background .35s;
+  transition: transform .4s var(--rl-ease), box-shadow .38s, background .38s;
 }
 .rimlit .rl-theme .rl-icon {
   position: absolute;

@@ -5,7 +5,7 @@
   max-width: 100%;
   border-radius: calc(1.55rem * var(--rl-scale, 1)); /* Half the height of one line, and still right for two. */
   padding: calc(.28rem * var(--rl-scale, 1));
-  background: var(--rl-surface);
+  background: var(--rl-face);
   box-shadow: var(--rl-inset);
 }
 .rimlit .rl-tabs > * {
@@ -17,6 +17,6 @@
   background: transparent;
   box-shadow: none;
 }
-.rimlit .rl-tabs > [aria-selected="true"] { background: var(--rl-high); box-shadow: var(--rl-thumb); color: var(--rl-text); }
+.rimlit .rl-tabs > [aria-selected="true"] { background: var(--rl-face-high); box-shadow: var(--rl-thumb); color: var(--rl-text); }
 .rimlit .rl-tabs > :focus-visible { outline-offset: -2px; }
 .rimlit .rl-panel { min-width: 0; }

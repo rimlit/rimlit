@@ -1,6 +1,7 @@
 .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-field > *, .rl-tabs > *, .rl-nav > *, .rl-theme-rocker > *) { box-sizing: border-box; }
 .rimlit :where(.rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-card, .rl-well, .rl-nav, .rl-tabs, .rl-dialog, .rl-disc, .rl-badge) {
-  transition: box-shadow .28s var(--rl-ease), background-color .38s, color .3s, transform .18s var(--rl-ease);
+  /* Shadows fade as fast as the surface under them when the theme changes. */
+  transition: box-shadow .38s, background-color .38s, color .3s, transform .18s var(--rl-ease);
 }
 /*
  * The colours that others are derived from. Registered, so that the browser has already chosen between
@@ -25,10 +26,18 @@
  * dome    the face, lighter towards the light and darker away from it. It has no colour of its own, so that
  *         the colour below can fade when a switch is used. For use with `background-blend-mode: overlay, normal`,
  *         which keeps the lighter side as colourful as the rest. A part can set its --rl-curve and --rl-tilt
+ *
+ * Backgrounds that fade:
+ *
+ * face    the surface, and --rl-face-high the lighter one. Chrome fades backgrounds on a thread of their own, so on
+ *         a busy phone a card would be dark while its edges are still light. It does not do that for a colour that
+ *         depends on the text colour. Here it does so in name only, with a share of 0%
  */
 .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-links a) {
   --rl-state: var(--rl-mark, var(--rl-accent));
   --rl-tint: var(--rl-accent);
+  --rl-face: color-mix(in srgb, currentcolor 0%, var(--rl-surface));
+  --rl-face-high: color-mix(in srgb, currentcolor 0%, var(--rl-high));
   --rl-line: light-dark(oklab(from var(--rl-state) min(l, .715) a b), var(--rl-state));
   --rl-focus: light-dark(oklab(from var(--rl-state) min(l, .54) a b), oklab(from var(--rl-state) max(l, .65) a b));
   --rl-shade: light-dark(oklab(from var(--rl-state) min(l, .58) a b / clamp(0, (l - .65) * 6, .75)), oklab(from var(--rl-state) calc(l * .42) calc(a * .42) calc(b * .42) / 25%));

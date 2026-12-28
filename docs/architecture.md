@@ -38,7 +38,19 @@ The class has its own name, without `rl-`, because it marks an area and is not a
 - both values of a colour stand next to each other,
 - regions can be nested with different themes.
 
-`light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent.
+`light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent. For lengths there is `--rl-night`, which is 0 in the light theme and 1 in the dark one.
+
+### While the theme changes
+
+For about a third of a second, every surface is grey. Three rules keep that moment quiet:
+
+- **Shadows fade as fast as the surface under them,** in .38 seconds.
+- **Light edges leave early.** A translucent white line hardly shows on the light or the dark surface, but it lights up on the grey between them. So `tokens.css` lists light edges once for each theme, and the one that leaves also moves outwards, behind the edge. Its colour stays translucent, so it also suits a card that a project has coloured itself.
+- **Backgrounds use `--rl-face`,** not `--rl-surface`. Chrome fades background colours on a thread of their own. On a busy phone, a card would be dark while its edges and the page are still light. Chrome does not do this for a colour that depends on the text colour, and `--rl-face` does so in name only, with a share of 0 %. If a browser stops making this difference, only this protection is lost.
+
+The [theme rocker](adr/0007-theme-rocker.md) mixes its lines from its own plate, because nobody else colours it. Gradients cannot fade at all.
+
+`tests/browser/theme-change.spec.ts` measures both, on the way and in a browser that is busy. A fast computer hides the second fault, and so does everything that reads styles in each frame.
 
 ### Sizes
 

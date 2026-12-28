@@ -11,7 +11,7 @@
   padding: var(--rl-slim, .7rem) calc(1.35rem * var(--rl-scale, 1));
   gap: calc(.55rem * var(--rl-scale, 1));
   color: var(--rl-text);
-  background-color: var(--rl-surface);
+  background-color: var(--rl-face);
   border-radius: 99rem;
   box-shadow: var(--rl-raised);
   font: 600 var(--rl-control-text, .94rem)/1.3 var(--rl-font);
