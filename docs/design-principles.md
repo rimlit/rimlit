@@ -24,7 +24,7 @@ Pressing a button makes it sink. Do not use a shadow only as decoration.
 
 A fine highlight on the edge separates a surface from its background and keeps soft shadows from looking blurry. It stays one pixel wide at every depth.
 
-Small sunk controls (checkbox, radio button, switch, theme switch) have it too in the dark theme, on the lower edge where the light would fall. It never runs all around: that would be an outline, not light.
+Small sunk controls (checkbox, radio button, switch, theme switch, theme rocker) have it too in the dark theme, on the lower edge where the light would fall. It never runs all around: that would be an outline, not light.
 
 ## 4. One surface, one accent
 
@@ -33,6 +33,8 @@ Page, cards and controls share the same surface colour. Light separates them, no
 ## 5. Motion follows the finger
 
 Movements are short, 0.05 to 0.4 seconds, and answer an action. Pressing reacts at once. Only the status ring and a progress bar without a value keep moving, because they show ongoing activity. All movement stops when the device asks for reduced motion.
+
+When the theme changes, everything fades together, and nothing lights up or changes ahead of the rest. A single wrong frame is enough to disturb the calm.
 
 ## 6. Native first
 
@@ -53,4 +55,5 @@ Accent, radius and depth change the whole library consistently. A new setting ha
 - With depth `.35` and `1.45`, and with all six gallery accents?
 - With more contrast, and in forced colours?
 - At 340 pixels width, with 200 % zoom, and right to left?
+- While the theme changes, also on a phone?
 - Can you tell what is raised, what is sunk, and what is on?

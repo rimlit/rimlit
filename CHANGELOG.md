@@ -13,6 +13,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 ### Changed
 
 - **Browsers report the colour of a surface as `color(srgb …)`,** no longer as `rgb(…)`. The colour is the same. You only notice it if your own script or test reads `getComputedStyle(…).backgroundColor`.
+- **A few fades take up to a tenth of a second longer:** unticking a checkbox, turning off a switch, and the shadow of the selected tab. Links in the navigation now fade back when the pointer leaves them.
 
 ### Fixed
 

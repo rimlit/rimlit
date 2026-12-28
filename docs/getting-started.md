@@ -3,7 +3,7 @@
 Rimlit has two parts:
 
 - **The stylesheet** gives every component its look. It is all you need for cards, buttons, form fields and other native controls.
-- **The script** adds behaviour to menus, tabs, toggle buttons, theme switches, dialogs and short messages. It starts by itself.
+- **The script** adds behaviour to menus, tabs, toggle buttons, theme switches and rockers, dialogs and short messages. It starts by itself.
 
 ## With a bundler
 

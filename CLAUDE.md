@@ -9,7 +9,7 @@
 | `npm ci` then `npx playwright install` | First setup |
 | `npm run build` | Create `dist/`. The gallery and examples need it |
 | `npm run dev` | Gallery on http://127.0.0.1:4173/gallery/, rebuilds on save |
-| `npm test` | Everything: build, types, package, browsers, screenshots (about a minute) |
+| `npm test` | Everything: build, types, package, browsers, screenshots (two to three minutes) |
 | `npm run test:browser -- tabs` | One test file in all three engines |
 | `npm run test:visual:update` | Accept changed screenshots. Look at every changed image first |
 

@@ -25,7 +25,9 @@
   text-decoration-thickness: .16rem;
   text-underline-offset: .48rem;
 }
-.rimlit .rl-links a:not(.rl-button):hover { transition: none; }
+@media (hover: hover) {
+  .rimlit .rl-links a:not(.rl-button):hover { transition: none; } /* Pointing at a link answers at once. */
+}
 .rimlit .rl-nav .rl-burger { display: none; }
 @container rl-nav (max-width: 40rem) {
   .rimlit .rl-nav .rl-burger { display: inline-flex; margin-inline-start: auto; }
