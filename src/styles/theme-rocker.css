@@ -2,17 +2,22 @@
  * A light switch for the theme: pressed on the left for light, on the right for dark, and level while the
  * device decides.
  *
- * One number moves everything. --rl-tip is -1 with the left half pressed, 0 when level, and 1 with the right
- * half pressed. It is registered, so that it can move from one to the other. Each half works out the rest:
+ * --rl-tip says where it is: -1 with the left half pressed, 0 when level, and 1 with the right half pressed.
+ * Each half works out the rest:
  *
  * down    1 when it is pressed, 0 when level, -1 when it stands up
- * low     only the pressed part of that, from 0 to 1
- * up      how far it stands out of the frame, from 0 to 1
- * lit     how much light it catches
+ * low     only the pressed part of that, 0 or 1
+ * up      how far it stands out of the frame: 0, .5 or 1
+ *
+ * What is seen moves by itself: transform, shadows and colours. A movement of --rl-tip alone would be shorter to
+ * write, but the version of WebKit in the tests does not draw it.
  */
-@property --rl-tip { syntax: "<number>"; inherits: true; initial-value: 0; }
 .rimlit .rl-theme-rocker {
   --rl-tip: 0;
+  --rl-plate-low: light-dark(color-mix(in srgb, #2d211b 9.5%, var(--rl-high)), color-mix(in srgb, black 35%, var(--rl-high)));
+  --rl-plate-up: light-dark(color-mix(in srgb, white 45%, var(--rl-high)), color-mix(in srgb, white 5%, var(--rl-high)));
+  --rl-left: var(--rl-high);
+  --rl-right: light-dark(color-mix(in srgb, white 30%, var(--rl-high)), color-mix(in srgb, white 3%, var(--rl-high))); /* Its slope faces the light. */
   display: inline-flex;
   direction: ltr; /* The light does not move when the text direction changes, and the fold is shaded for it. */
   flex: none;
@@ -23,12 +28,13 @@
   border-radius: calc(.84rem * var(--rl-scale, 1)); /* In proportion, the corners of a checkbox. */
   background-color: var(--rl-surface);
   box-shadow: var(--rl-hollow);
-  transition: --rl-tip .26s var(--rl-ease);
+  transition: background-color .38s, box-shadow .28s var(--rl-ease);
 }
-.rimlit .rl-theme-rocker:has(> :first-child[aria-pressed="true"]) { --rl-tip: -1; }
-.rimlit .rl-theme-rocker:has(> :last-child[aria-pressed="true"]) { --rl-tip: 1; }
-.rimlit .rl-theme-rocker:has(> :first-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: -1; }
-.rimlit .rl-theme-rocker:has(> :last-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: 1; }
+.rimlit .rl-theme-rocker:has(> :first-child[aria-pressed="true"]) { --rl-tip: -1; --rl-left: var(--rl-plate-low); --rl-right: var(--rl-plate-up); }
+.rimlit .rl-theme-rocker:has(> :last-child[aria-pressed="true"]) { --rl-tip: 1; --rl-left: var(--rl-plate-up); --rl-right: var(--rl-plate-low); }
+/* A half that is held down reacts at once. */
+.rimlit .rl-theme-rocker:has(> :first-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: -1; --rl-left: var(--rl-plate-low); --rl-right: var(--rl-plate-up); }
+.rimlit .rl-theme-rocker:has(> :last-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: 1; --rl-left: var(--rl-plate-up); --rl-right: var(--rl-plate-low); }
 
 .rimlit .rl-theme-rocker > * {
   --rl-low: max(0, var(--rl-down));
@@ -46,32 +52,25 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background-color: var(--rl-high);
-  background-image:
-    linear-gradient(var(--rl-tone), var(--rl-tone)),
-    linear-gradient(var(--rl-glow), var(--rl-glow));
-  --rl-tone: light-dark(rgb(45 33 27 / calc(9.5% * var(--rl-low))), rgb(0 0 0 / calc(36% * var(--rl-low))));
-  --rl-glow: light-dark(rgb(255 255 255 / calc(30% * var(--rl-lit))), rgb(255 255 255 / calc(3.4% * var(--rl-lit))));
   transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(var(--rl-slope) + 12deg * var(--rl-tip)));
-  transition: color .3s;
+  transition: transform .26s var(--rl-ease), box-shadow .26s var(--rl-ease), background-color .38s, color .3s;
 }
 /* Level, the icon of the theme that the device picked is the stronger one. This works without the script. */
 .rimlit .rl-theme-rocker > :first-child {
   --rl-down: calc(-1 * var(--rl-tip));
-  --rl-lit: calc(1.5 * max(0, var(--rl-tip)));
   --rl-slope: 8deg;
   color: light-dark(var(--rl-text), color-mix(in srgb, var(--rl-muted) 80%, transparent));
+  background: var(--rl-left);
   border-radius: calc(.64rem * var(--rl-scale, 1)) 0 0 calc(.64rem * var(--rl-scale, 1));
   box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
   transform-origin: 100% 50%;
 }
-/* The slope on the right faces the light, so it is a little brighter, and its edge at the crease shows. */
 .rimlit .rl-theme-rocker > :last-child {
   --rl-down: var(--rl-tip);
-  --rl-lit: calc(min(1, 1 - var(--rl-tip)) + .5 * max(0, -1 * var(--rl-tip)));
   --rl-slope: -8deg;
-  --rl-crease: light-dark(rgb(255 255 255 / calc(55% * var(--rl-lit))), rgb(226 231 250 / calc(11% * var(--rl-lit))));
+  --rl-crease: light-dark(rgb(255 255 255 / min(90%, 110% * var(--rl-up))), rgb(226 231 250 / min(19%, 22% * var(--rl-up))));
   color: light-dark(color-mix(in srgb, var(--rl-muted) 80%, transparent), var(--rl-text));
+  background: var(--rl-right);
   border-radius: 0 calc(.64rem * var(--rl-scale, 1)) calc(.64rem * var(--rl-scale, 1)) 0;
   box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
   transform-origin: 0 50%;
@@ -86,9 +85,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-color: light-dark(rgb(96 82 75 / calc(15% * var(--rl-low))), rgb(0 0 0 / calc(34% * var(--rl-low))));
+  background-color: light-dark(rgb(96 82 75 / 15%), rgb(0 0 0 / 34%));
   clip-path: polygon(0 0, 100% 0, 100% calc(.05rem * var(--rl-scale, 1)), 0 calc(.3rem * var(--rl-scale, 1)));
+  opacity: var(--rl-low);
   pointer-events: none;
+  transition: opacity .26s var(--rl-ease), background-color .38s;
 }
 .rimlit .rl-theme-rocker > :last-child::before { clip-path: polygon(0 0, 100% 0, 100% calc(.3rem * var(--rl-scale, 1)), 0 calc(.05rem * var(--rl-scale, 1))); }
 .rimlit .rl-theme-rocker .rl-icon {

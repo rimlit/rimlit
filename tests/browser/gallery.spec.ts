@@ -60,6 +60,18 @@ test('the example of the theme rocker changes its own part of the page', async (
   await expect(page.locator('#sample-code')).toContainText('class="rl-theme-rocker"');
 });
 
+test('the example of the theme rocker follows the Theme tab, although it is a region of its own', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByRole('tab', { name: 'Theme' }).click();
+  await page.getByLabel('Lake').check();
+  await page.locator('#depth').fill('145');
+  await page.locator('#round').fill('10');
+  const values = (selector: string) => page.locator(selector).evaluate(element =>
+    ['--rl-accent', '--rl-depth', '--rl-radius'].map(name => getComputedStyle(element).getPropertyValue(name)));
+  expect(await values('#rocker [data-example]')).toEqual(await values('body'));
+  expect((await values('body'))[1]).toBe('1.45');
+});
+
 test('the navbar example keeps its controls on one line on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 800 });
   await page.goto('/gallery/index.html');

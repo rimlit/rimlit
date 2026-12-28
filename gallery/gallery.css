@@ -104,9 +104,12 @@ body { margin: 0; }
 .gallery #buttons [data-example] .rl-row:first-child .rl-button { flex: 1; padding-inline: .9rem; }
 .gallery .wide { grid-column: span 2; }
 .gallery .wide .rl-nav { padding-block: .8rem; }
-/* A region of its own, so that trying it does not change the rest of the page. It reaches almost to the edge of the card, and its content is in line with the heading. */
+/* A region of its own, so that trying it does not change the rest of the page. It reaches almost to the edge of the card, and its content is in line with the heading. The Theme tab sets its values on the page, so they are taken from there. */
 .gallery #rocker [data-example] {
   --edge: .6rem;
+  --rl-accent: inherit;
+  --rl-radius: inherit;
+  --rl-depth: inherit;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 1.75rem;

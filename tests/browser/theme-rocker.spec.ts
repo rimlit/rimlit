@@ -115,8 +115,12 @@ const fixed = (pressed: 'sun' | 'moon' | 'level', attributes = '') => `<div clas
   <button type="button" aria-pressed="${pressed === 'sun'}" aria-label="Light">${SQUARE}</button>
   <button type="button" aria-pressed="${pressed === 'moon'}" aria-label="Dark">${SQUARE}</button></div>`;
 const rocker = (page: Page) => page.locator('.rl-theme-rocker').first();
-/** Where the rocker is on its way: -1 with the sun pressed, 0 level, 1 with the moon pressed. */
-const tip = (page: Page) => rocker(page).evaluate(element => Number(getComputedStyle(element).getPropertyValue('--rl-tip')));
+/** Where a rocker is on its way, from the angle of its left half: -1 with the sun pressed, 0 level, 1 with the moon pressed. */
+const tipOf = (rocker: Element) => {
+  const { m11, m13 } = new DOMMatrix(getComputedStyle(rocker.firstElementChild!).transform);
+  return Math.round(((Math.atan2(-m13, m11) * 180 / Math.PI - 8) / 12) * 100) / 100 + 0;
+};
+const tip = (page: Page) => rocker(page).evaluate(tipOf);
 
 /** The colours of both halves, below the icon and in its middle. */
 async function halves(page: Page) {
@@ -233,10 +237,18 @@ test.describe('the look of the theme rocker', () => {
     }
   });
 
-  test('changes its position at once with reduced motion', async ({ page }) => {
+  test('changes its position and its colours at once with reduced motion', async ({ page }) => {
     await mount(page, ROCKER);
     await moon(page).click();
     expect(await tip(page)).toBe(1);
+    const moving = await page.locator('.rl-theme-rocker, .rl-theme-rocker *').evaluateAll(elements =>
+      elements.flatMap(element => [null, '::before'].map(part => getComputedStyle(element, part).transitionDuration)).filter(duration => /[1-9]/.test(duration)));
+    expect(moving).toEqual([]);
+  });
+
+  test('a half can be hidden', async ({ page }) => {
+    await mount(page, ROCKER.replace('data-rl-theme="dark"', '$& hidden'));
+    await expect(moon(page)).toHaveCount(0);
   });
 });
 
@@ -244,27 +256,59 @@ test('the rocker is in its place at once when a page loads, and only moves when 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await mount(page, ROCKER, { load: 'none', body: 'data-theme="dark"' });
   expect(await tip(page), 'the page is already visible, but the script has not started').toBe(0);
-  await page.evaluate(() => new Promise<void>(resolve => {
+  await page.evaluate(measure => {
     const script = document.createElement('script');
     script.src = '/dist/rimlit.global.js';
     script.onload = () => {
-      document.body.dataset.start = getComputedStyle(document.querySelector('.rl-theme-rocker')!).getPropertyValue('--rl-tip');
-      resolve();
+      const place = (0, eval)(`(${measure})`)(document.querySelector('.rl-theme-rocker')!);
+      const running = document.getAnimations().filter(animation => animation.playState === 'running').length;
+      document.body.dataset.start = `${place}, ${running} movements`;
     };
     document.body.append(script);
-  }));
-  await expect(page.locator('body')).toHaveAttribute('data-start', '1');
+  }, String(tipOf));
+  await expect(page.locator('body')).toHaveAttribute('data-start', '1, 0 movements');
 
-  const seen = await page.evaluate(() => new Promise<number[]>(resolve => {
-    const places: number[] = [];
-    const element = document.querySelector('.rl-theme-rocker')!;
-    const watch = () => {
-      places.push(Number(getComputedStyle(element).getPropertyValue('--rl-tip')));
-      if (places.at(-1) === 0) resolve(places);
-      else requestAnimationFrame(watch);
+  await moon(page).evaluate((button: HTMLElement) => {
+    button.click();
+    document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = 100; });
+  });
+  expect(await tip(page), 'on its way').toBeGreaterThan(0);
+  expect(await tip(page), 'on its way').toBeLessThan(1);
+});
+
+for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
+  test(`the halves tip and fade as fast as the page fades (${before} to ${after})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await mount(page, ROCKER, { body: `data-theme="${before}"`, head: '<style>.rl-icon { visibility: hidden; }</style>' });
+    const box = await boxOf(rocker(page));
+    // What is drawn, not what the browser reports. In WebKit, the two can differ during a movement.
+    const drawn = async () => {
+      const picture = await pixels(page, { x: box.x - 20, y: box.y, width: box.width + 20, height: box.height });
+      return [1, 43, 85].map(x => picture[33 * (box.width + 20) + x]!.g) as [number, number, number];
     };
-    element.querySelector<HTMLElement>('[data-rl-theme="dark"]')!.click();
-    requestAnimationFrame(watch);
-  }));
-  expect(seen.some(place => place > 0 && place < 1), 'on its way').toBe(true);
+    const start = await drawn();
+    await (after === 'dark' ? moon : sun)(page).evaluate((button: HTMLElement) => button.click());
+    const moments: [number, Awaited<ReturnType<typeof drawn>>][] = [];
+    for (const time of [20, 60, 120, 200, 300]) {
+      // Every movement stands still at the same moment, so that it can be measured.
+      await page.evaluate(moment => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = moment; }), time);
+      moments.push([time, await drawn()]);
+    }
+    await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+    const end = await drawn();
+    for (const [time, values] of moments) {
+      const [surface, left, right] = values.map((value, index) => (value - start[index]!) / (end[index]! - start[index]!)) as [number, number, number];
+      expect(Math.abs(left - surface), `left half after ${time} ms: ${left} of its way, page ${surface}`).toBeLessThan(.2);
+      expect(Math.abs(right - surface), `right half after ${time} ms: ${right} of its way, page ${surface}`).toBeLessThan(.2);
+    }
+  });
+}
+
+test('the frame fades with the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await mount(page, ROCKER, { body: 'data-theme="light"' });
+  await moon(page).evaluate((button: HTMLElement) => button.click());
+  await page.evaluate(() => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = 100; }));
+  const colour = (selector: string) => page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
+  expect(await colour('.rl-theme-rocker')).toBe(await colour('body'));
 });
