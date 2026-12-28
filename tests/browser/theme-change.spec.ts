@@ -104,32 +104,31 @@ for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
 /* Safari starts again in every frame if a part fades a colour that it inherits, and so it comes too late. */
 test('every part starts to fade only once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  // The fault only shows if several frames are drawn during a fade. On a busy computer without a graphics card, WebKit
-  // manages four in a second. So the page is small, and every fade takes six times as long.
-  await page.setViewportSize({ width: 360, height: 300 });
-  await page.route('**/dist/rimlit.css', async route => {
-    const response = await route.fetch();
-    const slower = (await response.text()).replace(/(\d*\.\d+)s\b/g, (_, seconds: string) => `${Number(seconds) * 6}s`);
-    await route.fulfill({ response, body: slower });
-  });
+  // The fault only shows if several frames follow each other during a fade. Without a graphics card, WebKit can need a
+  // second to draw one. This test only counts events, so the page stays invisible and nothing has to be drawn.
   await mount(page, `<div class="rl-card" style="padding: 8px"><h2 class="rl-heading">Heading</h2><p class="rl-muted">Text with a <a class="rl-link" href="#a">link</a></p>
     <div class="rl-well">Well</div><nav class="rl-nav"><span class="rl-brand">Brand</span></nav><div class="rl-alert">Alert</div><span class="rl-badge">Badge</span>
     <div class="rl-tabs"><button aria-selected="true">Tab</button></div><label class="rl-entry"><span>Label</span><input value="Value"></label>
-    <details class="rl-details"><summary>Summary</summary></details></div>`, { body: 'data-theme="light"' });
-  const again = await page.evaluate(async () => {
+    <details class="rl-details"><summary>Summary</summary></details></div>`, { body: 'data-theme="light"', head: '<style>body { visibility: hidden; }</style>' });
+  const change = (theme: string) => page.evaluate(async theme => {
     const count = new Map<string, number>();
     const ids = new Map<EventTarget, number>();
-    document.addEventListener('transitionrun', event => {
+    const note = (event: TransitionEvent) => {
       const element = event.target as Element;
       if (!ids.has(element)) ids.set(element, ids.size);
       const part = `${element.localName}.${element.getAttribute('class')}${event.pseudoElement} (${ids.get(element)}): ${event.propertyName}`;
       count.set(part, (count.get(part) ?? 0) + 1);
-    });
-    document.body.dataset.theme = 'dark';
+    };
+    document.addEventListener('transitionrun', note);
+    document.body.dataset.theme = theme;
     let frames = 0;
-    for (const start = performance.now(); performance.now() - start < 3000; frames++) await new Promise(requestAnimationFrame);
+    for (const start = performance.now(); performance.now() - start < 900; frames++) await new Promise(requestAnimationFrame);
+    document.removeEventListener('transitionrun', note);
     return { frames, all: count.size, again: [...count].filter(([, times]) => times > 1).map(([part]) => part.replace(/ \(\d+\)/, '')) };
-  });
+  }, theme);
+  // A busy computer can stall for a moment. Then the change is repeated.
+  let again = await change('dark');
+  for (let attempt = 1; again.frames <= 8 && attempt < 15; attempt++) again = await change(attempt % 2 ? 'light' : 'dark');
   expect(again.frames, 'enough frames to show the fault').toBeGreaterThan(8);
   expect(again.all, 'something fades').toBeGreaterThan(12);
   expect([...new Set(again.again)]).toEqual([]);
