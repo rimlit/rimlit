@@ -63,8 +63,8 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 ### Where it shows
 
 - **The header of the gallery** gets the rocker instead of the switch, so visitors can go back to the device setting.
-- **The gallery** also gets an example of it, like every component.
-- **Today's switch stays** in the navbar example, the Theme tab and Fieldbook.
+- **One card of the gallery compares the two controls.** Each half is a region of its own, so trying one changes neither the other nor the page.
+- **Today's switch stays** in the Theme tab and in Fieldbook. The navbar example has no control for the theme: it changed the whole gallery, and the header already has the rocker.
 
 ## Not included
 

@@ -1,6 +1,6 @@
 # Components
 
-All examples go inside an element with the class `rimlit`. Components marked **script** need the Rimlit script. The gallery shows almost all of them live, with a button that copies the markup.
+All examples go inside an element with the class `rimlit`. Components marked **script** need the Rimlit script. The gallery shows all of them live, with a button that copies the markup.
 
 IDs have to be unique on the page, so change them when you use an example twice.
 

@@ -8,8 +8,10 @@
 
   for (const card of samples) {
     // Capture original markup before anyone edits the live controls.
-    const html = card.querySelector('[data-example]').innerHTML
-      .replace(/^ {12}/gm, '').trim();
+    const html = [...card.querySelectorAll('[data-example]')].map(({ innerHTML }) => {
+      const indent = Math.min(...innerHTML.match(/^ +(?=\S)/gm).map(spaces => spaces.length));
+      return innerHTML.replace(new RegExp(`^ {${indent}}`, 'gm'), '').trim();
+    }).join('\n\n');
     const js = document.getElementById('demo-' + card.id)?.textContent.trim();
     const source = js ? html + '\n\n<script>\n' + js + '\n</' + 'script>' : html;
     const title = card.querySelector('h2').textContent;
@@ -53,12 +55,14 @@
     filter();
     window.scrollTo(0, 0);
   });
-  $('#navbar').addEventListener('click', event => {
-    if (event.target.closest('a')) {
-      search.value = '';
-      filter();
-    }
+  // In a project, the page itself says which link is the current one.
+  $('#nav-links').addEventListener('click', event => {
+    const link = event.target.closest('a:not(.rl-button)');
+    if (!link) return;
+    for (const other of $('#nav-links').querySelectorAll('a')) other.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'page');
   });
+  $('#navbar').addEventListener('click', event => { if (event.target.closest('a')) event.preventDefault(); });
 
   async function copy(button) {
     const target = document.getElementById(button.dataset.copy);

@@ -16,7 +16,7 @@ test('every card has its code button at the same place and size', async ({ page 
     const [outer, icon] = [card, card.querySelector('.inspect .rl-icon')!].map(element => element.getBoundingClientRect());
     return `${Math.round(outer!.right - icon!.right)} from the edge, ${Math.round(icon!.width)} wide`;
   }));
-  expect(icons).toHaveLength(12);
+  expect(icons).toHaveLength(13);
   expect(new Set(icons).size).toBe(1);
 });
 
@@ -37,6 +37,38 @@ for (const [width, columns] of [[1300, 3], [900, 2]] as const) {
   });
 }
 
+for (const width of [1300, 900, 390]) {
+  test(`a card that is alone in its row is only as tall as its content (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/gallery/index.html');
+    const spare = await page.locator('.example').evaluateAll(cards => {
+      const tops = cards.map(card => Math.round(card.getBoundingClientRect().top));
+      return cards.filter((card, index) => card.matches('.wide, .full') && tops.filter(top => top === tops[index]).length === 1).map(card => {
+        const height = card.getBoundingClientRect().height;
+        (card as HTMLElement).style.minHeight = '0';
+        const natural = card.getBoundingClientRect().height;
+        (card as HTMLElement).style.minHeight = '';
+        return [card.id, Math.round(height - natural)];
+      });
+    });
+    expect(spare.map(([id]) => id)).toContain('navbar');
+    expect(spare.filter(([, height]) => height !== 0)).toEqual([]);
+  });
+}
+
+// Narrow phones, and the narrowest cards with two and with three columns.
+for (const width of [340, 680, 1080]) {
+  test(`the small buttons and the tiles stay on one line each (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/gallery/index.html');
+    for (const row of ['#buttons .rl-row:has(> :disabled)', '#dense .rl-grid']) {
+      const tops = await page.locator(`${row} > *`).evaluateAll(all => all.map(part => Math.round(part.getBoundingClientRect().top)));
+      expect(tops, row).toHaveLength(3);
+      expect(new Set(tops).size, row).toBe(1);
+    }
+  });
+}
+
 test('the theme rocker in the header leads back to the device setting', async ({ page }) => {
   await page.goto('/gallery/index.html');
   const rocker = page.locator('.mast').getByRole('group', { name: 'Theme' });
@@ -50,18 +82,31 @@ test('the theme rocker in the header leads back to the device setting', async ({
   for (const button of await rocker.getByRole('button').all()) await expect(button).toHaveAttribute('title', /Press again to follow the device$/);
 });
 
-test('the example of the theme rocker changes its own part of the page', async ({ page }) => {
+test('the two theme switches stand side by side, and each changes only its own part of the page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/gallery/index.html');
-  const example = page.locator('#rocker [data-example]');
-  await example.getByRole('button', { name: 'Dark' }).click();
-  await expect(example).toHaveCSS('color-scheme', 'dark');
+  const halves = page.locator('#themes [data-example]');
+  await expect(halves).toHaveCount(2);
+  const [left, right] = [halves.first(), halves.last()];
+  const middle = async (part: Locator) => { const box = (await part.boundingBox())!; return box.y + box.height / 2; };
+  expect(await middle(left.locator('.rl-theme'))).toBeCloseTo(await middle(right.locator('.rl-theme-rocker')), 0);
+
+  await left.getByRole('switch', { name: 'Dark mode' }).click();
+  await expect(left).toHaveCSS('color-scheme', 'dark');
+  await expect(right).toHaveCSS('color-scheme', 'light dark');
+  await right.getByRole('button', { name: 'Dark' }).click();
+  await expect(right).toHaveCSS('color-scheme', 'dark');
+  await right.getByRole('button', { name: 'Dark' }).click();
+  await expect(right).toHaveCSS('color-scheme', 'light dark');
+  await expect(left).toHaveCSS('color-scheme', 'dark');
   await expect(page.locator('body')).toHaveCSS('color-scheme', 'light dark');
-  await page.getByRole('button', { name: 'View code for Theme rocker' }).click();
+
+  await page.getByRole('button', { name: 'View code for Theme switches' }).click();
+  await expect(page.locator('#sample-code')).toContainText('class="rl-theme"');
   await expect(page.locator('#sample-code')).toContainText('class="rl-theme-rocker"');
 });
 
-test('the example of the theme rocker follows the Theme tab, although it is a region of its own', async ({ page }) => {
+test('the theme switches follow the Theme tab, although they are regions of their own', async ({ page }) => {
   await page.goto('/gallery/index.html');
   await page.getByRole('tab', { name: 'Theme' }).click();
   await page.getByLabel('Lake').check();
@@ -69,20 +114,41 @@ test('the example of the theme rocker follows the Theme tab, although it is a re
   await page.locator('#round').fill('10');
   const values = (selector: string) => page.locator(selector).evaluate(element =>
     ['--rl-accent', '--rl-depth', '--rl-radius'].map(name => getComputedStyle(element).getPropertyValue(name)));
-  expect(await values('#rocker [data-example]')).toEqual(await values('body'));
+  expect(await values('#themes [data-example]:first-child')).toEqual(await values('body'));
+  expect(await values('#themes [data-example]:last-child')).toEqual(await values('body'));
   expect((await values('body'))[1]).toBe('1.45');
 });
 
 test('the navbar example keeps its controls on one line on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 340, height: 800 });
   await page.goto('/gallery/index.html');
-  const [brand, menu, theme] = await Promise.all(['.rl-brand', '.rl-burger', '.rl-theme'].map(async part => {
+  const [brand, menu] = await Promise.all(['.rl-brand', '.rl-burger'].map(async part => {
     const box = (await page.locator(`#navbar ${part}`).boundingBox())!;
     return box.y + box.height / 2;
   }));
   expect(Math.abs(brand! - menu!)).toBeLessThan(6);
-  expect(Math.abs(theme! - menu!)).toBeLessThan(6);
 });
+
+for (const width of [1300, 390]) {
+  test(`the navbar example marks the link that was chosen, and stays where it is (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/gallery/index.html');
+    const nav = page.getByRole('navigation', { name: 'Example navigation' });
+    const menu = nav.getByRole('button', { name: 'Navigation menu' });
+    const current = nav.locator('[aria-current]');
+    await expect(current).toHaveText(['Observations']);
+    if (width === 390) await menu.click();
+    await nav.getByRole('link', { name: 'Species' }).click();
+    await expect(current).toHaveText(['Species']);
+    if (width === 390) await expect(menu).toHaveAttribute('aria-expanded', 'false');
+
+    // The button is an action, not a page.
+    if (width === 390) await menu.click();
+    await nav.getByRole('link', { name: 'New entry' }).click();
+    await expect(current).toHaveText(['Species']);
+    expect(new URL(page.url()).hash).toBe('');
+  });
+}
 
 test('the code dialog shows the markup and script of an example', async ({ page }) => {
   await page.goto('/gallery/index.html');
@@ -226,7 +292,7 @@ test('the brand leads back to the start', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'Components' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#library')).toBeVisible();
   await expect(page.getByLabel('Search components')).toHaveValue('');
-  await expect(page.locator('.example:visible')).toHaveCount(12);
+  await expect(page.locator('.example:visible')).toHaveCount(13);
 
   // A click by Playwright scrolls to the link first. This one arrives while the page is scrolled down.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

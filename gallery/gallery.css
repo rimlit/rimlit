@@ -102,21 +102,35 @@ body { margin: 0; }
 .gallery [data-example] > * { min-width: 0; }
 .gallery #buttons [data-example] .rl-row { justify-content: space-between; }
 .gallery #buttons [data-example] .rl-row:first-child .rl-button { flex: 1; padding-inline: .9rem; }
+.gallery #buttons [data-example] .rl-row:last-child { column-gap: .6rem; }
 .gallery .wide { grid-column: span 2; }
-.gallery .wide .rl-nav { padding-block: .8rem; }
-/* A region of its own, so that trying it does not change the rest of the page. It reaches almost to the edge of the card, and its content is in line with the heading. The Theme tab sets its values on the page, so they are taken from there. */
-.gallery #rocker [data-example] {
+.gallery .full { grid-column: 1 / -1; min-height: auto; } /* As wide as the page, like a real navbar. */
+.gallery .full .rl-nav { padding-block: .4rem .8rem; }
+/*
+ * Two controls for the theme side by side. Each half is a region of its own, so that trying one changes neither the
+ * other nor the page. They reach almost to the edge of the card. The Theme tab sets its values on the page, so they
+ * are taken from there.
+ */
+.gallery .pair {
   --edge: .6rem;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--edge);
+  margin: 0 calc(var(--edge) - var(--rl-padding)) calc(var(--edge) - var(--rl-padding));
+}
+.gallery .pair [data-example] {
   --rl-accent: inherit;
   --rl-radius: inherit;
   --rl-depth: inherit;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1.75rem;
-  margin: 0 calc(var(--edge) - var(--rl-padding)) calc(var(--edge) - var(--rl-padding));
-  padding: calc(var(--rl-padding) - var(--edge));
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem calc(var(--rl-padding) - var(--edge));
   border-radius: max(0rem, var(--rl-radius) - var(--edge));
+  text-align: center;
+  text-wrap: balance;
 }
+.gallery .pair b { display: block; font-weight: 600; color: var(--rl-text); }
 .gallery #empty { padding-block: 2rem; text-align: center; }
 .gallery .example:target { outline: 2px solid var(--rl-accent); outline-offset: .35rem; }
 .gallery .example { scroll-margin-top: 2rem; }
@@ -201,6 +215,7 @@ body { margin: 0; }
 @media (max-width: 67rem) {
   .gallery .examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .gallery #details { grid-column: span 1; }
+  .gallery .wide { min-height: auto; } /* Alone in its row, so there is no neighbour to be as tall as. */
   .gallery .editor, .gallery .guide { gap: 2.4rem; }
   .gallery .mast .rl-tabs > button { padding-inline: 1rem; min-width: 0; }
 }
@@ -217,11 +232,10 @@ body { margin: 0; }
   .gallery .mast { gap: 1.85rem; }
   .gallery .mast .rl-tabs > button { padding-inline: .6rem; font-size: .9rem; }
   .gallery .examples { grid-template-columns: 1fr; }
-  .gallery .wide { grid-column: span 1; min-height: auto; }
+  .gallery .wide { grid-column: span 1; }
   .gallery #library .page-title { align-items: flex-start; flex-direction: column; margin-top: 2rem; }
   .gallery .filter { width: 100%; }
-  .gallery #navbar .rl-nav { gap: .5rem; }
-  .gallery #rocker [data-example] { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; padding-block: 1.5rem; text-align: center; text-wrap: balance; }
+  .gallery .pair { grid-template-columns: 1fr; }
   .gallery .filter .rl-control { font-size: 1rem; }
   .gallery .example { --rl-padding: clamp(1.35rem,6.5vw,2rem); }
   .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }

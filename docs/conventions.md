@@ -52,7 +52,7 @@ Comments give reasons that the code cannot show. Documentation, comments and com
 5. If it needs a script, create `src/scripts/<name>.ts` and connect it in `instance.ts`.
 6. Add it to `contrast.css` and `forced-colors.css`: a border, and visible marks. If it shows a state with a background, add it to `print.css`.
 7. If it has a surface or a shadow, add it to `tests/browser/theme-change.spec.ts`.
-8. Add an example to the gallery and to [components.md](components.md). A test fails while a class is missing there.
+8. Add it to [components.md](components.md), and show every part and variant from there in the gallery too. Tests fail while a class is missing in the guide, or a part of its examples in the gallery.
 9. Go through [Checking a design](design-principles.md#checking-a-design).
 10. Run `npm run test:visual:update`, look at every changed image, then run `npm test`.
 

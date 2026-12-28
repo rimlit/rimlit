@@ -42,6 +42,22 @@ test('every class is documented', () => {
   assert.deepEqual([...classes].filter(name => !new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(documented)), []);
 });
 
+/** The parts in a piece of HTML: every class, with the type of a field, and whether a progress bar has a value. */
+function parts(html) {
+  return new Set([...html.matchAll(/<([a-z][a-z0-9]*)((?:\s+[\w-]+(?:="[^"]*")?)*)\s*\/?>/g)].flatMap(([, tag, rest]) => {
+    const attribute = Object.fromEntries([...rest.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map(([, name, value]) => [name, value ?? '']));
+    const kind = { input: `input ${attribute.type ?? 'text'} `, select: 'select ', textarea: 'textarea ', progress: 'value' in attribute ? 'progress ' : 'progress without a value ' }[tag] ?? '';
+    return (attribute.class ?? '').split(/\s+/).filter(name => name.startsWith('rl-')).map(name => kind + name);
+  }));
+}
+
+test('the gallery shows every part that the guide has an example of', async () => {
+  const examples = [...texts['docs/components.md'].matchAll(/^```html\n(.*?)^```/gms)].map(([, html]) => html).join('');
+  const [components] = (await read('gallery/index.html')).split('id="library"')[1].split('id="theme"');
+  const shown = parts(components);
+  assert.deepEqual([...parts(examples)].filter(part => !shown.has(part)), []);
+});
+
 test('every behaviour attribute is documented', () => {
   assert.deepEqual([...attributes].filter(name => !texts['docs/components.md'].includes(name)), []);
 });

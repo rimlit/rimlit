@@ -61,6 +61,11 @@
                 <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Favourite" aria-pressed="false"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 3 6 6.6 1-4.8 4.6 1.2 6.6-6-3.1L6 21l1.2-6.6-4.8-4.6 6.6-1Z"/></svg></button>
                 <button type="button" class="rl-button rl-square" data-rl-toggle aria-label="Notifications" aria-pressed="false"><svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 4.4 2 4.5 2 6s-3 1.8-9 1.8S3 17.5 3 16s2-1.6 2-6ZM10 21q2 1.6 4 0"/></svg></button>
               </div>
+              <div class="rl-row">
+                <button type="button" class="rl-button rl-small">Small</button>
+                <button type="button" class="rl-button rl-small rl-quiet">Quiet</button>
+                <button type="button" class="rl-button rl-small" disabled>Disabled</button>
+              </div>
             </div>
           </div>
         </article>
@@ -183,26 +188,23 @@
             </article>
           </div>
         </article>
-        <article class="rl-card example wide" id="navbar" data-keywords="navigation responsive menu mobile hamburger links header switch dark light theme">
+        <article class="rl-card example full" id="navbar" data-keywords="navigation responsive menu mobile hamburger links header brand button">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Navbar</h2>
             <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Navbar" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
           </div>
           <div data-example>
             <nav class="rl-nav" aria-label="Example navigation">
-              <a class="rl-brand" href="#navbar"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Studio</a>
+              <a class="rl-brand" href="#top"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13C2 13 2 11.5 2.5 10 4 5 8 3 12 3s8 2 9.5 7c.5 1.5.5 3-1 3ZM9.5 13l-1 5.5c-.5 3.5 7.5 3.5 7 0l-1-5.5M7 9c.7-1 1.5-1.6 2.5-2"/></svg> Fieldbook</a>
               <button class="rl-burger" type="button" aria-label="Navigation menu" data-rl-burger aria-expanded="false" aria-controls="nav-links">
                 <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16m-16 5.5h16m-16 5.5h16"/></svg>
               </button>
               <div class="rl-links" id="nav-links">
-                <a href="#buttons">Buttons</a>
-                <a href="#fields">Forms</a>
-                <a href="#tabs">Tabs</a>
+                <a href="#observations" aria-current="page">Observations</a>
+                <a href="#species">Species</a>
+                <a href="#places">Places</a>
+                <a class="rl-button rl-primary rl-small" href="#new">New entry</a>
               </div>
-              <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
-              <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
-              <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
-            </button>
             </nav>
           </div>
         </article>
@@ -232,7 +234,33 @@
             </dialog>
           </div>
         </article>
-        <article class="rl-card example " id="slider" data-keywords="range control percentage value volume bar">
+        <article class="rl-card example wide" id="themes" data-keywords="theme rocker system device light dark mode sun moon toggle">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Theme switches</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Theme switches" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div class="pair">
+            <div class="rimlit" data-example>
+              <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+              </button>
+              <p class="rl-muted"><b>Switch</b> Light or dark. After the first press, the device no longer decides.</p>
+            </div>
+            <div class="rimlit" data-example>
+              <div class="rl-theme-rocker" role="group" aria-label="Theme">
+                <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
+                  <svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+                </button>
+                <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
+                  <svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+                </button>
+              </div>
+              <p class="rl-muted"><b>Rocker</b> Light, dark or neither. Press the same side again, and the device decides.</p>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="slider" data-keywords="range control percentage value volume bar loading busy waiting activity indeterminate">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Slider & progress</h2>
             <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Slider & progress" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
@@ -247,40 +275,55 @@
                 <span>Progress</span>
                 <progress class="rl-progress" id="meter" value="64" max="100">64%</progress>
               </label>
+              <label class="rl-field">
+                <span>Preparing</span>
+                <progress class="rl-progress"></progress>
+              </label>
             </div>
           </div>
         </article>
-        <article class="rl-card example wide" id="rocker" data-keywords="switch system device light dark mode sun moon">
+        <article class="rl-card example wide" id="dense" data-keywords="compact dense toolbar data tool table search filter grid well layout">
           <div class="rl-row rl-between example-title">
-            <h2 class="rl-heading">Theme rocker</h2>
-            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Theme rocker" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+            <h2 class="rl-heading">Compact size</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Compact size" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
           </div>
-          <div class="rimlit" data-example>
-            <div class="rl-theme-rocker" role="group" aria-label="Theme">
-              <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
-                <svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
-              </button>
-              <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
-                <svg class="rl-icon rl-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
-              </button>
+          <div data-example>
+            <div class="rl-stack rl-compact">
+              <div class="rl-row">
+                <input class="rl-control" type="search" aria-label="Search observations" placeholder="Search" style="flex:1 1 9rem">
+                <select class="rl-control" aria-label="Habitat" style="flex:1 1 9rem">
+                  <option>All habitats</option>
+                  <option>Forest</option>
+                  <option>Meadow</option>
+                </select>
+                <button type="button" class="rl-button">Export</button>
+              </div>
+              <div class="rl-grid" style="--rl-col:4.5rem">
+                <div class="rl-well"><span class="rl-muted">Entries</span><div class="rl-heading">128</div></div>
+                <div class="rl-well"><span class="rl-muted">Species</span><div class="rl-heading">42</div></div>
+                <div class="rl-well"><span class="rl-muted">Places</span><div class="rl-heading">9</div></div>
+              </div>
             </div>
-            <p class="rl-muted">Press the sun or the moon. Press the same side again, and the device decides.</p>
           </div>
         </article>
-        <article class="rl-card example " id="textarea" data-keywords="input message notes forms textarea comment upload attachment picture document">
+        <article class="rl-card example " id="textarea" data-keywords="input message notes forms textarea comment upload attachment picture document color picker">
           <div class="rl-row rl-between example-title">
-            <h2 class="rl-heading">Text area & file</h2>
-            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Text area & file" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+            <h2 class="rl-heading">Text area, file & colour</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Text area, file & colour" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
           </div>
           <div data-example>
             <div class="rl-stack">
               <label class="rl-field">
                 <span>Notes</span>
-                <textarea class="rl-control" name="notes" rows="3" maxlength="250" placeholder="Write a note…"></textarea>
+                <textarea class="rl-control" name="notes" rows="2" maxlength="250" placeholder="Write a note…"></textarea>
               </label>
               <label class="rl-field">
                 <span>Attachment</span>
                 <input class="rl-control" type="file" name="attachment">
+              </label>
+              <label class="rl-field">
+                <span>Label colour</span>
+                <input class="rl-control" type="color" name="label" value="#c98a1b">
               </label>
             </div>
           </div>
@@ -299,6 +342,14 @@
               <details class="rl-details" name="faq">
                 <summary>Can I change the colours?</summary>
                 <p class="rl-muted">Set the accent in the Theme tab and copy the CSS into your project.</p>
+              </details>
+              <details class="rl-details" name="faq">
+                <summary>Do I need the script?</summary>
+                <p class="rl-muted">Not for buttons, fields, cards and this accordion. Tabs, menus, dialogs and theme switches need it.</p>
+              </details>
+              <details class="rl-details" name="faq">
+                <summary>Does it work with React?</summary>
+                <p class="rl-muted">Yes, and with any other framework. Rimlit only needs ordinary HTML.</p>
               </details>
             </div>
           </div>
@@ -385,7 +436,7 @@
   &lt;/section&gt;
 &lt;/main&gt;</code></pre><button class="rl-button rl-small" type="button" data-copy="starter-code"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15.8 5.2C15.5 3 14.6 2.8 12 2.8H6.5C3.7 2.8 3 3.9 3 6.4v5.9C3 15 3.7 16 5.4 16"/></svg> Copy</button></div>
             <p>Wrap the page or an individual section in <code>class="rimlit"</code>. Open the code button <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> on any example to copy its HTML. Give each instance unique IDs when reusing a snippet.</p>
-            <p>Use CSS alone for surfaces and native form controls. Add the script for menus, tabs, toggles, theme switches, dialogs and short messages.</p>
+            <p>Use CSS alone for surfaces and native form controls. Add the script for menus, tabs, toggles, theme switches and rockers, dialogs and short messages.</p>
           </div>
           <div class="aside">
             <article class="rl-card rl-stack starter">
