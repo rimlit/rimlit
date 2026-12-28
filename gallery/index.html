@@ -21,10 +21,14 @@
         <button type="button" role="tab" aria-controls="theme" id="tab-theme" aria-selected="false" tabindex="-1">Theme</button>
         <button type="button" role="tab" aria-controls="start" id="tab-start" aria-selected="false" tabindex="-1">Get started</button>
       </div>
-      <button type="button" class="rl-theme" role="switch" aria-checked="false" aria-label="Dark mode" data-rl-theme>
-  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
-  <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
-</button>
+      <div class="rl-theme-rocker" role="group" aria-label="Theme">
+        <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
+          <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+        </button>
+        <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
+          <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+        </button>
+      </div>
     </header>
     <main>
       <section class="rl-panel" id="library" role="tabpanel" aria-labelledby="tab-library">
@@ -246,6 +250,23 @@
             </div>
           </div>
         </article>
+        <article class="rl-card example wide" id="rocker" data-keywords="switch system device light dark mode sun moon">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Theme rocker</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Theme rocker" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div class="rimlit" data-example>
+            <div class="rl-theme-rocker" role="group" aria-label="Theme">
+              <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.93 4.93l1.1 1.1M17.97 17.97l1.1 1.1M4.93 19.07l1.1-1.1M17.97 6.03l1.1-1.1"/></svg>
+              </button>
+              <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
+                <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 3.4a9 9 0 0 0 11.4 11.4A9 9 0 1 1 9.2 3.4Z"/></svg>
+              </button>
+            </div>
+            <p class="rl-muted">Press the sun or the moon. Press the same side again, and the device decides.</p>
+          </div>
+        </article>
         <article class="rl-card example " id="textarea" data-keywords="input message notes forms textarea comment upload attachment picture document">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Text area & file</h2>
@@ -264,7 +285,7 @@
             </div>
           </div>
         </article>
-        <article class="rl-card example " id="details" data-keywords="faq disclosure questions answers collapsible section details summary">
+        <article class="rl-card example wide" id="details" data-keywords="faq disclosure questions answers collapsible section details summary">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Accordion</h2>
             <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Accordion" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>

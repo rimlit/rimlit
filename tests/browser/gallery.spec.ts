@@ -15,8 +15,49 @@ test('every card has its code button at the same place and size', async ({ page 
     const [outer, icon] = [card, card.querySelector('.inspect .rl-icon')!].map(element => element.getBoundingClientRect());
     return `${Math.round(outer!.right - icon!.right)} from the edge, ${Math.round(icon!.width)} wide`;
   }));
-  expect(icons).toHaveLength(11);
+  expect(icons).toHaveLength(12);
   expect(new Set(icons).size).toBe(1);
+});
+
+for (const [width, columns] of [[1300, 3], [900, 2]] as const) {
+  test(`the cards fill the grid without a hole (${columns} columns)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/gallery/index.html');
+    const rows = await page.locator('.example').evaluateAll(cards => {
+      const byTop = new Map<number, number>();
+      const single = Math.min(...cards.map(card => card.clientWidth));
+      for (const card of cards) {
+        const top = Math.round(card.getBoundingClientRect().top);
+        byTop.set(top, (byTop.get(top) ?? 0) + Math.round(card.clientWidth / single));
+      }
+      return [...byTop.values()];
+    });
+    expect(new Set(rows), rows.join()).toEqual(new Set([columns]));
+  });
+}
+
+test('the theme rocker in the header leads back to the device setting', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  const rocker = page.locator('.mast').getByRole('group', { name: 'Theme' });
+  const dark = rocker.getByRole('button', { name: 'Dark' });
+  await dark.click();
+  await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark');
+  await expect(dark).toHaveAttribute('aria-pressed', 'true');
+  await dark.click();
+  await expect(page.locator('body')).toHaveAttribute('data-theme', 'system');
+  await expect(dark).toHaveAttribute('aria-pressed', 'false');
+  for (const button of await rocker.getByRole('button').all()) await expect(button).toHaveAttribute('title', /Press again to follow the device$/);
+});
+
+test('the example of the theme rocker changes its own part of the page', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/gallery/index.html');
+  const example = page.locator('#rocker [data-example]');
+  await example.getByRole('button', { name: 'Dark' }).click();
+  await expect(example).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('color-scheme', 'light dark');
+  await page.getByRole('button', { name: 'View code for Theme rocker' }).click();
+  await expect(page.locator('#sample-code')).toContainText('class="rl-theme-rocker"');
 });
 
 test('the navbar example keeps its controls on one line on a phone', async ({ page }) => {
@@ -172,7 +213,7 @@ test('the brand leads back to the start', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'Components' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#library')).toBeVisible();
   await expect(page.getByLabel('Search components')).toHaveValue('');
-  await expect(page.locator('.example:visible')).toHaveCount(11);
+  await expect(page.locator('.example:visible')).toHaveCount(12);
 
   // A click by Playwright scrolls to the link first. This one arrives while the page is scrolled down.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

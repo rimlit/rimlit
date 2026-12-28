@@ -59,7 +59,7 @@ body { margin: 0; }
 @media (prefers-contrast: more) and (forced-colors: none) {
   .gallery .brand-icon { box-sizing: border-box; border: 1px solid var(--rl-text); }
 }
-.gallery .mast .rl-theme { justify-self: end; }
+.gallery .mast .rl-theme-rocker { justify-self: end; }
 .gallery .mast .rl-tabs > button { min-width: 6.5rem; }
 .gallery .page-title {
   margin-block: clamp(3rem,6.3vw,5.15rem) 2.5rem;
@@ -104,6 +104,16 @@ body { margin: 0; }
 .gallery #buttons [data-example] .rl-row:first-child .rl-button { flex: 1; padding-inline: .9rem; }
 .gallery .wide { grid-column: span 2; }
 .gallery .wide .rl-nav { padding-block: .8rem; }
+/* A region of its own, so that trying it does not change the rest of the page. It reaches almost to the edge of the card, and its content is in line with the heading. */
+.gallery #rocker [data-example] {
+  --edge: .6rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.75rem;
+  margin: 0 calc(var(--edge) - var(--rl-padding)) calc(var(--edge) - var(--rl-padding));
+  padding: calc(var(--rl-padding) - var(--edge));
+  border-radius: max(0rem, var(--rl-radius) - var(--edge));
+}
 .gallery #empty { padding-block: 2rem; text-align: center; }
 .gallery .example:target { outline: 2px solid var(--rl-accent); outline-offset: .35rem; }
 .gallery .example { scroll-margin-top: 2rem; }
@@ -187,6 +197,7 @@ body { margin: 0; }
 .gallery #starter-code { max-height: none; }
 @media (max-width: 67rem) {
   .gallery .examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gallery #details { grid-column: span 1; }
   .gallery .editor, .gallery .guide { gap: 2.4rem; }
   .gallery .mast .rl-tabs > button { padding-inline: 1rem; min-width: 0; }
 }
@@ -207,6 +218,7 @@ body { margin: 0; }
   .gallery #library .page-title { align-items: flex-start; flex-direction: column; margin-top: 2rem; }
   .gallery .filter { width: 100%; }
   .gallery #navbar .rl-nav { gap: .5rem; }
+  .gallery #rocker [data-example] { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.25rem; padding-block: 1.5rem; text-align: center; text-wrap: balance; }
   .gallery .filter .rl-control { font-size: 1rem; }
   .gallery .example { --rl-padding: clamp(1.35rem,6.5vw,2rem); }
   .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }
