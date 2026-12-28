@@ -87,6 +87,8 @@
   height: var(--rl-height, 3.125rem);
   padding: round(.4375rem * var(--rl-scale, 1), 1px); /* On half a pixel, Firefox draws a bright line around the colour. */
 }
+/* Without light on the lower edge, the hollow only shows above and on the left in the dark theme, and the colour looks off centre. */
+.rimlit .rl-control[type="color"] { box-shadow: var(--rl-hollow); }
 .rimlit .rl-entry input[type="color"] { --rl-soft: calc(.08rem * var(--rl-scale, 1)); height: calc(2.4rem * var(--rl-scale, 1)); padding: calc(.5rem * var(--rl-scale, 1)); margin: calc(-.3rem * var(--rl-scale, 1)) -.5rem calc(-.5rem * var(--rl-scale, 1)); width: calc(100% + 1rem); }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { color-scheme: inherit; border: 0; border-radius: 99rem; box-shadow: var(--rl-bead); }

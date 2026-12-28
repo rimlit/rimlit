@@ -100,7 +100,8 @@ test('the colour in a colour field has no bright edge in the dark theme', async 
   await mount(page, column(COLOUR), { body: 'data-theme="dark"' });
   await skipWithoutColourField(page);
   const box = await boxOf(page.getByLabel('Colour'));
-  const around = (await pixels(page, box)).filter(({ x, y }) => x > 30 && x < 270 && (y < 8 || y > box.height - 9));
+  // Between the colour and the edge of the field, which catches light on purpose.
+  const around = (await pixels(page, box)).filter(({ x, y }) => x > 30 && x < 270 && ((y > 2 && y < 8) || (y > box.height - 9 && y < box.height - 3)));
   expect(Math.max(...around.map(({ r }) => r))).toBeLessThan(45);
 });
 
