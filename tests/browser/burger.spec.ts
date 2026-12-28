@@ -3,7 +3,7 @@ import { mount } from '../fixtures/mount.js';
 
 const NAV = `
   <nav class="rl-nav" aria-label="Main">
-    <a class="rl-brand" href="#top">Studio</a>
+    <a class="rl-brand" href="#top">Fieldbook</a>
     <button type="button" class="rl-burger" data-rl-burger aria-label="Menu" aria-controls="links" aria-expanded="false">=</button>
     <div class="rl-links" id="links"><a href="#work">Work</a></div>
   </nav>

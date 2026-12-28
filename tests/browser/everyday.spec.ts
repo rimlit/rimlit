@@ -72,7 +72,7 @@ test('a dialog stays centred after a common CSS reset', async ({ page }) => {
   expect(Math.abs(y + height / 2 - viewport.height / 2)).toBeLessThan(2);
 });
 
-const NAV = `<nav class="rl-nav" aria-label="Main"><a class="rl-brand" href="#top">Studio</a>
+const NAV = `<nav class="rl-nav" aria-label="Main"><a class="rl-brand" href="#top">Fieldbook</a>
   <button type="button" class="rl-burger" data-rl-burger aria-label="Menu" aria-expanded="false">=</button>
   <div class="rl-links"><a href="#work">Work</a><a class="rl-button rl-primary" href="#join">Join</a></div></nav>`;
 

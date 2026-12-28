@@ -21,10 +21,10 @@ These rules keep server-rendered pages free of hydration warnings:
 export function Header() {
   return (
     <nav className="rl-nav" aria-label="Main">
-      <a className="rl-brand" href="/">Studio</a>
+      <a className="rl-brand" href="/">Fieldbook</a>
       <button type="button" className="rl-burger" data-rl-burger aria-label="Menu"
         aria-controls="links" aria-expanded={false}>…</button>
-      <div className="rl-links" id="links"><a href="/work">Work</a></div>
+      <div className="rl-links" id="links"><a href="/species">Species</a></div>
       <button type="button" className="rl-theme" data-rl-theme role="switch"
         aria-checked={false} aria-label="Dark mode" suppressHydrationWarning>…</button>
     </nav>

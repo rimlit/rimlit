@@ -172,13 +172,13 @@ The switch changes to the opposite of what is visible, so there is no way back t
 
 ```html
 <nav class="rl-nav" aria-label="Main">
-  <a class="rl-brand" href="#home">Studio</a>
+  <a class="rl-brand" href="#home">Fieldbook</a>
   <button type="button" class="rl-burger" data-rl-burger aria-label="Menu" aria-expanded="false" aria-controls="main-links">
     <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </button>
   <div class="rl-links" id="main-links">
-    <a href="#work" aria-current="page">Work</a>
-    <a href="#about">About</a>
+    <a href="#observations" aria-current="page">Observations</a>
+    <a href="#species">Species</a>
   </div>
 </nav>
 ```

@@ -6,7 +6,7 @@ export function App() {
   // A remembered theme is set on the region before React starts.
   return h('main', { className: 'rimlit', suppressHydrationWarning: true },
     h('nav', { className: 'rl-nav', 'aria-label': 'Main' },
-      h('a', { className: 'rl-brand', href: '#top' }, 'Studio'),
+      h('a', { className: 'rl-brand', href: '#top' }, 'Fieldbook'),
       h('button', {
         type: 'button', className: 'rl-burger', 'data-rl-burger': '', 'aria-label': 'Menu',
         'aria-controls': 'links', 'aria-expanded': false,
