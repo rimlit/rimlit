@@ -71,11 +71,26 @@
 .rimlit .rl-entry input[type="file"]::file-selector-button { height: calc(1.75rem * var(--rl-scale, 1)); padding-inline: calc(.8rem * var(--rl-scale, 1)); }
 .rimlit :is(.rl-control, .rl-entry input)[type="file"]:enabled:active::file-selector-button { box-shadow: var(--rl-inset); }
 /* A colour field shows its colour as a soft bar. Chromium would draw it in the light theme only. */
-.rimlit :is(.rl-control, .rl-entry input)[type="color"] { appearance: none; height: var(--rl-height, 3.125rem); padding: calc(.4375rem * var(--rl-scale, 1)); }
-.rimlit .rl-entry input[type="color"] { height: calc(2.4rem * var(--rl-scale, 1)); padding: calc(.5rem * var(--rl-scale, 1)); margin: calc(-.3rem * var(--rl-scale, 1)) -.5rem calc(-.5rem * var(--rl-scale, 1)); width: calc(100% + 1rem); }
+/*
+ * The colour is a raised bead. Shading its whole face, as on a slider, would change the colour that somebody chose.
+ * So only its edges are round, and between them the colour is exact. The soft part of the edge is for the dark theme.
+ */
+.rimlit :is(.rl-control, .rl-entry input)[type="color"] {
+  --rl-soft: calc(.1rem * var(--rl-scale, 1));
+  --rl-bead:
+    var(--rl-thumb-outer),
+    inset 1px 1px 1.3px light-dark(rgb(255 255 255 / 34%), rgb(255 255 255 / 30%)),
+    inset -1px -2px 1.6px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 24%)),
+    inset 0 calc(3.5 * var(--rl-soft)) calc(4 * var(--rl-soft)) calc(-2.5 * var(--rl-soft)) light-dark(transparent, rgb(255 255 255 / calc(24% * var(--rl-depth)))),
+    inset 0 calc(-4 * var(--rl-soft)) calc(5 * var(--rl-soft)) calc(-2.5 * var(--rl-soft)) light-dark(transparent, rgb(0 0 0 / calc(30% * var(--rl-depth))));
+  appearance: none;
+  height: var(--rl-height, 3.125rem);
+  padding: round(.4375rem * var(--rl-scale, 1), 1px); /* On half a pixel, Firefox draws a bright line around the colour. */
+}
+.rimlit .rl-entry input[type="color"] { --rl-soft: calc(.08rem * var(--rl-scale, 1)); height: calc(2.4rem * var(--rl-scale, 1)); padding: calc(.5rem * var(--rl-scale, 1)); margin: calc(-.3rem * var(--rl-scale, 1)) -.5rem calc(-.5rem * var(--rl-scale, 1)); width: calc(100% + 1rem); }
 .rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { color-scheme: inherit; border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
-.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-moz-color-swatch { border: 0; border-radius: 99rem; box-shadow: var(--rl-thumb); }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-webkit-color-swatch { color-scheme: inherit; border: 0; border-radius: 99rem; box-shadow: var(--rl-bead); }
+.rimlit :is(.rl-control, .rl-entry input)[type="color"]::-moz-color-swatch { border: 0; border-radius: 99rem; box-shadow: var(--rl-bead); }
 /* Dropdowns draw their own arrow, because browsers size and place the native one differently. */
 .rimlit :is(select.rl-control, .rl-entry select):not([multiple], [size]) {
   --rl-arrow: .36rem;

@@ -104,8 +104,54 @@ test('the colour in a colour field has no bright edge in the dark theme', async 
   expect(Math.max(...around.map(({ r }) => r))).toBeLessThan(45);
 });
 
+/** The colour from top to bottom, in the middle of a colour field, without the space around it. */
+async function colourLine(page: Page, value: string, body: string, html = COLOUR) {
+  await mount(page, column(html.replace('#0050ff', value)), { body });
+  await skipWithoutColourField(page);
+  const box = await boxOf(page.locator('input'));
+  const [height, space] = await page.locator('input').evaluate(input => [input.clientHeight, parseFloat(getComputedStyle(input).paddingTop)]) as [number, number];
+  const line = await pixels(page, { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + space), width: 1, height: Math.round(height - 2 * space) });
+  const chosen = { r: parseInt(value.slice(1, 3), 16), g: parseInt(value.slice(3, 5), 16), b: parseInt(value.slice(5), 16) };
+  const light = ({ r, g, b }: { r: number; g: number; b: number }) => r + g + b;
+  const same = (pixel: Pixel) => Math.max(...(['r', 'g', 'b'] as const).map(part => Math.abs(pixel[part] - chosen[part]))) <= 2;
+  return { line, chosen, light, exact: line.filter(same).length / line.length };
+}
+const IN_ENTRY = '<label class="rl-entry"><span>Colour</span><input type="color" value="#0050ff"></label>';
+
+for (const [name, html] of [['colour field', COLOUR], ['colour field in an entry', IN_ENTRY]] as const) {
+  // Black cannot get darker and white cannot get lighter, so each of them only shows one of the two edges.
+  for (const value of ['#c98a1b', '#7043c3', '#111214', '#ffffff']) {
+    test(`in the dark theme, a ${name} is rounded and shows the chosen colour in the middle (${value})`, async ({ page }) => {
+      const { line, chosen, light, exact } = await colourLine(page, value, 'data-theme="dark"', html);
+      if (value !== '#ffffff') expect(light(line[2]!)).toBeGreaterThan(light(chosen) + 24);
+      if (value !== '#111214') expect(light(line.at(-3)!)).toBeLessThan(light(chosen) - 24);
+      expect(exact, 'share of the height in exactly the chosen colour').toBeGreaterThan(.4);
+    });
+  }
+
+  test(`in the light theme, a ${name} has an even face with a darker lower edge`, async ({ page }) => {
+    const { line, chosen, light, exact } = await colourLine(page, '#c98a1b', 'data-theme="light"', html);
+    expect(light(line.at(-1)!)).toBeLessThan(light(chosen) - 24);
+    expect(exact).toBeGreaterThan(.7);
+  });
+}
+
+test('the shading of a colour field follows --rl-depth', async ({ page }) => {
+  const strength = async (depth: number) => {
+    const { line, light } = await colourLine(page, '#c98a1b', `data-theme="dark" style="--rl-depth: ${depth}"`);
+    return light(line[2]!) - light(line.at(-3)!);
+  };
+  const [low, normal, high] = [await strength(.35), await strength(1), await strength(1.45)];
+  expect(low).toBeLessThan(normal);
+  expect(normal).toBeLessThan(high);
+});
+
 test.describe('when the device asks for more contrast', () => {
   test.use({ contextOptions: { contrast: 'more', reducedMotion: 'reduce' } });
+
+  test('a colour field is flat', async ({ page }) => {
+    expect((await colourLine(page, '#c98a1b', 'data-theme="dark"')).exact).toBeGreaterThan(.95);
+  });
 
   test('the button of a file field has a clear edge', async ({ page }) => {
     await mount(page, column(FILE));

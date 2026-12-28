@@ -85,10 +85,12 @@
   --rl-primary-raised:
     var(--rl-raised-outer),
     inset 1px 1px 1px light-dark(rgb(255 255 255 / 20%), rgb(226 231 250 / 16%));
-  --rl-thumb:
+  --rl-thumb-outer:
     calc(.175rem * var(--rl-strength)) calc(.1875rem * var(--rl-strength)) calc(.375rem * var(--rl-strength)) calc(-.03125rem * var(--rl-strength)) light-dark(rgb(150 137 131 / 43%), transparent),
     var(--rl-dip) var(--rl-dip) calc(2 * var(--rl-dip)) light-dark(transparent, var(--rl-dim)),
-    calc(-.09375rem * var(--rl-strength)) calc(-.125rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%)),
+    calc(-.09375rem * var(--rl-strength)) calc(-.125rem * var(--rl-strength)) calc(.3125rem * var(--rl-strength)) calc(-.0625rem * var(--rl-strength)) light-dark(rgb(255 255 255 / 43%), rgb(67 69 80 / 32%));
+  --rl-thumb:
+    var(--rl-thumb-outer),
     inset 1px 1px 1px var(--rl-by-day) light-dark(rgb(255 255 255 / 72%), transparent),
     inset 1px 1px 1px var(--rl-by-night) light-dark(transparent, rgb(226 231 250 / 16%));
 }

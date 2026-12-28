@@ -23,6 +23,7 @@
     .rl-tabs, .rl-tabs > [aria-selected="true"], .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
   ) { border: 1px solid var(--rl-text); }
   .rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button { border: 1px solid var(--rl-text); }
+  .rimlit :is(.rl-control, .rl-entry input)[type="color"] { --rl-bead: none; }
   .rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) {
     border-color: var(--rl-text);
     outline-color: var(--rl-text);
