@@ -2,7 +2,7 @@ import { BURGER, closeBurgersOnClick, closeBurgersOnEscape, syncBurger, toggleBu
 import { closeDialogOf, closeDialogOnBackdrop, openDialog, rememberBackdropPress } from './dialog.js';
 import { REGION, regionOf, select } from './regions.js';
 import { isEnabled, moveTabWithKeyboard, selectTab, syncPanel, syncTabs, TAB, TABLIST } from './tabs.js';
-import { setTheme, syncThemeSwitches, toggleTheme, watchDeviceTheme, type Theme } from './theme.js';
+import { pressThemeButton, setTheme, syncThemeSwitches, watchDeviceTheme, type Theme } from './theme.js';
 import { notify, placeVisibleToasts } from './toast.js';
 
 export interface Rimlit {
@@ -31,7 +31,7 @@ function onClick(event: MouseEvent): void {
   }
   const control = target.closest<HTMLElement>(CONTROL);
   if (!control || regionOf(control) !== region || !isEnabled(control)) return;
-  if (control.matches('[data-rl-theme]')) toggleTheme(region);
+  if (control.matches('[data-rl-theme]')) pressThemeButton(region, control);
   else if (control.matches('[data-rl-toggle]')) {
     control.setAttribute('aria-pressed', String(control.getAttribute('aria-pressed') !== 'true'));
   } else if (control.matches('[data-rl-burger]')) toggleBurger(control);
