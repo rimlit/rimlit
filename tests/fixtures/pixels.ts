@@ -5,7 +5,11 @@ interface Area { x: number; y: number; width: number; height: number }
 
 /** Reads what is actually on screen, one entry per CSS pixel, relative to the area. */
 export async function pixels(page: Page, area: Area): Promise<Pixel[]> {
-  const image = (await page.screenshot({ clip: area, scale: 'css' })).toString('base64');
+  return decode(page, (await page.screenshot({ clip: area, scale: 'css' })).toString('base64'));
+}
+
+/** The pixels of a PNG file in base64. */
+export async function decode(page: Page, image: string): Promise<Pixel[]> {
   const { width, data } = await page.evaluate(async source => {
     const picture = new Image();
     picture.src = `data:image/png;base64,${source}`;

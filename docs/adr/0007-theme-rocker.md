@@ -78,7 +78,7 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 - Tests cover a nested region, a change from outside, the first moment after loading, and both kinds of switch in one region.
 - The existing tests of the switch pass unchanged. Existing screenshots only change where a rocker was added.
 - New screenshots show all states in both themes and both sizes, with depth `.35` and `1.45`, with more contrast and in forced colours. The owner looks at them before the work is merged.
-- The owner looked at it on an iPhone and an Android phone on 2026-12-28. The shape was right. While the theme changed, the edges lit up for a moment, above all the crease. Tests now measure them on the way. The test version of WebKit for Windows leaves out the perspective, which moves the outer edges by about one pixel. Zoom has no influence on this, and the iPhone does not do it.
+- The owner looked at it on an iPhone and an Android phone on 2026-12-28. The shape was right. While the theme changed, the edges lit up for a moment, above all the crease. There were two reasons. The lines were half transparent, which was enough to fix on the iPhone. On the Pixel, Chrome also faded the plates before their lines. Tests now measure both, the second one while the page is blocked, because a fast computer hides it. The test version of WebKit for Windows leaves out the perspective, which moves the outer edges by about one pixel. Zoom has no influence on this, and the iPhone does not do it.
 
 ## Alternatives
 
@@ -97,4 +97,5 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 - In the light theme, the pressed half lies in shadow and the other one is brighter, as on a real rocker. The filled icon in the accent colour, the position and `aria-pressed` say which one is on. A thin icon was not enough: next to today's switch, whose bright disc is the chosen one, the wrong half looked selected.
 - Touch screens show no tooltip. There, the way back has to be discovered, or explained by the page.
 - The lines on the plate are mixed from its colour and fade as fast as it does. Half transparent white, as on cards and buttons, lights up on the grey between the two themes.
+- The plates, the frame and the lines are all shadows, and no background colour is animated. Chrome fades background colours on a thread of their own, so a plate could be dark while its lines were still white. A project that wants another colour for the plate sets `--rl-high`, not `background`.
 - `data-rl-theme="light"` and `"dark"` were never documented. A page that used one of them anyway gets the new behaviour.

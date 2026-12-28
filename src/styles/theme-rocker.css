@@ -11,8 +11,12 @@
  *
  * The lines are mixed from the plate, not half transparent, and fade as fast as it does. Half transparent white
  * hardly shows on a light or a dark plate, but it would light up on the grey one between them.
+ *
+ * Every surface here is an inner shadow that fills its box (--rl-cover), not a background. Chrome fades backgrounds
+ * on a thread of their own. On a busy phone, the plates would be dark while their lines are still white.
  */
 .rimlit .rl-theme-rocker {
+  --rl-cover: inset 0 0 0 calc(2rem * var(--rl-scale, 1));
   display: inline-flex;
   direction: ltr; /* The light does not move when the text direction changes, and the fold is shaded for it. */
   flex: none;
@@ -21,9 +25,8 @@
   height: calc(2.5rem * var(--rl-scale, 1));
   padding: calc(.2rem * var(--rl-scale, 1));
   border-radius: calc(.84rem * var(--rl-scale, 1)); /* In proportion, the corners of a checkbox. */
-  background-color: var(--rl-surface);
-  box-shadow: var(--rl-hollow);
-  transition: background-color .38s, box-shadow .28s var(--rl-ease);
+  box-shadow: var(--rl-hollow), var(--rl-cover) var(--rl-surface);
+  transition: box-shadow .38s;
 }
 .rimlit .rl-theme-rocker > * {
   --rl-rise: 0;
@@ -41,14 +44,14 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--rl-plate);
-  transition: transform .26s var(--rl-ease), box-shadow .38s, background-color .38s, color .3s;
+  background: none;
+  transition: transform .26s var(--rl-ease), box-shadow .38s, color .3s;
 }
 /* Level, the icon of the theme that the device picked is the stronger one. This works without the script. */
 .rimlit .rl-theme-rocker > :first-child {
   color: light-dark(var(--rl-text), color-mix(in srgb, var(--rl-muted) 80%, transparent));
   border-radius: calc(.64rem * var(--rl-scale, 1)) 0 0 calc(.64rem * var(--rl-scale, 1));
-  box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot);
+  box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot), var(--rl-cover) var(--rl-plate);
   transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(8deg + 12deg * var(--rl-rise)));
   transform-origin: 100% 50%;
 }
@@ -58,7 +61,7 @@
   --rl-crease: light-dark(color-mix(in srgb, white 55%, var(--rl-plate)), color-mix(in srgb, #e2e7fa 11%, var(--rl-plate)));
   color: light-dark(color-mix(in srgb, var(--rl-muted) 80%, transparent), var(--rl-text));
   border-radius: 0 calc(.64rem * var(--rl-scale, 1)) calc(.64rem * var(--rl-scale, 1)) 0;
-  box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot);
+  box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot), var(--rl-cover) var(--rl-plate);
   transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(-8deg - 12deg * var(--rl-rise)));
   transform-origin: 0 50%;
 }
@@ -91,11 +94,11 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-color: light-dark(rgb(96 82 75 / 15%), rgb(0 0 0 / 34%));
+  box-shadow: var(--rl-cover) light-dark(rgb(96 82 75 / 15%), rgb(0 0 0 / 34%));
   clip-path: polygon(0 0, 100% 0, 100% calc(.05rem * var(--rl-scale, 1)), 0 calc(.3rem * var(--rl-scale, 1)));
   opacity: calc(-1 * var(--rl-rise)); /* Below 0 counts as 0. */
   pointer-events: none;
-  transition: opacity .26s var(--rl-ease), background-color .38s;
+  transition: opacity .26s var(--rl-ease), box-shadow .38s;
 }
 .rimlit .rl-theme-rocker > :last-child::before { clip-path: polygon(0 0, 100% 0, 100% calc(.3rem * var(--rl-scale, 1)), 0 calc(.05rem * var(--rl-scale, 1))); }
 .rimlit .rl-theme-rocker .rl-icon {

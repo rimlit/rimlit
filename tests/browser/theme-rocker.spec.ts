@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { ICON, mount } from '../fixtures/mount.js';
-import { boxOf, contrast, pixels } from '../fixtures/pixels.js';
+import { boxOf, contrast, decode, pixels } from '../fixtures/pixels.js';
 
 const ROCKER = `<div class="rl-theme-rocker" role="group" aria-label="Theme">
   <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light">${ICON}</button>
@@ -285,14 +285,14 @@ test('the rocker is in its place at once when a page loads, and only moves when 
 });
 
 for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
-  test(`the halves tip and fade as fast as the page fades (${before} to ${after})`, async ({ page }) => {
+  test(`the rocker fades as fast as the page fades (${before} to ${after})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await mount(page, ROCKER, { body: `data-theme="${before}"`, head: '<style>.rl-icon { visibility: hidden; }</style>' });
     const box = await boxOf(rocker(page));
     // What is drawn, not what the browser reports. In WebKit, the two can differ during a movement.
     const drawn = async () => {
       const picture = await pixels(page, { x: box.x - 20, y: box.y, width: box.width + 20, height: box.height });
-      return [1, 43, 85].map(x => picture[33 * (box.width + 20) + x]!.g) as [number, number, number];
+      return [[1, 33], [43, 33], [85, 33], [64, 1]].map(([x, y]) => picture[y! * (box.width + 20) + x!]!.g) as [number, number, number, number];
     };
     const start = await drawn();
     await (after === 'dark' ? moon : sun)(page).evaluate((button: HTMLElement) => button.click());
@@ -305,9 +305,10 @@ for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
     await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
     const end = await drawn();
     for (const [time, values] of moments) {
-      const [surface, left, right] = values.map((value, index) => (value - start[index]!) / (end[index]! - start[index]!)) as [number, number, number];
-      expect(Math.abs(left - surface), `left half after ${time} ms: ${left} of its way, page ${surface}`).toBeLessThan(.2);
-      expect(Math.abs(right - surface), `right half after ${time} ms: ${right} of its way, page ${surface}`).toBeLessThan(.2);
+      const [surface, ...parts] = values.map((value, index) => (value - start[index]!) / (end[index]! - start[index]!)) as [number, number, number, number];
+      for (const [index, part] of parts.entries()) {
+        expect(Math.abs(part - surface), `${['left half', 'right half', 'frame'][index]} after ${time} ms: ${part} of its way, page ${surface}`).toBeLessThan(.2);
+      }
     }
   });
 }
@@ -353,11 +354,62 @@ for (const [name, body, change] of [
   });
 }
 
-test('the frame fades with the page', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await mount(page, ROCKER, { body: 'data-theme="light"' });
-  await moon(page).evaluate((button: HTMLElement) => button.click());
-  await page.evaluate(() => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = 100; }));
-  const colour = (selector: string) => page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
-  expect(await colour('.rl-theme-rocker')).toBe(await colour('body'));
-});
+/*
+ * Chrome fades a background colour on a thread of its own, and shadows and the page together with the scripts. On
+ * a phone that is busy, the plates would be dark while their lines and the page are still light. So the page is
+ * blocked here in the middle of the change, and every picture that still reaches the screen is measured.
+ */
+for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
+  test(`the plates do not run ahead of the page while the browser is busy (${before} to ${after})`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Only Chromium shows pictures while a page is blocked.');
+    const size = { width: 160, height: 80 };
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await mount(page, ROCKER, { body: `data-theme="${before}"`, head: '<style>.rl-icon { visibility: hidden; }</style>' });
+    const box = await boxOf(rocker(page));
+    const pictures: string[] = [];
+    const browser = await page.context().newCDPSession(page);
+    browser.on('Page.screencastFrame', ({ data, sessionId }) => {
+      if (data !== pictures.at(-1)) pictures.push(data);
+      void browser.send('Page.screencastFrameAck', { sessionId });
+    });
+    await browser.send('Page.startScreencast', { format: 'png' });
+    await expect.poll(() => pictures.length).toBeGreaterThan(0);
+    await page.evaluate(() => document.addEventListener('rl-themechange', () => {
+      let frames = 0;
+      const block = () => {
+        if (++frames < 4) return void requestAnimationFrame(block);
+        for (const end = performance.now() + 250; performance.now() < end;);
+        document.body.dataset.blocked = '';
+      };
+      requestAnimationFrame(block);
+    }));
+    // Held for a moment, as by a finger.
+    await (after === 'dark' ? moon : sun)(page).hover();
+    await page.mouse.down();
+    await page.waitForTimeout(80);
+    await page.mouse.up();
+    await expect(page.locator('body')).toHaveAttribute('data-blocked');
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    await page.waitForTimeout(100);
+    await browser.send('Page.stopScreencast');
+
+    const drawn = [];
+    for (const picture of pictures) {
+      const all = await decode(page, picture);
+      const at = (x: number, y: number) => all[(box.y + y) * size.width + box.x + x]!.g;
+      const [left, right] = [at(23, 32), at(65, 32)];
+      drawn.push({ parts: { page: at(box.width + 30, 20), frame: at(44, 1), left, right }, crease: Math.max(at(43, 32), at(44, 32), at(45, 32)) - Math.max(left, right) });
+    }
+    const [start, end] = [drawn[0]!, drawn.at(-1)!];
+    expect(Math.abs(end.parts.page - start.parts.page), 'the page has changed').toBeGreaterThan(150);
+    expect(drawn.length, 'pictures of the change').toBeGreaterThan(8);
+    for (const [index, { parts, crease }] of drawn.entries()) {
+      const way = (part: keyof typeof parts) => (parts[part] - start.parts[part]) / (end.parts[part] - start.parts[part]);
+      for (const part of ['frame', 'left', 'right'] as const) {
+        expect(Math.abs(way(part) - way('page')), `${part} in picture ${index}: ${way(part)} of its way, page ${way('page')}`).toBeLessThan(.2);
+      }
+      expect(crease, `crease in picture ${index}`).toBeLessThanOrEqual(Math.max(start.crease, end.crease) + 5);
+    }
+  });
+}
