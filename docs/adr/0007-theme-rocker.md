@@ -17,16 +17,16 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 - **It works like a real light switch.** Press the sun or the moon and it tips to that side. Press the same side again and it springs back level: nobody is holding it, so the device decides.
 - **The plate is folded.** Two flat halves meet in a hard crease. The pressed half lies flat in the frame, the other one stands up. Level, both stand up a little.
 - **The corners have the proportions of the checkbox.** The round buttons and tabs are near enough that tight corners look foreign next to them.
-- **The icon shows who decided.** In the accent colour, it was the person. When the rocker is level, the icon of the theme the device picked is stronger, and the other one is paler.
+- **The icon shows who decided.** Filled and in the accent colour, it was the person. When the rocker is level, the icon of the theme the device picked is stronger, and the other one is paler.
 - **A tooltip explains the second press.** It is a `title` in the markup, so a project can write it in any language, and Rimlit still has no text of its own.
 
 ```html
 <div class="rl-theme-rocker" role="group" aria-label="Theme">
   <button type="button" data-rl-theme="light" aria-pressed="false" aria-label="Light" title="Light. Press again to follow the device">
-    <svg class="rl-icon">…</svg>
+    <svg class="rl-icon rl-fill">…</svg>
   </button>
   <button type="button" data-rl-theme="dark" aria-pressed="false" aria-label="Dark" title="Dark. Press again to follow the device">
-    <svg class="rl-icon">…</svg>
+    <svg class="rl-icon rl-fill">…</svg>
   </button>
 </div>
 ```
@@ -78,7 +78,7 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 - Tests cover a nested region, a change from outside, the first moment after loading, and both kinds of switch in one region.
 - The existing tests of the switch pass unchanged. Existing screenshots only change where a rocker was added.
 - New screenshots show all states in both themes and both sizes, with depth `.35` and `1.45`, with more contrast and in forced colours. The owner looks at them before the work is merged.
-- The owner looks at it on an iPhone. The test version of WebKit for Windows leaves out the perspective, which moves the outer edges by about one pixel. Measurements showed that zoom has no influence on this. Safari draws such parts with the graphics card, so it should not be affected, but the tests cannot show that.
+- The owner looked at it on an iPhone and an Android phone on 2026-12-28. The shape was right. While the theme changed, the edges lit up for a moment, above all the crease. Tests now measure them on the way. The test version of WebKit for Windows leaves out the perspective, which moves the outer edges by about one pixel. Zoom has no influence on this, and the iPhone does not do it.
 
 ## Alternatives
 
@@ -94,6 +94,7 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 ## Consequences
 
 - Rimlit has two controls for the theme. The documentation has to say when to use which: the switch where light and dark are enough, the rocker where people should be able to go back to the device setting.
-- In the light theme, the pressed half lies in shadow and the other one is brighter, as on a real rocker. The position, the accent colour of the icon and `aria-pressed` say which one is on.
+- In the light theme, the pressed half lies in shadow and the other one is brighter, as on a real rocker. The filled icon in the accent colour, the position and `aria-pressed` say which one is on. A thin icon was not enough: next to today's switch, whose bright disc is the chosen one, the wrong half looked selected.
 - Touch screens show no tooltip. There, the way back has to be discovered, or explained by the page.
+- The lines on the plate are mixed from its colour and fade as fast as it does. Half transparent white, as on cards and buttons, lights up on the grey between the two themes.
 - `data-rl-theme="light"` and `"dark"` were never documented. A page that used one of them anyway gets the new behaviour.

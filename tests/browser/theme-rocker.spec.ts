@@ -246,6 +246,14 @@ test.describe('the look of the theme rocker', () => {
     expect(moving).toEqual([]);
   });
 
+  test('an icon marked rl-fill is filled only while its half is pressed', async ({ page }) => {
+    await mount(page, ROCKER.replaceAll('class="rl-icon"', 'class="rl-icon rl-fill"'), { body: 'data-theme="light"' });
+    await expect(moon(page).locator('svg')).toHaveCSS('fill', 'none');
+    await expect(sun(page).locator('svg')).toHaveCSS('fill', await sun(page).evaluate(element => getComputedStyle(element).color));
+    await sun(page).click();
+    await expect(sun(page).locator('svg')).toHaveCSS('fill', 'none');
+  });
+
   test('a half can be hidden', async ({ page }) => {
     await mount(page, ROCKER.replace('data-rl-theme="dark"', '$& hidden'));
     await expect(moon(page)).toHaveCount(0);
@@ -300,6 +308,47 @@ for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
       const [surface, left, right] = values.map((value, index) => (value - start[index]!) / (end[index]! - start[index]!)) as [number, number, number];
       expect(Math.abs(left - surface), `left half after ${time} ms: ${left} of its way, page ${surface}`).toBeLessThan(.2);
       expect(Math.abs(right - surface), `right half after ${time} ms: ${right} of its way, page ${surface}`).toBeLessThan(.2);
+    }
+  });
+}
+
+/*
+ * White that is half transparent hardly shows on a light or a dark plate, but it glows on the mid-grey one in
+ * between. So each line is compared with its plate, on the way and at rest.
+ */
+for (const [name, body, change] of [
+  ['when the moon is pressed', 'data-theme="light"', 'dark'], ['when the sun is pressed', 'data-theme="dark"', 'light'],
+  ['when the device turns dark', '', 'device'],
+] as const) {
+  test(`no edge lights up ${name}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'light' });
+    await mount(page, ROCKER, { body, head: '<style>.rl-icon { visibility: hidden; }</style>' });
+    const box = await boxOf(rocker(page));
+    /** How much brighter than the plate the brightest pixel of each edge is. */
+    const edges = async () => {
+      const picture = await pixels(page, box);
+      const at = (x: number, y: number) => picture[y * box.width + x]!.g;
+      const brightest = (points: [number, number][]) => Math.max(...points.map(([x, y]) => at(x, y)));
+      const [left, right] = [at(23, 32), at(65, 32)];
+      return {
+        crease: brightest([[43, 32], [44, 32], [45, 32]]) - Math.max(left, right),
+        top: brightest([1, 2, 3, 4, 5].flatMap(y => [[20, y], [68, y]] as [number, number][])) - Math.max(left, right),
+      };
+    };
+    const before = await edges();
+    if (change === 'device') await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'dark' });
+    else await (change === 'dark' ? moon : sun)(page).evaluate((button: HTMLElement) => button.click());
+    const moments: [number, Awaited<ReturnType<typeof edges>>][] = [];
+    for (const time of [40, 80, 120, 160, 200, 260, 320]) {
+      await page.evaluate(moment => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = moment; }), time);
+      moments.push([time, await edges()]);
+    }
+    await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+    const after = await edges();
+    for (const [time, edge] of moments) {
+      for (const part of ['crease', 'top'] as const) {
+        expect(edge[part], `${part} after ${time} ms, at rest ${before[part]} and ${after[part]}`).toBeLessThanOrEqual(Math.max(before[part], after[part]) + 5);
+      }
     }
   });
 }

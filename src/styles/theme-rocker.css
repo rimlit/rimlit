@@ -2,22 +2,17 @@
  * A light switch for the theme: pressed on the left for light, on the right for dark, and level while the
  * device decides.
  *
- * --rl-tip says where it is: -1 with the left half pressed, 0 when level, and 1 with the right half pressed.
- * Each half works out the rest:
+ * Each half is level, pressed, or up because the other one is pressed. --rl-rise says which: 0, -1 or 1. The
+ * angle and the shadow follow from it. The colours of a half are its plate and the lines on it:
  *
- * down    1 when it is pressed, 0 when level, -1 when it stands up
- * low     only the pressed part of that, 0 or 1
- * up      how far it stands out of the frame: 0, .5 or 1
+ * rim      the edges towards the light
+ * crease   the edge in the middle, on the right half only
+ * foot     the lower edge
  *
- * What is seen moves by itself: transform, shadows and colours. A movement of --rl-tip alone would be shorter to
- * write, but the version of WebKit in the tests does not draw it.
+ * The lines are mixed from the plate, not half transparent, and fade as fast as it does. Half transparent white
+ * hardly shows on a light or a dark plate, but it would light up on the grey one between them.
  */
 .rimlit .rl-theme-rocker {
-  --rl-tip: 0;
-  --rl-plate-low: light-dark(color-mix(in srgb, #2d211b 9.5%, var(--rl-high)), color-mix(in srgb, black 35%, var(--rl-high)));
-  --rl-plate-up: light-dark(color-mix(in srgb, white 45%, var(--rl-high)), color-mix(in srgb, white 5%, var(--rl-high)));
-  --rl-left: var(--rl-high);
-  --rl-right: light-dark(color-mix(in srgb, white 30%, var(--rl-high)), color-mix(in srgb, white 3%, var(--rl-high))); /* Its slope faces the light. */
   display: inline-flex;
   direction: ltr; /* The light does not move when the text direction changes, and the fold is shaded for it. */
   flex: none;
@@ -30,19 +25,13 @@
   box-shadow: var(--rl-hollow);
   transition: background-color .38s, box-shadow .28s var(--rl-ease);
 }
-.rimlit .rl-theme-rocker:has(> :first-child[aria-pressed="true"]) { --rl-tip: -1; --rl-left: var(--rl-plate-low); --rl-right: var(--rl-plate-up); }
-.rimlit .rl-theme-rocker:has(> :last-child[aria-pressed="true"]) { --rl-tip: 1; --rl-left: var(--rl-plate-up); --rl-right: var(--rl-plate-low); }
-/* A half that is held down reacts at once. */
-.rimlit .rl-theme-rocker:has(> :first-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: -1; --rl-left: var(--rl-plate-low); --rl-right: var(--rl-plate-up); }
-.rimlit .rl-theme-rocker:has(> :last-child:active:not(:disabled, [aria-disabled="true"])) { --rl-tip: 1; --rl-left: var(--rl-plate-up); --rl-right: var(--rl-plate-low); }
-
 .rimlit .rl-theme-rocker > * {
-  --rl-low: max(0, var(--rl-down));
-  --rl-up: calc((1 - var(--rl-down)) / 2);
-  --rl-rim: light-dark(rgb(255 255 255 / calc(90% * (1 - var(--rl-low)))), rgb(226 231 250 / calc(19% * (1 - var(--rl-low)))));
-  --rl-foot: light-dark(rgb(110 96 89 / calc(20% * (1 - var(--rl-low)))), rgb(0 0 0 / calc(45% * (1 - var(--rl-low)))));
-  --rl-lip: light-dark(rgb(255 255 255 / calc(55% * var(--rl-low))), rgb(226 231 250 / calc(10% * var(--rl-low))));
-  --rl-cast: calc(.26rem * var(--rl-up) * var(--rl-strength)) calc(.26rem * var(--rl-up) * var(--rl-strength)) calc(.32rem * var(--rl-up) * var(--rl-strength)) var(--rl-dim);
+  --rl-rise: 0;
+  --rl-plate: var(--rl-high);
+  --rl-rim: light-dark(color-mix(in srgb, white 90%, var(--rl-plate)), color-mix(in srgb, #e2e7fa 19%, var(--rl-plate)));
+  --rl-foot: light-dark(color-mix(in srgb, #6e6059 20%, var(--rl-plate)), color-mix(in srgb, black 45%, var(--rl-plate)));
+  --rl-drop: calc(.13rem * (1 + var(--rl-rise)) * var(--rl-strength));
+  --rl-cast: var(--rl-drop) var(--rl-drop) calc(1.23 * var(--rl-drop)) var(--rl-dim);
   appearance: none;
   position: relative;
   display: grid;
@@ -52,28 +41,45 @@
   margin: 0;
   padding: 0;
   border: 0;
-  transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(var(--rl-slope) + 12deg * var(--rl-tip)));
-  transition: transform .26s var(--rl-ease), box-shadow .26s var(--rl-ease), background-color .38s, color .3s;
+  background: var(--rl-plate);
+  transition: transform .26s var(--rl-ease), box-shadow .38s, background-color .38s, color .3s;
 }
 /* Level, the icon of the theme that the device picked is the stronger one. This works without the script. */
 .rimlit .rl-theme-rocker > :first-child {
-  --rl-down: calc(-1 * var(--rl-tip));
-  --rl-slope: 8deg;
   color: light-dark(var(--rl-text), color-mix(in srgb, var(--rl-muted) 80%, transparent));
-  background: var(--rl-left);
   border-radius: calc(.64rem * var(--rl-scale, 1)) 0 0 calc(.64rem * var(--rl-scale, 1));
-  box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
+  box-shadow: var(--rl-cast), inset 1px 1px var(--rl-rim), inset 0 -1px var(--rl-foot);
+  transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(8deg + 12deg * var(--rl-rise)));
   transform-origin: 100% 50%;
 }
+/* The slope on the right faces the light, so it is a little brighter. */
 .rimlit .rl-theme-rocker > :last-child {
-  --rl-down: var(--rl-tip);
-  --rl-slope: -8deg;
-  --rl-crease: light-dark(rgb(255 255 255 / min(90%, 110% * var(--rl-up))), rgb(226 231 250 / min(19%, 22% * var(--rl-up))));
+  --rl-plate: light-dark(color-mix(in srgb, white 30%, var(--rl-high)), color-mix(in srgb, white 3%, var(--rl-high)));
+  --rl-crease: light-dark(color-mix(in srgb, white 55%, var(--rl-plate)), color-mix(in srgb, #e2e7fa 11%, var(--rl-plate)));
   color: light-dark(color-mix(in srgb, var(--rl-muted) 80%, transparent), var(--rl-text));
-  background: var(--rl-right);
   border-radius: 0 calc(.64rem * var(--rl-scale, 1)) calc(.64rem * var(--rl-scale, 1)) 0;
-  box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot), inset 0 -1px var(--rl-lip);
+  box-shadow: var(--rl-cast), inset 1px 0 var(--rl-crease), inset 0 1px var(--rl-rim), inset -1px -1px var(--rl-foot);
+  transform: perspective(calc(10rem * var(--rl-scale, 1))) rotateY(calc(-8deg - 12deg * var(--rl-rise)));
   transform-origin: 0 50%;
+}
+/* Pressed. A half that is held down reacts at once. */
+.rimlit .rl-theme-rocker > :is([aria-pressed="true"], :active:not(:disabled, [aria-disabled="true"])) {
+  --rl-rise: -1;
+  --rl-plate: light-dark(color-mix(in srgb, #2d211b 9.5%, var(--rl-high)), color-mix(in srgb, black 35%, var(--rl-high)));
+  --rl-rim: var(--rl-plate);
+  --rl-crease: var(--rl-plate);
+  --rl-foot: light-dark(color-mix(in srgb, white 55%, var(--rl-plate)), color-mix(in srgb, #e2e7fa 10%, var(--rl-plate)));
+}
+/* Up, because the other half is pressed. While both are, the one that is held down counts. */
+.rimlit .rl-theme-rocker > :is(
+  :is([aria-pressed="true"], :active:not(:disabled, [aria-disabled="true"])) + *,
+  :has(+ :is([aria-pressed="true"], :active:not(:disabled, [aria-disabled="true"])))
+):is(:not(:active), :disabled, [aria-disabled="true"]) {
+  --rl-rise: 1;
+  --rl-plate: light-dark(color-mix(in srgb, white 45%, var(--rl-high)), color-mix(in srgb, white 5%, var(--rl-high)));
+  --rl-rim: light-dark(color-mix(in srgb, white 90%, var(--rl-plate)), color-mix(in srgb, #e2e7fa 19%, var(--rl-plate)));
+  --rl-crease: var(--rl-rim);
+  --rl-foot: light-dark(color-mix(in srgb, #6e6059 20%, var(--rl-plate)), color-mix(in srgb, black 45%, var(--rl-plate)));
 }
 .rimlit .rl-theme-rocker:has(> [aria-pressed="true"]) > * { color: var(--rl-muted); }
 .rimlit .rl-theme-rocker > [aria-pressed="true"] { color: var(--rl-line); }
@@ -87,7 +93,7 @@
   border-radius: inherit;
   background-color: light-dark(rgb(96 82 75 / 15%), rgb(0 0 0 / 34%));
   clip-path: polygon(0 0, 100% 0, 100% calc(.05rem * var(--rl-scale, 1)), 0 calc(.3rem * var(--rl-scale, 1)));
-  opacity: var(--rl-low);
+  opacity: calc(-1 * var(--rl-rise)); /* Below 0 counts as 0. */
   pointer-events: none;
   transition: opacity .26s var(--rl-ease), background-color .38s;
 }
@@ -97,3 +103,4 @@
   width: calc(1.15rem * var(--rl-scale, 1));
   height: calc(1.15rem * var(--rl-scale, 1));
 }
+.rimlit .rl-theme-rocker > [aria-pressed="true"] .rl-fill { fill: currentColor; }
