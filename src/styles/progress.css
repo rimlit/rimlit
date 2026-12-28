@@ -4,7 +4,7 @@
   border: 0;
   border-radius: 1rem;
   overflow: hidden;
-  background: var(--rl-surface);
+  background: var(--rl-face);
   box-shadow: var(--rl-inset);
   width: 100%;
   height: calc(.7rem * var(--rl-scale, 1));
@@ -27,7 +27,6 @@
 .rimlit .rl-progress:indeterminate::-webkit-progress-bar { background: var(--rl-activity); }
 .rimlit .rl-progress:indeterminate::-moz-progress-bar { background: var(--rl-activity); box-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .rimlit .rl-progress::-webkit-progress-value { transition: width .4s; }
   .rimlit .rl-progress:indeterminate {
     --rl-activity: linear-gradient(90deg, transparent, var(--rl-state), transparent) no-repeat 0 0 / 50% 100%;
   }

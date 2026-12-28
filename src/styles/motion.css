@@ -1,8 +1,25 @@
 @media (prefers-reduced-motion: reduce) {
-  .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *, .rl-theme-rocker > *, .rl-details summary),
+  .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *, .rl-theme-rocker > *, .rl-entry *, .rl-links a, .rl-details summary),
   .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-theme-rocker > *, .rl-details summary)::before,
   .rimlit :where(.rl-details summary)::after {
     transition-duration: 0s !important;
     animation: none !important;
   }
+}
+
+/*
+ * Parts of native controls. The rule above cannot reach them, so they only move where that is welcome. Each engine
+ * needs its own rule, because one unknown selector drops the whole rule.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rimlit .rl-range::-webkit-slider-runnable-track { transition: background-color .38s, box-shadow .38s; }
+  .rimlit .rl-range::-webkit-slider-thumb { transition: background-color .38s, box-shadow .38s; }
+  .rimlit .rl-range::-moz-range-track { transition: background-color .38s, box-shadow .38s; }
+  .rimlit .rl-range::-moz-range-thumb { transition: background-color .38s, box-shadow .38s; }
+  .rimlit .rl-progress::-webkit-progress-value { transition: width .4s, background-color .38s, box-shadow .38s; }
+  .rimlit .rl-progress::-moz-progress-bar { transition: background-color .38s, box-shadow .38s; }
+  .rimlit :is(.rl-control, .rl-entry input)::file-selector-button { transition: background-color .38s, box-shadow .38s, color .3s; }
+  .rimlit :is(.rl-control, .rl-entry input)::-webkit-color-swatch { transition: box-shadow .38s; }
+  .rimlit :is(.rl-control, .rl-entry input)::-moz-color-swatch { transition: box-shadow .38s; }
+  .rimlit :is(.rl-control, .rl-entry :is(input, textarea))::placeholder { transition: color .3s; }
 }

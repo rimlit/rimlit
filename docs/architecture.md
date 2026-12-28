@@ -42,15 +42,17 @@ The class has its own name, without `rl-`, because it marks an area and is not a
 
 ### While the theme changes
 
-For about a third of a second, every surface is grey. Three rules keep that moment quiet:
+For about a third of a second, every surface is grey. These rules keep that moment quiet:
 
+- **Everything fades.** A part that changes at once is black on a light card for a moment, or white on a dark one. `base.css` lists the parts, and `motion.css` the inner parts of native controls such as a slider, which every engine names differently.
+- **An inherited text colour is left to the parent.** If a part fades it as well, Safari starts again in every frame, and the text comes too late.
 - **Shadows fade as fast as the surface under them,** in .38 seconds.
 - **Light edges leave early.** A translucent white line hardly shows on the light or the dark surface, but it lights up on the grey between them. So `tokens.css` lists light edges once for each theme, and the one that leaves also moves outwards, behind the edge. Its colour stays translucent, so it also suits a card that a project has coloured itself.
 - **Backgrounds use `--rl-face`,** not `--rl-surface`. Chrome fades background colours on a thread of their own. On a busy phone, a card would be dark while its edges and the page are still light. Chrome does not do this for a colour that depends on the text colour, and `--rl-face` does so in name only, with a share of 0 %. If a browser stops making this difference, only this protection is lost.
 
-The [theme rocker](adr/0007-theme-rocker.md) mixes its lines from its own plate, because nobody else colours it. Gradients cannot fade at all.
+The [theme rocker](adr/0007-theme-rocker.md) mixes its lines from its own plate, because nobody else colours it. Two things still change at once: gradients, which cannot fade, and an icon in the accent, because it answers a press.
 
-`tests/browser/theme-change.spec.ts` measures both, on the way and in a browser that is busy. A fast computer hides the second fault, and so does everything that reads styles in each frame.
+`tests/browser/theme-change.spec.ts` measures all of this: at the first moment, on the way, and in a browser that is busy. A fast computer hides a background that runs ahead, and so does everything that reads styles in each frame.
 
 ### Sizes
 

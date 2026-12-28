@@ -6,6 +6,7 @@
   text-decoration-color: var(--rl-line);
   text-decoration-thickness: .08em;
   text-underline-offset: .22em;
+  transition: text-decoration-color .3s;
 }
 .rimlit .rl-link:active { text-decoration-thickness: .15em; }
 @media (hover: hover) {

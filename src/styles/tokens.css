@@ -50,13 +50,13 @@
    * light or the dark surface would light up on that grey. So light edges are listed once for each theme, and the
    * one that leaves also moves outwards, behind the edge. By the time the surface is grey, little of it is left.
    */
-  --rl-by-day: calc(-5px * var(--rl-night));
-  --rl-by-night: calc(-5px * (1 - var(--rl-night)));
+  --rl-by-day: calc(-7px * var(--rl-night));
+  --rl-by-night: calc(-7px * (1 - var(--rl-night)));
 
   --rl-inset:
     inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) var(--rl-dim),
-    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-8 * var(--rl-dip) * var(--rl-night)) light-dark(var(--rl-light), transparent),
-    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-8 * var(--rl-dip) * (1 - var(--rl-night))) light-dark(transparent, var(--rl-light));
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-10 * var(--rl-dip) * var(--rl-night)) light-dark(var(--rl-light), transparent),
+    inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) calc(-10 * var(--rl-dip) * (1 - var(--rl-night))) light-dark(transparent, var(--rl-light));
   /* For small controls. In the dark theme their shadows alone are hard to see, so the lower edge catches light. */
   --rl-hollow:
     var(--rl-inset),

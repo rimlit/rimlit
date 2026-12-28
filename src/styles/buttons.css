@@ -51,5 +51,5 @@
   box-shadow:
     inset var(--rl-dip) var(--rl-dip) calc(2.55 * var(--rl-dip)) color-mix(in srgb, var(--rl-edge-dark) 45%, transparent),
     inset calc(-1 * var(--rl-dip)) calc(-1 * var(--rl-dip)) calc(2.55 * var(--rl-dip)) color-mix(in srgb, var(--rl-edge-light) 38%, transparent);
-  transition: transform .18s var(--rl-ease), box-shadow 45ms ease-out;
+  transition: transform .18s var(--rl-ease), box-shadow 45ms ease-out, background-color .38s, color .3s;
 }

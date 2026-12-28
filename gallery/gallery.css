@@ -185,7 +185,7 @@ body { margin: 0; }
   max-height: 50vh;
   overflow: auto;
   color: var(--rl-text);
-  background: var(--rl-surface);
+  background: var(--rl-face);
   box-shadow: var(--rl-inset);
   padding: 1.45rem;
   font-size: .985rem;
@@ -229,4 +229,8 @@ body { margin: 0; }
   .gallery .aside li { grid-template-columns: 1fr; }
   .gallery footer { gap: .65rem; }
   .gallery footer nav { order: -1; width: 100%; } /* The two short texts then share a line. */
+}
+/* The parts of this page fade with the theme, as the components do. */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery :is(footer, kbd, pre, .filter .rl-icon, .swatches input) { transition: color .3s, background-color .38s, border-color .38s, box-shadow .38s; }
 }

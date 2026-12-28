@@ -8,19 +8,22 @@ export async function pixels(page: Page, area: Area): Promise<Pixel[]> {
   return decode(page, (await page.screenshot({ clip: area, scale: 'css' })).toString('base64'));
 }
 
+/** A PNG file in base64 as image data that stays in the page. Large pictures take long to hand over. */
+export const raster = (page: Page, image: string) => page.evaluateHandle(async source => {
+  const picture = new Image();
+  picture.src = `data:image/png;base64,${source}`;
+  await picture.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = picture.width;
+  canvas.height = picture.height;
+  const context = canvas.getContext('2d')!;
+  context.drawImage(picture, 0, 0);
+  return context.getImageData(0, 0, picture.width, picture.height);
+}, image);
+
 /** The pixels of a PNG file in base64. */
 export async function decode(page: Page, image: string): Promise<Pixel[]> {
-  const { width, data } = await page.evaluate(async source => {
-    const picture = new Image();
-    picture.src = `data:image/png;base64,${source}`;
-    await picture.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = picture.width;
-    canvas.height = picture.height;
-    const context = canvas.getContext('2d')!;
-    context.drawImage(picture, 0, 0);
-    return { width: picture.width, data: [...context.getImageData(0, 0, picture.width, picture.height).data] };
-  }, image);
+  const { width, data } = await (await raster(page, image)).evaluate(picture => ({ width: picture.width, data: [...picture.data] }));
   return Array.from({ length: data.length / 4 }, (_, index) => ({
     x: index % width, y: Math.floor(index / width),
     r: data[index * 4]!, g: data[index * 4 + 1]!, b: data[index * 4 + 2]!,

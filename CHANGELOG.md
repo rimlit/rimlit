@@ -17,6 +17,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 ### Fixed
 
 - **Edges no longer light up while the theme changes,** for example on cards, buttons, tabs, fields and switches. In Chrome on phones, surfaces also no longer change before their edges do. At rest, everything looks as before.
+- **Everything fades when the theme changes.** Sliders, progress bars, headings, avatars, alerts, ticks and file buttons changed at once, and stood out on a page that was still fading. In Safari, text in wells and in the navigation no longer comes late.
 
 ## [0.2.0] - 2026-12-24
 

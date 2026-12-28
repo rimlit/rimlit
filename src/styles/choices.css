@@ -24,7 +24,7 @@
   border-radius: 50%;
   background-color: var(--rl-state);
   transform: scale(0);
-  transition: transform .25s var(--rl-ease), background .38s, box-shadow .38s;
+  transition: transform .25s var(--rl-ease), background .38s, box-shadow .38s, border-color .38s;
 }
 .rimlit .rl-check::before {
   --rl-stroke: max(2px, calc(.145rem * var(--rl-scale, 1))); /* Browsers round lines down. Below 2px, only 1px would be left. */

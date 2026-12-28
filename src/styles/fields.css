@@ -31,6 +31,7 @@
 }
 .rimlit .rl-entry:has(select) { cursor: default; }
 .rimlit .rl-entry:not(:has(> .rl-icon)) { grid-template-columns: minmax(0, 1fr); }
+.rimlit .rl-entry :is(.rl-icon, span, input, select, textarea) { transition: color .3s; }
 .rimlit .rl-entry > .rl-icon { grid-row: 1 / 3; color: var(--rl-muted); stroke-width: 1.5; }
 .rimlit .rl-entry > span { grid-column: -2 / -1; font-size: var(--rl-control-note, .825rem); color: var(--rl-muted); line-height: 1.3; }
 .rimlit .rl-entry :is(input, select, textarea) {

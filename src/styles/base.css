@@ -1,8 +1,16 @@
 .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-field > *, .rl-tabs > *, .rl-nav > *, .rl-theme-rocker > *) { box-sizing: border-box; }
-.rimlit :where(.rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-card, .rl-well, .rl-nav, .rl-tabs, .rl-dialog, .rl-disc, .rl-badge) {
-  /* Shadows fade as fast as the surface under them when the theme changes. */
-  transition: box-shadow .38s, background-color .38s, color .3s, transform .18s var(--rl-ease);
-}
+/*
+ * Everything fades when the theme changes, and shadows as fast as the surface under them. A part without a text
+ * colour of its own must not name `color` here: Safari would start again in every frame, and the text would come
+ * too late. The rule for those parts comes first, because a well can also be `rl-muted`. motion.css has the parts of
+ * native controls.
+ */
+.rimlit :where(.rl-well, .rl-nav, .rl-tabs, .rl-alert, .rl-progress) { transition: box-shadow .38s, background-color .38s; }
+.rimlit :where(
+  .rl-button, .rl-theme, .rl-tabs > *, .rl-burger, .rl-card, .rl-dialog, .rl-disc, .rl-badge, .rl-avatar,
+  .rl-title, .rl-heading, .rl-muted, .rl-brand, .rl-error
+) { transition: box-shadow .38s, background-color .38s, color .3s, transform .18s var(--rl-ease); }
+.rimlit :where(.rl-divider, .rl-details) { transition: border-color .38s; }
 /*
  * The colours that others are derived from. Registered, so that the browser has already chosen between
  * the two halves of a light-dark() value. Older browsers cannot derive a colour from both.

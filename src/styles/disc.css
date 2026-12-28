@@ -11,8 +11,8 @@
   background: var(--rl-face);
   box-shadow:
     inset .45rem .45rem 1.1rem var(--rl-dim),
-    inset -.45rem -.45rem 1.1rem calc(-3.6rem * var(--rl-night)) light-dark(var(--rl-light), transparent),
-    inset -.45rem -.45rem 1.1rem calc(-3.6rem * (1 - var(--rl-night))) light-dark(transparent, var(--rl-light));
+    inset -.45rem -.45rem 1.1rem calc(-4.5rem * var(--rl-night)) light-dark(var(--rl-light), transparent),
+    inset -.45rem -.45rem 1.1rem calc(-4.5rem * (1 - var(--rl-night))) light-dark(transparent, var(--rl-light));
   border-radius: 50%;
 }
 .rimlit .rl-disc::before {
@@ -38,7 +38,7 @@
   stroke-linecap: round;
   stroke-dasharray: 18 100;
   animation: rl-spin 9s linear infinite;
-  transition: stroke-dasharray .65s var(--rl-ease);
+  transition: stroke-dasharray .65s var(--rl-ease), stroke .38s;
 }
 .rimlit .rl-disc[aria-pressed="true"] .rl-ring { stroke-dasharray: 100 100; }
 .rimlit .rl-disc[aria-pressed="true"] .rl-icon { color: var(--rl-state); }
