@@ -61,6 +61,8 @@ for (const width of [340, 680, 1080]) {
   test(`the small buttons and the tiles stay on one line each (${width} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/gallery/index.html');
+    // Linux draws the three labels 8 px wider than Windows. Without the tight letter spacing, they are that wide here too.
+    await page.addStyleTag({ content: '.gallery .example .rl-small, .gallery .example .rl-well { letter-spacing: 0; }' });
     for (const row of ['#buttons .rl-row:has(> :disabled)', '#dense .rl-grid']) {
       const tops = await page.locator(`${row} > *`).evaluateAll(all => all.map(part => Math.round(part.getBoundingClientRect().top)));
       expect(tops, row).toHaveLength(3);

@@ -102,7 +102,7 @@ body { margin: 0; }
 .gallery [data-example] > * { min-width: 0; }
 .gallery #buttons [data-example] .rl-row { justify-content: space-between; }
 .gallery #buttons [data-example] .rl-row:first-child .rl-button { flex: 1; padding-inline: .9rem; }
-.gallery #buttons [data-example] .rl-row:last-child { column-gap: .6rem; }
+.gallery #buttons [data-example] .rl-row:last-child { column-gap: .25rem; } /* The least. The row spreads them out. */
 .gallery .wide { grid-column: span 2; }
 .gallery .full { grid-column: 1 / -1; min-height: auto; } /* As wide as the page, like a real navbar. */
 .gallery .full .rl-nav { padding-block: .4rem .8rem; }
@@ -239,7 +239,7 @@ body { margin: 0; }
   .gallery .filter .rl-control { font-size: 1rem; }
   .gallery .example { --rl-padding: clamp(1.35rem,6.5vw,2rem); }
   .gallery #buttons [data-example] { width: min(100%,20rem); align-self: center; }
-  .gallery #buttons .rl-row { column-gap: .6rem !important; }
+  .gallery #buttons .rl-row:not(:last-child) { column-gap: .6rem !important; }
   .gallery .aside li { grid-template-columns: 1fr; }
   .gallery footer { gap: .65rem; }
   .gallery footer nav { order: -1; width: 100%; } /* The two short texts then share a line. */
