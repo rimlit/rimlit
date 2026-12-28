@@ -1,9 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../fixtures/mount.js';
+import { painted } from '../fixtures/pixels.js';
 
 const LIGHT = 'rgb(231, 229, 225)';
 const DARK = 'rgb(27, 28, 33)';
 const SWITCH = '<button type="button" class="rl-theme" data-rl-theme aria-label="Dark mode"></button>';
+
+/** Compares the colour and not how the browser writes it. */
+const expectSurface = (page: Page, selector: string, colour: string) =>
+  expect.poll(async () => `rgb(${Object.values(await painted(page, selector, 'background-color')).join(', ')})`).toBe(colour);
 
 /** Records every theme event that reaches the document. */
 const recordEvents = (page: Page) => page.evaluate(() => {
@@ -19,24 +24,24 @@ for (const [device, colour, other, otherColour] of [['light', LIGHT, 'dark', DAR
 
     test('a region without data-theme follows the device, with styles alone', async ({ page }) => {
       await mount(page, '', { load: 'none' });
-      await expect(page.locator('body')).toHaveCSS('background-color', colour);
+      await expectSurface(page, 'body', colour);
       await page.emulateMedia({ colorScheme: other });
-      await expect(page.locator('body')).toHaveCSS('background-color', otherColour);
+      await expectSurface(page, 'body', otherColour);
     });
 
     test('data-theme wins over the device', async ({ page }) => {
       await mount(page, '', { body: `data-theme="${other}"`, load: 'none' });
-      await expect(page.locator('body')).toHaveCSS('background-color', otherColour);
+      await expectSurface(page, 'body', otherColour);
     });
 
     test('data-theme="system" follows the device inside a region with a fixed theme', async ({ page }) => {
       await mount(page, '<section class="rimlit" data-theme="system">Inner</section>', { body: `data-theme="${other}"` });
-      await expect(page.locator('section')).toHaveCSS('background-color', colour);
+      await expectSurface(page, 'section', colour);
     });
 
     test('a nested region without data-theme takes the theme around it', async ({ page }) => {
       await mount(page, `<section class="rimlit">${SWITCH}</section>`, { body: `data-theme="${other}"` });
-      await expect(page.locator('section')).toHaveCSS('background-color', otherColour);
+      await expectSurface(page, 'section', otherColour);
       await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', String(other === 'dark'));
     });
 
@@ -56,20 +61,20 @@ for (const [device, colour, other, otherColour] of [['light', LIGHT, 'dark', DAR
       await mount(page, SWITCH);
       await page.getByRole('switch').click();
       await expect(page.locator('body')).toHaveAttribute('data-theme', other);
-      await expect(page.locator('body')).toHaveCSS('background-color', otherColour);
+      await expectSurface(page, 'body', otherColour);
       await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', String(other === 'dark'));
     });
 
     test('setTheme can return to the device setting', async ({ page }) => {
       await mount(page, SWITCH, { body: `data-theme="${other}"` });
       await page.evaluate(() => window.Rimlit.setTheme(document.body, 'system'));
-      await expect(page.locator('body')).toHaveCSS('background-color', colour);
+      await expectSurface(page, 'body', colour);
       await expect(page.getByRole('switch')).toHaveAttribute('aria-checked', String(device === 'dark'));
     });
 
     test('one light-dark() rule customises both themes', async ({ page }) => {
       await mount(page, '', { head: '<style>.rimlit { --rl-surface: light-dark(rgb(250, 250, 250), rgb(10, 10, 10)); }</style>' });
-      await expect(page.locator('body')).toHaveCSS('background-color', device === 'light' ? 'rgb(250, 250, 250)' : 'rgb(10, 10, 10)');
+      await expectSurface(page, 'body', device === 'light' ? 'rgb(250, 250, 250)' : 'rgb(10, 10, 10)');
     });
   });
 }

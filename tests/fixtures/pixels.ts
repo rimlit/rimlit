@@ -50,6 +50,15 @@ export const isOrange = ({ r, g, b }: Pixel) => r > 200 && g < 130 && b < 100;
 export const isDarkInk = ({ r, g, b }: Pixel) => r + g + b < 300;
 export const average = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 
+/** Any CSS colour as the browser paints it. */
+export const painted = (page: Page, selector: string, property: string, pseudo?: string) => page.locator(selector).first().evaluate((element, [name, part]) => {
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  canvas.fillStyle = getComputedStyle(element, part).getPropertyValue(name!);
+  canvas.fillRect(0, 0, 1, 1);
+  const [r, g, b] = canvas.getImageData(0, 0, 1, 1).data;
+  return { r: r!, g: g!, b: b! };
+}, [property, pseudo]);
+
 /** WCAG contrast ratio. */
 export function contrast(a: Omit<Pixel, 'x' | 'y'>, b: Omit<Pixel, 'x' | 'y'>): number {
   const luminance = (colour: Omit<Pixel, 'x' | 'y'>) => {

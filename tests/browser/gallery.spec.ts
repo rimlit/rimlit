@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { expect, test, type Locator } from '@playwright/test';
+import { painted } from '../fixtures/pixels.js';
 
 /** The text colour as red, green and blue, whatever notation the browser reports. */
 const textColour = (locator: Locator) => locator.evaluate(element => {
@@ -196,7 +197,7 @@ test('the gallery opens without a server', async ({ page, browserName }) => {
   await page.goto(new URL('../../gallery/index.html', import.meta.url).href);
   await page.getByRole('tab', { name: 'Theme' }).click();
   await expect(page.locator('#theme')).toBeVisible();
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(231, 229, 225)');
+  expect(await painted(page, 'body', 'background-color')).toEqual({ r: 231, g: 229, b: 225 });
   expect(problems).toEqual([]);
 });
 

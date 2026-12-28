@@ -1,20 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../fixtures/mount.js';
-import { boxOf, contrast, pixels, type Pixel } from '../fixtures/pixels.js';
+import { boxOf, contrast, painted, pixels, type Pixel } from '../fixtures/pixels.js';
 
 const WHITE = { r: 255, g: 255, b: 255 };
 const INK = { r: 40, g: 23, b: 19 };
 const SAVE = '<button class="rl-button rl-primary">Save</button>';
 const BAR = '<progress class="rl-progress" aria-label="Bar" value="50" max="100" style="width: 200px"></progress>';
-
-/** Any CSS colour as the browser paints it. */
-const painted = (page: Page, selector: string, property: string, pseudo?: string) => page.locator(selector).first().evaluate((element, [name, part]) => {
-  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-  canvas.fillStyle = getComputedStyle(element, part).getPropertyValue(name!);
-  canvas.fillRect(0, 0, 1, 1);
-  const [r, g, b] = canvas.getImageData(0, 0, 1, 1).data;
-  return { r: r!, g: g!, b: b! };
-}, [property, pseudo]);
 
 /** The filled half of the bar, from its upper to its lower edge. */
 async function barColumn(page: Page): Promise<Pixel[]> {

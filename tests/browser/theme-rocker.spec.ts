@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { finish, freeze, picturesWhileBusy } from '../fixtures/fade.js';
 import { ICON, mount } from '../fixtures/mount.js';
 import { boxOf, contrast, decode, pixels } from '../fixtures/pixels.js';
 
@@ -298,11 +299,10 @@ for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
     await (after === 'dark' ? moon : sun)(page).evaluate((button: HTMLElement) => button.click());
     const moments: [number, Awaited<ReturnType<typeof drawn>>][] = [];
     for (const time of [20, 60, 120, 200, 300]) {
-      // Every movement stands still at the same moment, so that it can be measured.
-      await page.evaluate(moment => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = moment; }), time);
+      await freeze(page, time);
       moments.push([time, await drawn()]);
     }
-    await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+    await finish(page);
     const end = await drawn();
     for (const [time, values] of moments) {
       const [surface, ...parts] = values.map((value, index) => (value - start[index]!) / (end[index]! - start[index]!)) as [number, number, number, number];
@@ -341,10 +341,10 @@ for (const [name, body, change] of [
     else await (change === 'dark' ? moon : sun)(page).evaluate((button: HTMLElement) => button.click());
     const moments: [number, Awaited<ReturnType<typeof edges>>][] = [];
     for (const time of [40, 80, 120, 160, 200, 260, 320]) {
-      await page.evaluate(moment => document.getAnimations().forEach(animation => { animation.pause(); animation.currentTime = moment; }), time);
+      await freeze(page, time);
       moments.push([time, await edges()]);
     }
-    await page.evaluate(() => document.getAnimations().forEach(animation => animation.finish()));
+    await finish(page);
     const after = await edges();
     for (const [time, edge] of moments) {
       for (const part of ['crease', 'top'] as const) {
@@ -367,32 +367,13 @@ for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await mount(page, ROCKER, { body: `data-theme="${before}"`, head: '<style>.rl-icon { visibility: hidden; }</style>' });
     const box = await boxOf(rocker(page));
-    const pictures: string[] = [];
-    const browser = await page.context().newCDPSession(page);
-    browser.on('Page.screencastFrame', ({ data, sessionId }) => {
-      if (data !== pictures.at(-1)) pictures.push(data);
-      void browser.send('Page.screencastFrameAck', { sessionId });
-    });
-    await browser.send('Page.startScreencast', { format: 'png' });
-    await expect.poll(() => pictures.length).toBeGreaterThan(0);
-    await page.evaluate(() => document.addEventListener('rl-themechange', () => {
-      let frames = 0;
-      const block = () => {
-        if (++frames < 4) return void requestAnimationFrame(block);
-        for (const end = performance.now() + 250; performance.now() < end;);
-        document.body.dataset.blocked = '';
-      };
-      requestAnimationFrame(block);
-    }));
     // Held for a moment, as by a finger.
-    await (after === 'dark' ? moon : sun)(page).hover();
-    await page.mouse.down();
-    await page.waitForTimeout(80);
-    await page.mouse.up();
-    await expect(page.locator('body')).toHaveAttribute('data-blocked');
-    await page.waitForFunction(() => document.getAnimations().length === 0);
-    await page.waitForTimeout(100);
-    await browser.send('Page.stopScreencast');
+    const pictures = await picturesWhileBusy(page, async () => {
+      await (after === 'dark' ? moon : sun)(page).hover();
+      await page.mouse.down();
+      await page.waitForTimeout(80);
+      await page.mouse.up();
+    });
 
     const drawn = [];
     for (const picture of pictures) {
