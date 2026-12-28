@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { ICON, mount } from '../fixtures/mount.js';
 import { boxOf, contrast, isolate, isOrange, ORANGE, pixels, type Pixel } from '../fixtures/pixels.js';
-import { STATES } from '../fixtures/states.js';
+import { rocker, STATES } from '../fixtures/states.js';
 
 /** The six of the gallery, and extremes that a project might choose. */
 const ACCENTS = { yellow: '#ffd21f', navy: '#3b3fb6', lime: '#00ff00', white: '#ffffff', black: '#000000', coral: 'light-dark(#d93b14, #f15d38)', amber: 'light-dark(#fba307, #fbb136)', fern: 'light-dark(#1d7f3b, #2daf55)', lake: 'light-dark(#226fb3, #489ce9)', iris: 'light-dark(#7043c3, #9f80eb)', rose: 'light-dark(#c2336f, #ea6294)' };
@@ -89,6 +89,37 @@ test('in the dark theme, the lower edge of choices and the theme switch catches 
   }
 });
 
+/** How many pixels of each half stand out from the surface, without its icon, and those of the crease between them. */
+async function edgesOfRocker(page: Page, pressed: 'light' | 'dark' | null, least: number) {
+  await mount(page, rocker(pressed), { head: '<style>.rl-icon { visibility: hidden; }</style>' });
+  const surface = await background(page);
+  const box = await boxOf(page.locator('.rl-theme-rocker'));
+  const strong = (await pixels(page, box)).filter(pixel => contrast(pixel, surface) >= least);
+  const inside = strong.filter(({ x, y }) => x > 1 && x < box.width - 2 && y > 1 && y < box.height - 2);
+  return {
+    left: inside.filter(({ x }) => x < 40).length,
+    right: inside.filter(({ x }) => x > 47).length,
+    crease: new Set(inside.filter(({ x, y }) => x >= 40 && x <= 47 && y > 8 && y < 32).map(({ y }) => y)).size,
+  };
+}
+/** The pressed half has a line all around it. Of the other one, only the crease shows. */
+async function expectEdgesOfRocker(page: Page, least: number) {
+  const [sun, level, moon] = [await edgesOfRocker(page, 'light', least), await edgesOfRocker(page, null, least), await edgesOfRocker(page, 'dark', least)];
+  for (const { crease } of [sun, level, moon]) expect(crease, 'the crease is one line').toBe(23);
+  expect(sun.left).toBeGreaterThan(sun.right + 100);
+  expect(moon.right).toBeGreaterThan(moon.left + 100);
+  expect(Math.abs(level.left - level.right)).toBeLessThan(20);
+
+  // The focus shows on the pressed half as well, which has a line of its own.
+  await mount(page, rocker('light'));
+  const area = await boxOf(page.locator('.rl-theme-rocker'));
+  const plain = await pixels(page, area);
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Light')).toBeFocused();
+  const changed = (await pixels(page, area)).filter((pixel, index) => contrast(pixel, plain[index]!) >= least);
+  expect(changed.length, 'focus').toBeGreaterThan(100);
+}
+
 test.describe('when the device asks for more contrast', () => {
   test.use({ contextOptions: { contrast: 'more', reducedMotion: 'reduce' } });
 
@@ -98,7 +129,7 @@ test.describe('when the device asks for more contrast', () => {
       await mount(page, `<div class="rl-card" style="margin-bottom: 20px">Card</div>${STATES}
         <nav class="rl-nav" style="width: 300px"><button class="rl-burger" aria-label="Menu" data-rl-burger>=</button></nav>`, { body: `data-theme="${theme}"` });
       const surface = await background(page);
-      for (const name of ['card', 'button:not(.rl-quiet):not(.rl-primary)', 'primary', 'quiet', 'square', 'theme', 'burger', 'tabs', 'check', 'radio',
+      for (const name of ['card', 'button:not(.rl-quiet):not(.rl-primary)', 'primary', 'quiet', 'square', 'theme', 'theme-rocker', 'burger', 'tabs', 'check', 'radio',
         'switch', 'control', 'entry', 'progress', 'disc', 'badge', 'avatar', 'alert', 'well']) {
         const box = await isolate(page.locator(`.rl-${name}`).first());
         const edge = await pixels(page, { x: box.x - 1, y: Math.round(box.y + box.height / 2), width: 4, height: 1 });
@@ -133,6 +164,13 @@ test.describe('when the device asks for more contrast', () => {
         expect(Math.max(...inner.map(pixel => contrast(pixel, marks.Check!))), 'tick').toBeGreaterThanOrEqual(3);
       });
     }
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`a theme rocker shows its two halves and which one is pressed (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await expectEdgesOfRocker(page, 3);
+    });
   }
 
   test('the active field has a strong outline', async ({ page }) => {
@@ -184,6 +222,10 @@ test.describe(`in forced colours (${setting})`, () => {
       expect(difference.length).toBeGreaterThan(20);
     });
   }
+
+  test('a theme rocker shows its two halves and which one is pressed', async ({ page }) => {
+    await expectEdgesOfRocker(page, VISIBLE);
+  });
 
   test('a partly selected checkbox is visible', async ({ page }) => {
     await mount(page, '<input type="checkbox" class="rl-check" aria-label="Mixed"><script>document.querySelector("input").indeterminate = true;</script>');

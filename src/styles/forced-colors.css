@@ -12,12 +12,18 @@
     --rl-dome: none;
   }
   .rimlit :is(
-    .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-toast, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-burger,
+    .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-toast, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-theme-rocker, .rl-burger,
     .rl-tabs, .rl-tabs > *, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
   ) { border: 1px solid ButtonText; }
   .rimlit :is([aria-selected="true"], [aria-pressed="true"]) { outline: 2px solid Highlight; }
   .rimlit :is(.rl-theme, .rl-disc)::before { box-sizing: border-box; border: 1px solid ButtonText; }
   .rimlit .rl-theme::before, .rimlit .rl-theme .rl-icon { margin: -1px; } /* The border moved them inwards. */
+  /* A border shows which half is pressed. The outline stays free for the focus. */
+  .rimlit .rl-theme-rocker > :first-child { border-right: 1px solid ButtonText; }
+  .rimlit .rl-theme-rocker > [aria-pressed="true"] { border: 2px solid Highlight; }
+  .rimlit .rl-theme-rocker > [aria-pressed="true"]:not(:focus-visible) { outline: 0; }
+  .rimlit .rl-theme-rocker > :focus-visible { outline: 2px solid ButtonText; outline-offset: -5px; }
+  .rimlit .rl-theme-rocker > *::before { display: none; }
   .rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { border-width: 2px; }
   .rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) { outline-color: CanvasText; }
 

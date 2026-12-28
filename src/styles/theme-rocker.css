@@ -41,7 +41,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  flex: 1;
+  flex: 1 1 50%; /* So that a border on one half does not move the crease. */
   min-width: 0;
   margin: 0;
   padding: 0;
