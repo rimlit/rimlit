@@ -38,7 +38,7 @@ The class has its own name, without `rl-`, because it marks an area and is not a
 - both values of a colour stand next to each other,
 - regions can be nested with different themes.
 
-`light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent. For lengths there is `--rl-night`, which is 0 in the light theme and 1 in the dark one.
+`light-dark()` only accepts colours. Where a shadow has a different shape in each theme, `tokens.css` lists both shapes and makes one of them transparent. For lengths there is `--rl-night`, which is 0 in the light theme and 1 in the dark one. It follows `data-theme` and the device, not `color-scheme`, because CSS cannot turn that into a number in all supported browsers.
 
 ### While the theme changes
 

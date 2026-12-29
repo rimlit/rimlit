@@ -13,6 +13,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 
 ### Changed
 
+- **A fixed theme needs `data-theme`.** If your page only sets `color-scheme` on a region, and the device is set to the other theme, cards, buttons, fields and switches lose their light edges and look flat. The colours stay right. Set `data-theme="light"` or `data-theme="dark"` on the region.
 - **Browsers report the colour of a surface as `color(srgb …)`,** no longer as `rgb(…)`. The colour is the same. You only notice it if your own script or test reads `getComputedStyle(…).backgroundColor`.
 - **The colour in a colour field no longer looks flat.** Its edges are round like those of a button, softer in the dark theme. The middle still shows exactly the chosen colour. In the dark theme, the lower edge of the hollow around it catches a little light.
 - **A few fades take up to a tenth of a second longer:** unticking a checkbox, turning off a switch, and the shadow of the selected tab. Links in the navigation now fade back when the pointer leaves them.

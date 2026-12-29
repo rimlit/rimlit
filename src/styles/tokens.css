@@ -1,7 +1,8 @@
 /*
  * Theme. `color-scheme` decides which half of every light-dark() value applies.
  * Only the outermost region follows the device by itself. A nested region inherits.
- * light-dark() only accepts colours. --rl-night says the same as a number, for lengths.
+ * light-dark() only accepts colours. --rl-night says the same as a number, for lengths. It follows data-theme and the
+ * device, not `color-scheme`: with that alone, the light edges are out of sight when the device has the other theme.
  */
 .rimlit:where(:not(.rimlit *)),
 .rimlit[data-theme="system"] { color-scheme: light dark; --rl-night: 0; }

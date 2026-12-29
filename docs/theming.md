@@ -76,6 +76,16 @@ With a colour of your own, check that switches, ticks and sliders are visible en
 
 Following the device works without the script.
 
+For a fixed theme, set `data-theme="light"` or `data-theme="dark"` on the region. `color-scheme` alone is not enough: the colours change, but the light edges still follow the device. If it is set to the other theme, cards, buttons, fields and switches look flat.
+
+```html
+<!-- Wrong: the light edges follow the device -->
+<main class="rimlit" style="color-scheme: dark">…</main>
+
+<!-- Right -->
+<main class="rimlit" data-theme="dark">…</main>
+```
+
 To give a property different values in each theme, use the CSS function `light-dark()`:
 
 ```css
