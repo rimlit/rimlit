@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
     targets: { chrome: version(111), edge: version(111), firefox: version(111), safari: version(16, 4), ios_saf: version(16, 4) },
   });
   await page.route('**/dist/rimlit.css', route => route.fulfill({ contentType: 'text/css', body: Buffer.from(code) }));
-  await page.setViewportSize({ width: 960, height: 1380 });
+  await page.setViewportSize({ width: 960, height: 1480 });
 });
 
 for (const [name, body] of [

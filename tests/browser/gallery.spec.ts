@@ -16,7 +16,7 @@ test('every card has its code button at the same place and size', async ({ page 
     const [outer, icon] = [card, card.querySelector('.inspect .rl-icon')!].map(element => element.getBoundingClientRect());
     return `${Math.round(outer!.right - icon!.right)} from the edge, ${Math.round(icon!.width)} wide`;
   }));
-  expect(icons).toHaveLength(13);
+  expect(icons).toHaveLength(14);
   expect(new Set(icons).size).toBe(1);
 });
 
@@ -167,6 +167,17 @@ test('search filters the components', async ({ page }) => {
   await expect(page.locator('.example:visible h2')).toHaveText(['Accordion']);
 });
 
+test('the segmented control has a card of its own, and its choices do not disturb each other', async ({ page }) => {
+  await page.goto('/gallery/index.html');
+  await page.getByLabel('Search components').fill('segmented');
+  await expect(page.locator('.example:visible h2')).toHaveText(['Segmented control']);
+  const chosen = () => page.locator('#segments [data-example]').getByRole('radio', { checked: true }).evaluateAll(all => all.map(radio => (radio as HTMLInputElement).value));
+  const before = await chosen();
+  expect(before).toHaveLength(await page.locator('#segments').getByRole('radiogroup').count());
+  await page.locator('#segments').getByText('Night mix').click();
+  expect(await chosen()).toEqual(['nightmix', ...before.slice(1)]);
+});
+
 test('the theme editor changes the page and its CSS', async ({ page }) => {
   await page.goto('/gallery/index.html');
   await page.getByRole('tab', { name: 'Theme' }).click();
@@ -294,7 +305,7 @@ test('the brand leads back to the start', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'Components' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#library')).toBeVisible();
   await expect(page.getByLabel('Search components')).toHaveValue('');
-  await expect(page.locator('.example:visible')).toHaveCount(13);
+  await expect(page.locator('.example:visible')).toHaveCount(14);
 
   // A click by Playwright scrolls to the link first. This one arrives while the page is scrolled down.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

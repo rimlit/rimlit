@@ -18,6 +18,7 @@ const TOOLBAR = `<div class="rl-row toolbar">
   <button class="rl-button rl-square" aria-label="Square">${ICON}</button>
   <button class="rl-burger" aria-label="Menu">${ICON}</button>
   <div class="rl-tabs" role="tablist" aria-label="Tabs"><button role="tab" aria-selected="true">One</button><button role="tab" aria-selected="false">Two</button></div>
+  <div class="rl-segments" role="radiogroup" aria-label="Segments"><label><input type="radio" name="segments" checked> One</label><label><input type="radio" name="segments"> Two</label></div>
   ${['text', 'search', 'date', 'file', 'color'].map(type => `<input class="rl-control" type="${type}" aria-label="${type}" style="width: 14rem">`).join('')}
   <select class="rl-control" aria-label="Select" style="width: 10rem"><option>Option</option></select>
   <label class="rl-entry" style="width: 14rem">${ICON}<span>Name</span><input value="Alex"></label>

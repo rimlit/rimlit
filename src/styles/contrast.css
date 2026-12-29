@@ -20,7 +20,7 @@
   }
   .rimlit :is(
     .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-theme-rocker, .rl-burger,
-    .rl-tabs, .rl-tabs > [aria-selected="true"], .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
+    .rl-tabs, .rl-tabs > [aria-selected="true"], .rl-segments, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
   ) { border: 1px solid var(--rl-text); }
   .rimlit :is(.rl-control, .rl-entry input)[type="file"]::file-selector-button { border: 1px solid var(--rl-text); }
   .rimlit :is(.rl-control, .rl-entry input)[type="color"] { --rl-bead: none; }
@@ -40,6 +40,8 @@
   .rimlit .rl-theme-rocker > [aria-pressed="true"] { border: 2px solid var(--rl-text); }
   .rimlit .rl-theme-rocker > :focus-visible { outline-offset: -5px; } /* Inside the line of the pressed half, not on top of it. */
   .rimlit .rl-theme-rocker > *::before { display: none; }
+  .rimlit .rl-segments::before { border: 2px solid var(--rl-text); }
+  .rimlit .rl-segments input { outline-offset: -5px; }
   .rimlit .rl-range::-webkit-slider-runnable-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
   .rimlit .rl-range::-moz-range-track { box-sizing: border-box; border: 1px solid var(--rl-text); }
   .rimlit .rl-range::-webkit-slider-thumb { margin-top: calc(-.39rem * var(--rl-scale, 1) - 1px); }

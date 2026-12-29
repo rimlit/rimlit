@@ -23,7 +23,7 @@ The Theme tab in the gallery lets you try values, including an accent colour of 
 | `--rl-font` | Inter, then the system font | Font family |
 | `--rl-ease` | `cubic-bezier(.3, 0, .2, 1)` | Character of movements |
 | `--rl-surface` | light `#e7e5e1`, dark `#1b1c21` | Background, and the colour of all surfaces |
-| `--rl-high` | light `#eeece8`, dark `#24252a` | Slightly lighter surface: badges, alerts, selected tab, theme rocker, current row of a dropdown |
+| `--rl-high` | light `#eeece8`, dark `#24252a` | Slightly lighter surface: badges, alerts, selected tab, chosen segment, theme rocker, current row of a dropdown |
 | `--rl-text` | light `#292627`, dark `#eeeff1` | Text |
 | `--rl-muted` | light `#686461`, dark `#adaeb4` | Secondary text |
 | `--rl-danger` | light `#be241f`, dark `#f7655e` | Errors |

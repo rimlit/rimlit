@@ -21,7 +21,7 @@ The example [Fieldbook](../examples/fieldbook/index.html) grows with this list. 
 ### Then: filter and refine
 
 1. **Popover,** for example with filters
-2. **Segmented control, filter chips, breadcrumb**
+2. **Filter chips, breadcrumb**
 3. **Date range** from two linked date fields
 4. **Drawer** at the side, based on the dialog
 5. **Short message with "Undo", and kinds of alerts**

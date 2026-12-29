@@ -9,7 +9,7 @@ Every component can be hidden with `hidden` and, if it is a control, switched of
 - Layout and surfaces: [layout](#layout), [card and well](#card-and-well), [text](#text), [link](#link), [badge and avatar](#badge-and-avatar), [icon](#icon)
 - Actions: [button](#button), [toggle button](#toggle-button), [theme switch](#theme-switch), [theme rocker](#theme-rocker)
 - Navigation: [navbar](#navbar), [tabs](#tabs), [accordion](#accordion)
-- Forms: [fields](#fields), [choices](#choices), [range](#range)
+- Forms: [fields](#fields), [choices](#choices), [segmented control](#segmented-control), [range](#range)
 - Feedback: [progress](#progress), [status ring](#status-ring), [alert](#alert), [dialog](#dialog), [short message](#short-message)
 
 ## Layout
@@ -45,7 +45,7 @@ Every component can be hidden with `hidden` and, if it is a control, switched of
 </section>
 ```
 
-- Buttons, fields, dropdowns and tabs all have the same height of 36 px, so they line up in a toolbar. `rl-small` stays a step smaller.
+- Buttons, fields, dropdowns, tabs and segmented controls all have the same height of 36 px, so they line up in a toolbar. `rl-small` stays a step smaller.
 - The label of an `rl-entry` stands in front of the value and takes half of the width at most. A longer one wraps. For long labels or values, use an `rl-field` with a label above.
 - On touch screens, controls keep their normal size, because fingers need it. Text, spacing and the corners of cards get smaller.
 - Inside a compact part, there is no way back to the normal size. Put the class on the parts that need it instead.
@@ -297,6 +297,30 @@ Files and colours use the same classes. The words in a file field and the window
 ```
 
 A partly selected checkbox shows a dash. The browser only allows setting this from a script: `checkbox.indeterminate = true`.
+
+## Segmented control
+
+One of a few equal options, such as two units or a period. The raised plate slides to the chosen option, and no side looks switched off.
+
+```html
+<div class="rl-segments" role="radiogroup" aria-label="Version">
+  <label><input type="radio" name="version" value="original" checked> Original</label>
+  <label><input type="radio" name="version" value="nightmix"> Night mix</label>
+</div>
+```
+
+These are ordinary radio buttons. The arrow keys, forms, `required` and `disabled` work without the script, and your application listens to `change`. Every segmented control on a page needs a `name` of its own.
+
+- Use it for two to four options with short labels. All of them are equally wide. With more than six, there is no plate.
+- It is as wide as its labels need. With `style="width: 100%"` it fills the space.
+- When space runs out, labels wrap, and very long words are broken. `&shy;` in a word says where.
+
+When to use what:
+
+- **Segmented control:** one of two to four equal options, all visible at once.
+- **[Switch](#choices):** on or off, for a single setting.
+- **[Tabs](#tabs):** to show another part of the page. They do not choose a value.
+- **[Radio buttons](#choices):** more options, or labels that need more than a word or two. For a long list, use a [dropdown](#fields).
 
 ## Range
 

@@ -7,6 +7,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Before 1.0.0, a 
 
 ### Added
 
+- **A segmented control for choosing one of a few equal options,** such as "Day / Week / Month" or "°C / °F". A raised plate slides to the chosen one. It is made of ordinary radio buttons, so forms and the keyboard work without the script. Use the class `rl-segments`.
 - **A theme rocker for system, light and dark.** It works like a light switch with a third position: press the sun or the moon, and press the same side again to follow the device. Use the class `rl-theme-rocker`. The theme switch stays as it is.
 - **`data-rl-theme="light"` and `data-rl-theme="dark"`** on a button choose that theme. Without a value, the attribute still switches between the two.
 

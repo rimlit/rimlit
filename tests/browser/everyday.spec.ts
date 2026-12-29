@@ -6,10 +6,11 @@ import { boxOf } from '../fixtures/pixels.js';
 test.use({ contextOptions: { reducedMotion: 'reduce' }, colorScheme: 'light' });
 
 test('hidden hides every component', async ({ page }) => {
-  const classes = ['stack', 'row', 'grid', 'card', 'well', 'title', 'badge', 'avatar', 'button', 'theme', 'theme-rocker', 'nav', 'brand', 'links', 'tabs', 'panel',
+  const classes = ['stack', 'row', 'grid', 'card', 'well', 'title', 'badge', 'avatar', 'button', 'theme', 'theme-rocker', 'nav', 'brand', 'links', 'tabs', 'segments', 'panel',
     'details', 'field', 'choice', 'check', 'radio', 'switch', 'range', 'progress', 'disc', 'alert', 'entry', 'control'];
   await mount(page, `${classes.map(name => `<div class="rl-${name}" hidden>${name}</div>`).join('')}
-    <div class="rl-tabs" role="tablist" aria-label="Tabs"><button role="tab">One</button><button role="tab" id="tab" hidden>Two</button></div>`);
+    <div class="rl-tabs" role="tablist" aria-label="Tabs"><button role="tab">One</button><button role="tab" id="tab" hidden>Two</button></div>
+    <div class="rl-segments"><label>One</label><label id="segment" hidden>Two</label></div>`);
   const visible = await page.locator('[hidden]').evaluateAll(elements => elements.filter(element => getComputedStyle(element).display !== 'none').map(({ className, id }) => className || id));
   expect(visible).toEqual([]);
 });

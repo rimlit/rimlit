@@ -8,7 +8,7 @@ test.use({ contextOptions: { reducedMotion: 'reduce' }, launchOptions: { args: [
  * Tall enough for all states. A full-page screenshot would resize the window instead, and Chromium
  * then forgets a part of the forced colours it was told to imitate.
  */
-const SHEET = { width: 960, height: 1380 };
+const SHEET = { width: 960, height: 1480 };
 
 for (const theme of ['light', 'dark'] as const) {
   for (const [name, compact] of [['', false], ['compact-', true]] as const) {

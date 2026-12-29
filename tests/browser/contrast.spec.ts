@@ -123,6 +123,26 @@ async function expectEdgesOfRocker(page: Page, least: number) {
   expect(changed.length, 'focus').toBeGreaterThan(100);
 }
 
+/** Two options that are alike, one of them chosen. A clear mark shows which one, and another one where the focus is. */
+async function expectChosenSegment(page: Page, least: number) {
+  await mount(page, `<div class="rl-segments" role="radiogroup" aria-label="Choice" style="width: 240px">
+    <label><input type="radio" name="a" checked> Same</label><label><input type="radio" name="a"> Same</label></div>`);
+  const surface = await background(page);
+  const [on, off] = [await boxOf(page.locator('label').first()), await boxOf(page.locator('label').last())];
+  const strong = async (box: typeof on) => (await pixels(page, box)).filter(pixel => contrast(pixel, surface) >= least).length;
+  expect(await strong(on), 'chosen').toBeGreaterThan(await strong(off) + 300);
+  // The text can be read, on the plate too.
+  for (const box of [on, off]) {
+    const inner = await pixels(page, { x: box.x + 35, y: box.y + 8, width: box.width - 70, height: box.height - 16 });
+    expect(Math.max(...inner.map(pixel => contrast(pixel, inner[0]!)))).toBeGreaterThanOrEqual(least);
+  }
+  const plain = await pixels(page, on);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('radio').first()).toBeFocused();
+  const changed = (await pixels(page, on)).filter((pixel, index) => contrast(pixel, plain[index]!) >= least);
+  expect(changed.length, 'focus').toBeGreaterThan(200);
+}
+
 test.describe('when the device asks for more contrast', () => {
   test.use({ contextOptions: { contrast: 'more', reducedMotion: 'reduce' } });
 
@@ -132,7 +152,7 @@ test.describe('when the device asks for more contrast', () => {
       await mount(page, `<div class="rl-card" style="margin-bottom: 20px">Card</div>${STATES}
         <nav class="rl-nav" style="width: 300px"><button class="rl-burger" aria-label="Menu" data-rl-burger>=</button></nav>`, { body: `data-theme="${theme}"` });
       const surface = await background(page);
-      for (const name of ['card', 'button:not(.rl-quiet):not(.rl-primary)', 'primary', 'quiet', 'square', 'theme', 'theme-rocker', 'burger', 'tabs', 'check', 'radio',
+      for (const name of ['card', 'button:not(.rl-quiet):not(.rl-primary)', 'primary', 'quiet', 'square', 'theme', 'theme-rocker', 'burger', 'tabs', 'segments', 'check', 'radio',
         'switch', 'control', 'entry', 'progress', 'disc', 'badge', 'avatar', 'alert', 'well']) {
         const box = await isolate(page.locator(`.rl-${name}`).first());
         const edge = await pixels(page, { x: box.x - 1, y: Math.round(box.y + box.height / 2), width: 4, height: 1 });
@@ -173,6 +193,13 @@ test.describe('when the device asks for more contrast', () => {
     test(`a theme rocker shows its two halves and which one is pressed (${theme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
       await expectEdgesOfRocker(page, 3);
+    });
+  }
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`a segmented control shows clearly what is chosen (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await expectChosenSegment(page, 3);
     });
   }
 
@@ -228,6 +255,10 @@ test.describe(`in forced colours (${setting})`, () => {
 
   test('a theme rocker shows its two halves and which one is pressed', async ({ page }) => {
     await expectEdgesOfRocker(page, VISIBLE);
+  });
+
+  test('a segmented control shows clearly what is chosen', async ({ page }) => {
+    await expectChosenSegment(page, VISIBLE);
   });
 
   test('a partly selected checkbox is visible', async ({ page }) => {

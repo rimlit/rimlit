@@ -214,7 +214,7 @@ body { margin: 0; }
 .gallery #starter-code { max-height: none; }
 @media (max-width: 67rem) {
   .gallery .examples { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .gallery #details { grid-column: span 1; }
+  .gallery #details { grid-column: 1 / -1; min-height: auto; }
   .gallery .wide { min-height: auto; } /* Alone in its row, so there is no neighbour to be as tall as. */
   .gallery .editor, .gallery .guide { gap: 2.4rem; }
   .gallery .mast .rl-tabs > button { padding-inline: 1rem; min-width: 0; }

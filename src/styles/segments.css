@@ -1,0 +1,89 @@
+/*
+ * One of a few equal options, made of ordinary radio buttons. One raised plate lies on the sunk track, under the
+ * chosen option.
+ *
+ * The plate starts under the first option, as wide as one of --rl-count. From there it moves by its own width,
+ * --rl-slot times. While nothing is chosen there is no plate, so the first choice does not slide in from the side.
+ */
+.rimlit .rl-segments {
+  --rl-edge: calc(.28rem * var(--rl-scale, 1));
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: fit-content;
+  max-width: 100%;
+  border-radius: calc(1.55rem * var(--rl-scale, 1)); /* As tabs. */
+  padding: var(--rl-edge);
+  background: var(--rl-face);
+  box-shadow: var(--rl-inset);
+}
+.rimlit .rl-segments > * {
+  position: relative; /* Above the plate. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(var(--rl-height, 3.06rem) - 2 * var(--rl-edge)); /* What is left of the height inside the padding. */
+  padding: var(--rl-slim, .6rem) calc(.4rem * var(--rl-scale, 1));
+  border-radius: calc(1.27rem * var(--rl-scale, 1));
+  font: 600 var(--rl-control-text, .92rem)/1.3 var(--rl-font);
+  letter-spacing: var(--rl-control-track, -.03em);
+  text-align: center;
+  color: var(--rl-muted);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
+}
+/* The rest of the space beside the text. When it gets narrow, this goes first, before any word has to break. */
+.rimlit .rl-segments > *::before, .rimlit .rl-segments > *::after { content: ""; width: calc(.85rem * var(--rl-scale, 1)); flex-shrink: 99999; }
+.rimlit .rl-segments > :has(:checked) { color: var(--rl-text); }
+.rimlit .rl-segments > :has(:disabled) { opacity: .48; cursor: not-allowed; }
+/* The radio button covers its segment without being seen. So all of it can be pressed, and the focus shows around it. */
+.rimlit .rl-segments input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: inherit;
+  outline-offset: -2px;
+}
+
+/*
+ * The guide recommends up to four options. The rules cover two more, in case an application adds some. With seven there
+ * is no plate, rather than one in the wrong place.
+ */
+.rimlit .rl-segments:has(> :nth-child(2 of :not([hidden]))) { --rl-count: 2; }
+.rimlit .rl-segments:has(> :nth-child(3 of :not([hidden]))) { --rl-count: 3; }
+.rimlit .rl-segments:has(> :nth-child(4 of :not([hidden]))) { --rl-count: 4; }
+.rimlit .rl-segments:has(> :nth-child(5 of :not([hidden]))) { --rl-count: 5; }
+.rimlit .rl-segments:has(> :nth-child(6 of :not([hidden]))) { --rl-count: 6; }
+.rimlit .rl-segments:has(> :nth-child(2 of :not([hidden])) > :checked) { --rl-slot: 1; }
+.rimlit .rl-segments:has(> :nth-child(3 of :not([hidden])) > :checked) { --rl-slot: 2; }
+.rimlit .rl-segments:has(> :nth-child(4 of :not([hidden])) > :checked) { --rl-slot: 3; }
+.rimlit .rl-segments:has(> :nth-child(5 of :not([hidden])) > :checked) { --rl-slot: 4; }
+.rimlit .rl-segments:has(> :nth-child(6 of :not([hidden])) > :checked) { --rl-slot: 5; }
+.rimlit .rl-segments:has(> :nth-child(7 of :not([hidden])))::before { display: none; }
+/*
+ * `:not([hidden])` alone, outside of :nth-child(), is also what makes Chrome look again when an option is hidden later.
+ * With the rules above only, it would leave the plate where it was.
+ */
+.rimlit .rl-segments:where(:has(> :not([hidden]) > :checked))::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute; /* Not in a column of the grid: Chrome would lose it on paper, and in a text with columns. */
+  inset-block: var(--rl-edge);
+  inset-inline-start: var(--rl-edge);
+  width: calc((100% - 2 * var(--rl-edge)) / var(--rl-count, 1));
+  border-radius: calc(1.27rem * var(--rl-scale, 1));
+  background-color: var(--rl-face-high);
+  box-shadow: var(--rl-thumb);
+  transform: translateX(calc(100% * var(--rl-slot, 0) * var(--rl-flip, 1)));
+  transition: transform .28s var(--rl-ease), background-color .38s, box-shadow .38s;
+}
+.rimlit .rl-segments:has(:checked:disabled)::before { opacity: .48; }

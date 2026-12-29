@@ -4,6 +4,10 @@ import { ICON } from './mount.js';
 export const rocker = (pressed: 'light' | 'dark' | null, attributes = '') => `<div class="rl-theme-rocker" role="group" aria-label="Theme" ${attributes}>
   <button aria-pressed="${pressed === 'light'}" aria-label="Light">${ICON}</button><button aria-pressed="${pressed === 'dark'}" aria-label="Dark">${ICON}</button></div>`;
 
+/** A segmented control. `chosen` is the index of an option, or null for none. */
+const segments = (labels: string[], chosen: number | null, name: string, attributes = '') => `<div class="rl-segments" role="radiogroup" aria-label="Choice" ${attributes}>
+  ${labels.map((label, index) => `<label><input type="radio" name="${name}" ${index === chosen ? 'checked' : ''} ${label === 'Off' ? 'disabled' : ''}> ${label}</label>`).join('')}</div>`;
+
 /** Every component in the states that matter for its appearance. Must fit into SHEET in tests/visual. */
 export const STATES = `
 <div class="rl-stack">
@@ -71,5 +75,10 @@ export const STATES = `
   <div class="rl-alert">${ICON}<span>Alert text with a <a class="rl-link" href="#d">link</a></span></div>
   <div class="rl-well">Well</div>
   <details class="rl-details" open><summary>Summary</summary><p class="rl-muted">Details with a <a class="rl-link" href="#e">link</a></p></details>
+  <div class="rl-row">
+    ${segments(['°C', '°F'], 0, 's1')}${segments(['Day', 'Week', 'Off'], 1, 's2')}${segments(['None', 'Yet'], null, 's3')}
+    <fieldset disabled style="margin: 0; padding: 0; border: 0">${segments(['All', 'Pale'], 1, 's4')}</fieldset>
+  </div>
+  ${segments(['Today', 'This week', 'Last month', 'Whole year'], 2, 's5', 'style="width: 300px"')}
 </div>
 <script>for (const box of document.querySelectorAll('[data-mixed]')) box.indeterminate = true;</script>`;

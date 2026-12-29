@@ -5,4 +5,5 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  .rimlit .rl-segments::before { border: 1px solid var(--rl-text); }
 }

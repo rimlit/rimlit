@@ -13,7 +13,7 @@
   }
   .rimlit :is(
     .rl-card, .rl-dialog, .rl-well, .rl-alert, .rl-toast, .rl-badge, .rl-avatar, .rl-button, .rl-theme, .rl-theme-rocker, .rl-burger,
-    .rl-tabs, .rl-tabs > *, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
+    .rl-tabs, .rl-tabs > *, .rl-segments, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-progress, .rl-disc
   ) { border: 1px solid ButtonText; }
   .rimlit :is([aria-selected="true"], [aria-pressed="true"]) { outline: 2px solid Highlight; }
   .rimlit :is(.rl-theme, .rl-disc)::before { box-sizing: border-box; border: 1px solid ButtonText; }
@@ -24,6 +24,10 @@
   .rimlit .rl-theme-rocker > [aria-pressed="true"]:not(:focus-visible) { outline: 0; }
   .rimlit .rl-theme-rocker > :focus-visible { outline: 2px solid ButtonText; outline-offset: -5px; }
   .rimlit .rl-theme-rocker > *::before { display: none; }
+  .rimlit .rl-segments::before { forced-color-adjust: none; background-color: var(--rl-state); box-shadow: none; }
+  .rimlit .rl-segments > :has(:checked) { forced-color-adjust: none; color: var(--rl-on-state); }
+  .rimlit .rl-segments input { outline-offset: -5px; }
+  .rimlit .rl-segments :checked { outline-color: var(--rl-on-state); }
   .rimlit .rl-control[aria-invalid="true"], .rimlit .rl-entry:has([aria-invalid="true"]) { border-width: 2px; }
   .rimlit .rl-control:is(:focus, :open), .rimlit .rl-entry:is(:focus-within, :has(select:open)) { outline-color: CanvasText; }
 

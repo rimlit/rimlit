@@ -31,7 +31,7 @@ If your project has to meet 1.4.11 for everyone, without relying on the device s
 - Give controls an edge. This covers most of them:
 
   ```css
-  .rimlit :is(.rl-button, .rl-burger, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-tabs, .rl-progress, .rl-disc) {
+  .rimlit :is(.rl-button, .rl-burger, .rl-control, .rl-entry, .rl-check, .rl-radio, .rl-switch, .rl-tabs, .rl-segments, .rl-progress, .rl-disc) {
     border: 1px solid var(--rl-muted);
   }
   ```
@@ -41,7 +41,7 @@ If your project has to meet 1.4.11 for everyone, without relying on the device s
 ## What you need to do
 
 - Use a label for every control, and an `aria-label` for buttons that only show an icon.
-- Give each `nav`, `role="tablist"` and `dialog` a name with `aria-label` or `aria-labelledby`.
+- Give each `nav`, `role="tablist"`, `role="radiogroup"` and `dialog` a name with `aria-label` or `aria-labelledby`.
 - Connect error messages with `aria-describedby`, and do not rely on colour alone.
 - After changing colours, check the contrast again.
 - Say near a theme rocker how to go back to the device setting, if many people use your page on a touch screen. Its tooltip does not show there.

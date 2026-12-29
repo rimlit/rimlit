@@ -136,7 +136,7 @@
             </div>
           </div>
         </article>
-        <article class="rl-card example " id="tabs" data-keywords="navigation segmented button radio selection keyboard profile sign in join">
+        <article class="rl-card example " id="tabs" data-keywords="navigation button radio selection keyboard profile sign in join">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Tabs</h2>
             <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Tabs" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
@@ -328,7 +328,33 @@
             </div>
           </div>
         </article>
-        <article class="rl-card example wide" id="details" data-keywords="faq disclosure questions answers collapsible section details summary">
+        <article class="rl-card example " id="segments" data-keywords="segmented radio choice option select equal version period day week month unit">
+          <div class="rl-row rl-between example-title">
+            <h2 class="rl-heading">Segmented control</h2>
+            <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Segmented control" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>
+          </div>
+          <div data-example>
+            <div class="rl-stack" style="gap:1.7rem">
+              <div class="rl-segments" role="radiogroup" aria-label="Version" style="width:100%">
+                <label><input type="radio" name="version" value="original" checked> Original</label>
+                <label><input type="radio" name="version" value="nightmix"> Night mix</label>
+              </div>
+              <div class="rl-segments" role="radiogroup" aria-label="Period" style="width:100%">
+                <label><input type="radio" name="period" value="day"> Day</label>
+                <label><input type="radio" name="period" value="week" checked> Week</label>
+                <label><input type="radio" name="period" value="month"> Month</label>
+              </div>
+              <div class="rl-row rl-between">
+                <span id="unit-label">Temperature</span>
+                <div class="rl-segments" role="radiogroup" aria-labelledby="unit-label">
+                  <label><input type="radio" name="unit" value="celsius" checked> °C</label>
+                  <label><input type="radio" name="unit" value="fahrenheit"> °F</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rl-card example " id="details" data-keywords="faq disclosure questions answers collapsible section details summary">
           <div class="rl-row rl-between example-title">
             <h2 class="rl-heading">Accordion</h2>
             <button class="rl-button rl-square rl-small rl-quiet inspect" aria-label="View code for Accordion" title="View code" type="button" data-rl-open="source"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg></button>

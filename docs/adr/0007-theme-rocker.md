@@ -68,7 +68,7 @@ Six ideas were drawn as working sketches, then six variants of the chosen one. T
 
 ## Not included
 
-- A rocker for other choices, such as on and off or two units. The segmented control on the [roadmap](../roadmap.md) is for those.
+- A rocker for other choices, such as on and off or two units. The [segmented control](../components.md#segmented-control) is for those.
 - A word next to it that names the theme.
 - Storing the choice. Rimlit still stores nothing.
 

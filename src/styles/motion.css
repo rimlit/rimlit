@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: reduce) {
-  .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *, .rl-theme-rocker > *, .rl-entry *, .rl-links a, .rl-details summary),
+  .rimlit, .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-tabs > *, .rl-segments > *, .rl-theme-rocker > *, .rl-entry *, .rl-links a, .rl-details summary),
   .rimlit :where([class^="rl-"], [class*=" rl-"], .rl-theme-rocker > *, .rl-details summary)::before,
   .rimlit :where(.rl-details summary)::after {
     transition-duration: 0s !important;

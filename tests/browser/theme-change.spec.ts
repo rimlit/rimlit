@@ -13,6 +13,8 @@ const PARTS = {
   'pressed button': '<button class="rl-button" style="width: 90px" aria-pressed="true" aria-label="Pressed"></button>',
   'menu button': '<button class="rl-burger" aria-label="Menu"></button>',
   tabs: '<div class="rl-tabs" style="width: 120px"><button aria-selected="true" aria-label="One"></button><button aria-label="Two"></button></div>',
+  'segmented control': `<div class="rl-segments" style="width: 120px">${['One', 'Two', 'Three'].map(name => `<label><input type="radio" name="a" aria-label="${name}" ${name === 'Two' ? 'checked' : ''}></label>`).join('')}</div>`,
+  'segmented control without a choice': '<div class="rl-segments" style="width: 90px"><label><input type="radio" name="b" aria-label="Four"></label></div>',
   field: '<input class="rl-control" style="width: 90px" aria-label="Field">',
   checkbox: '<input type="checkbox" class="rl-check" aria-label="Checkbox">',
   'radio button': '<input type="radio" class="rl-radio" aria-label="Radio">',
@@ -65,7 +67,7 @@ async function glow(page: Page, start: Raster, end: Raster, moments: { time: num
 
 for (const [before, after] of [['light', 'dark'], ['dark', 'light']] as const) {
   test(`nothing changes its colour at once (${before} to ${after})`, async ({ page }) => {
-    const size = { width: 1000, height: 1200 };
+    const size = { width: 1000, height: 1520 };
     await page.setViewportSize(size);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // An icon in the accent answers a press at once. Chromium smooths text and marks
@@ -108,7 +110,7 @@ test('every part starts to fade only once', async ({ page }) => {
   // second to draw one. This test only counts events, so the page stays invisible and nothing has to be drawn.
   await mount(page, `<div class="rl-card" style="padding: 8px"><h2 class="rl-heading">Heading</h2><p class="rl-muted">Text with a <a class="rl-link" href="#a">link</a></p>
     <div class="rl-well">Well</div><nav class="rl-nav"><span class="rl-brand">Brand</span></nav><div class="rl-alert">Alert</div><span class="rl-badge">Badge</span>
-    <div class="rl-tabs"><button aria-selected="true">Tab</button></div><label class="rl-entry"><span>Label</span><input value="Value"></label>
+    <div class="rl-tabs"><button aria-selected="true">Tab</button></div><div class="rl-segments"><label><input type="radio" checked> Segment</label></div><label class="rl-entry"><span>Label</span><input value="Value"></label>
     <details class="rl-details"><summary>Summary</summary></details></div>`, { body: 'data-theme="light"', head: '<style>body { visibility: hidden; }</style>' });
   const change = (theme: string) => page.evaluate(async theme => {
     const count = new Map<string, number>();
