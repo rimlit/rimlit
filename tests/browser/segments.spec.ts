@@ -3,6 +3,9 @@ import { finish, freeze } from '../fixtures/fade.js';
 import { mount } from '../fixtures/mount.js';
 import { boxOf, contrast, pixels, type Pixel } from '../fixtures/pixels.js';
 
+// A small window, because WebKit on GitHub has no graphics card and draws all of it after every click.
+test.use({ viewport: { width: 720, height: 400 } });
+
 interface Setup { chosen?: number | null; name?: string; style?: string; option?: (index: number) => string }
 /** A segmented control. `option` gives an option attributes of its own, for example `disabled`. */
 const segments = (labels: string[], { chosen = 0, name = 'choice', style = '', option = () => '' }: Setup = {}) =>
