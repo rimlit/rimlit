@@ -32,8 +32,8 @@ GitHub builds the package and hands it to npm. There it waits until the owner ap
 ### 2. Set the tag
 
 ```sh
-git tag v0.2.0
-git push origin v0.2.0
+git tag v0.3.0
+git push origin v0.3.0
 ```
 
 The tag starts [release.yml](../.github/workflows/release.yml). It checks that the tag fits the version and that CI has passed for this commit, builds the package and hands it to npm. Nothing is public yet.
@@ -99,7 +99,7 @@ With *trusted publishing*, GitHub proves its identity to npm for each release. N
 
 ## If something goes wrong
 
-- **The tag does not fit the version.** Remove it with `git push --delete origin v0.2.0` and `git tag -d v0.2.0`, correct the version, and set it again.
+- **The tag does not fit the version.** Remove it with `git push --delete origin v0.3.0` and `git tag -d v0.3.0`, correct the version, and set it again.
 - **CI has not passed for this commit.** Wait until it is green, then choose **Re-run failed jobs** in the release run on GitHub.
 - **"Unable to authenticate" or `ENEEDAUTH` in the last step.** The connection has expired, or a field differs from the table. A connection cannot be changed: delete it, create it again, then choose **Re-run failed jobs**.
 - **GitHub does not work at all.** The owner can publish from an up-to-date `main` with `npm login` and `npm publish --access public`.
