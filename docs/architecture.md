@@ -117,7 +117,7 @@ The open list is the browser's own, styled with `appearance: base-select` in `dr
 | `tests/visual` | Screenshots in Chromium |
 | `tests/node` | Build, package, documentation, development server |
 
-The browsers of the suite are new. `tests/node/browsers.test.mjs` keeps out the rules that are known to fail in the oldest supported ones. An older version of Playwright brings older browsers, for a check by hand.
+The browsers of the suite are new. `tests/node/browsers.test.mjs` keeps out the rules that are known to fail in the oldest supported ones. Before a release, we [try the oldest ones by hand](releasing.md#try-the-oldest-browsers).
 
 Vite, Next.js and other tools rewrite the stylesheet for older browsers. `tests/visual/bundled.spec.ts` does the same and expects the same pictures as without it.
 

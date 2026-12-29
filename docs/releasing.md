@@ -26,6 +26,7 @@ GitHub builds the package and hands it to npm. There it waits until the owner ap
 
 - [ ] Choose the version, and update `package.json`, `CHANGELOG.md` and the footer of `gallery/index.html`. A test compares them. Run `npm install` once, so that `package-lock.json` follows.
 - [ ] If the look has changed, draw the picture in the README again with `node scripts/picture.mjs`.
+- [ ] [Try the oldest browsers](#try-the-oldest-browsers) that the README names.
 - [ ] Run `npm test`, commit and push, then wait for a green CI run.
 
 ### 2. Set the tag
@@ -51,6 +52,30 @@ In the terminal, after `npm login`, `npm stage list @rimlit/ui` shows what is wa
 - [ ] Open https://www.npmjs.com/package/@rimlit/ui and look at the README and its links.
 - [ ] Run `npm install @rimlit/ui` in an empty project and try it.
 - [ ] Create a release on GitHub from the tag, with the text from the changelog.
+
+## Try the oldest browsers
+
+An older version of Playwright brings older browsers. Use it in a copy of the project, so that nothing changes here:
+
+```sh
+git clone . ../rimlit-oldest
+cd ../rimlit-oldest
+npm ci
+npm install --no-save @playwright/test@1.45.3
+npx playwright install chromium
+npm run build
+npx playwright test --project=chromium
+```
+
+| Oldest version | Playwright | Browser and project |
+| --- | --- | --- |
+| Chrome and Edge 127 | 1.45.3 | `chromium` |
+| Firefox 128 | 1.46.1 | `firefox` |
+| Safari 17.5 | 1.42.1, a little older, and 1.44.1, a little newer | `webkit` |
+
+About 40 to 60 tests fail in each, and that is expected. The old tools cannot imitate "more contrast", nor forced colours in Firefox, and Playwright 1.42 to 1.44 cannot set the clock for the short messages. The rest are the known differences in the README, and a few measurements just outside their limits.
+
+**What counts is what is new.** Do the same with the tag of the last version and compare the names of the failed tests. Look at each new one in the browser itself. If it is a fault, correct it, add it to the known differences, or raise the minimum.
 
 ## Connect npm with GitHub, once
 

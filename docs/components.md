@@ -309,7 +309,7 @@ A partly selected checkbox shows a dash. The browser only allows setting this fr
 
 ## Progress
 
-Without a `value`, the bar shows that something is happening.
+Without a `value`, the bar shows that something is happening. It moves in Firefox, Safari, and Chrome and Edge from 148. In older versions of Chrome and Edge it stands still.
 
 ```html
 <div class="rl-stack">

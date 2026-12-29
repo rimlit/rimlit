@@ -76,7 +76,14 @@ Everything inside an element with the class `rimlit` is styled. Everything outsi
 
 ## Browsers
 
-Chrome and Edge 127, Firefox 128, Safari 17.5, and everything newer (July 2024 onwards). The open list of a dropdown has the Rimlit look in Chrome and Edge from 135 and Safari from 27. Elsewhere it is the browser's own.
+- **Tested with every change:** the current engines of Chrome and Edge, Firefox and Safari.
+- **Should also work:** Chrome and Edge 127, Firefox 128, Safari 17.5, and everything newer (July 2024 onwards). We try these oldest versions before a release. For Safari we only have a similar test version of its engine, not the real browser.
+
+Known differences:
+
+- A progress bar without a value stands still in Chrome and Edge before 148. Firefox and Safari move it in all these versions.
+- A click outside a dialog asks your application first in Chrome and Edge from 134, Firefox from 139 and Safari from 18.4. Older versions close the dialog at once.
+- The open list of a dropdown has the Rimlit look in Chrome and Edge from 135 and Safari from 27. Elsewhere it is the browser's own.
 
 ## Licence
 
